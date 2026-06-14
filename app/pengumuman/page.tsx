@@ -133,7 +133,7 @@ function DetailModal({
             className="mt-8 w-full py-3 rounded-xl text-white font-semibold transition-colors"
             style={{ background: "#15803d" }}
           >
-            ← {t(lang as any, "pengumuman_close")}
+            ← {({ id: "Kembali", en: "Back", ko: "돌아가기" } as Record<string,string>)[lang] ?? "Kembali"}
           </button>
         </div>
       </div>
