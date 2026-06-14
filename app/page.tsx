@@ -26,6 +26,19 @@ import { t } from "./i18n";
 import { MOSQUE, PROGRAMS, KOPERASI_PRODUCTS, KOPERASI_BENEFITS, GALLERY_ITEMS } from "./data";
 import { PENGUMUMAN_MASJID, type PengumumanMasjid } from "./data";
 
+// ─────────────────────────────────────────────────────────────────────────────
+// FEATURE FLAGS — kontrol data mana yang tampil di homepage
+// `true`  = data dummy IKUT ditampilkan (dummy + CMS bersamaan)
+// `false` = hanya data CMS (dummy tidak tampil, CMS sebagai fallback jika kosong)
+// ─────────────────────────────────────────────────────────────────────────────
+const USE_DUMMY = {
+  programs:           true,
+  koperasi_products:  true,
+  gallery:            true,
+  pengumuman_masjid:  true,
+} as const;
+// ─────────────────────────────────────────────────────────────────────────────
+
 const PROGRAM_ICONS: Record<string, React.ReactNode> = {
   mosque:  <span className="text-2xl">🕌</span>,
   book:    <BookOpen className="w-6 h-6 text-green-700" />,
@@ -54,18 +67,42 @@ function calcJumat(dhuhrStr: string) {
 }
 
 export default function Home() {
-  const [cmsPrograms, setCmsPrograms] = useState<any[] | null>(null);
-  const displayPrograms: any[] = cmsPrograms ?? PROGRAMS;
   const router = useRouter();
   const { lang } = useLang();
   const year = new Date().getFullYear();
   const [notifDismissed, setNotifDismissed] = useState(false);
-  const notifPinned = PENGUMUMAN_MASJID.find(p => p.pinned && p.aktif);
+
+  // ── CMS state ────────────────────────────────────────────────
+  const [cmsPrograms,    setCmsPrograms]    = useState<any[] | null>(null);
+  const [cmsKoperasi,    setCmsKoperasi]    = useState<any[] | null>(null);
+  const [cmsGallery,     setCmsGallery]     = useState<any[] | null>(null);
+  const [cmsPengumuman,  setCmsPengumuman]  = useState<PengumumanMasjid[] | null>(null);
+
+  // ── Merge dummy + CMS sesuai feature flags ───────────────────
+  // Kalau flag = true  → dummy selalu ada, CMS ditambahkan di belakang jika ada
+  // Kalau flag = false → CMS only, fallback ke dummy jika CMS kosong
+  const displayPrograms: any[] = USE_DUMMY.programs
+    ? [...PROGRAMS,          ...(cmsPrograms   ?? [])]
+    : (cmsPrograms           ?? PROGRAMS);
+
+  const displayKoperasi: any[] = USE_DUMMY.koperasi_products
+    ? [...KOPERASI_PRODUCTS, ...(cmsKoperasi   ?? [])]
+    : (cmsKoperasi           ?? KOPERASI_PRODUCTS);
+
+  const displayGallery: any[]  = USE_DUMMY.gallery
+    ? [...GALLERY_ITEMS,     ...(cmsGallery    ?? [])]
+    : (cmsGallery            ?? GALLERY_ITEMS);
+
+  const displayPengumuman: PengumumanMasjid[] = USE_DUMMY.pengumuman_masjid
+    ? [...PENGUMUMAN_MASJID, ...(cmsPengumuman ?? [])]
+    : (cmsPengumuman         ?? PENGUMUMAN_MASJID);
+
+  const notifPinned = displayPengumuman.find(p => p.pinned && p.aktif);
 
   // ── Aladhan API ──────────────────────────────────────────────
-  const [prayerTimes, setPrayerTimes] = useState<Record<string, string>>({});
+  const [prayerTimes,   setPrayerTimes]   = useState<Record<string, string>>({});
   const [prayerLoading, setPrayerLoading] = useState(true);
-  const [prayerDate, setPrayerDate] = useState("");
+  const [prayerDate,    setPrayerDate]    = useState("");
 
   useEffect(() => {
     fetch("https://api.aladhan.com/v1/timingsByCity?city=Busan&country=KR&method=3")
@@ -78,13 +115,33 @@ export default function Home() {
       .catch(() => setPrayerLoading(false));
   }, []);
 
+  // ── Contentful fetches ───────────────────────────────────────
   useEffect(() => {
     fetch("/api/contentful/programs")
       .then(r => r.json())
-      .then(data => {
-        if (data?.length > 0) setCmsPrograms(data);
-      })
-      .catch(() => {}); // fallback ke data statis
+      .then(data => { if (data?.length > 0) setCmsPrograms(data); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/contentful/koperasi")
+      .then(r => r.json())
+      .then(data => { if (data?.length > 0) setCmsKoperasi(data); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/contentful/gallery")
+      .then(r => r.json())
+      .then(data => { if (data?.length > 0) setCmsGallery(data); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/contentful/pengumuman")
+      .then(r => r.json())
+      .then(data => { if (data?.length > 0) setCmsPengumuman(data); })
+      .catch(() => {});
   }, []);
 
   const PRAYER_LIVE = [
@@ -99,17 +156,6 @@ export default function Home() {
     <>
       {/* ══ HERO ══════════════════════════════════════════════════════════════ */}
       <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-               {/* style={{ background: "linear-gradient(160deg, #052e16 0%, #14532d 40%, #166534 100%)" }}> */}
-
-        {/* Islamic geometric pattern overlay */}
-        {/* <div className="absolute inset-0 islamic-pattern" /> */}
-
-        {/* Decorative crescent glow */}
-        {/* <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-10"
-             style={{ background: "radial-gradient(circle, #22c55e, transparent 70%)", transform: "translate(30%, -30%)" }} />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-8"
-             style={{ background: "radial-gradient(circle, #4ade80, transparent 70%)", transform: "translate(-40%, 40%)" }} /> */}
-
         <div className="absolute inset-0"
              style={{ backgroundImage: "url('/crew.jpg')", backgroundSize: "cover",
                       backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
@@ -267,7 +313,7 @@ export default function Home() {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {PENGUMUMAN_MASJID.filter(p => p.aktif).map((item, i) => {
+              {displayPengumuman.filter(p => p.aktif).map((item, i) => {
                 const KAT_STYLE: Record<string, { bg: string; text: string; icon: string }> = {
                   kajian:   { bg: "#dbeafe", text: "#1e40af", icon: "📖" },
                   sosial:   { bg: "#fce7f3", text: "#9d174d", icon: "❤️" },
@@ -276,12 +322,11 @@ export default function Home() {
                 };
                 const style = KAT_STYLE[item.kategori] ?? KAT_STYLE.umum;
                 const katKey = `pengumuman_kat_${item.kategori}` as any;
-              
+
                 return (
                   <ScrollReveal key={item.id} delay={i * 0.08}>
                     <div className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-6 flex flex-col h-full"
                          style={{ borderTop: item.pinned ? "3px solid #15803d" : undefined }}>
-                      {/* Header */}
                       <div className="flex items-center justify-between mb-4">
                         <span className="text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1"
                               style={{ background: style.bg, color: style.text }}>
@@ -294,16 +339,12 @@ export default function Home() {
                           </span>
                         )}
                       </div>
-                      
-                      {/* Content */}
                       <h3 className="font-semibold text-gray-900 mb-2 leading-snug">
                         {item.judul[lang as keyof typeof item.judul]}
                       </h3>
                       <p className="text-gray-500 text-sm leading-relaxed flex-1">
                         {item.isi[lang as keyof typeof item.isi]}
                       </p>
-                      
-                      {/* Footer */}
                       <div className="mt-4 pt-4 flex items-center justify-between"
                            style={{ borderTop: "1px solid #f3f4f6" }}>
                         <span className="text-gray-400 text-xs">📅 {item.tanggal}</span>
@@ -314,13 +355,13 @@ export default function Home() {
                         </a>
                       </div>
                     </div>
-                  </ScrollReveal>   
+                  </ScrollReveal>
                 );
               })}
             </div>
             <div className="mt-20 flex flex-col items-start sm:items-end gap-2">
               <a href="/pengumuman" className="inline-flex items-center gap-2 text-green-700 hover:text-green-900 font-semibold text-md transition-colors">
-                        {t(lang, "pengumuman_lihat_semua")} <ArrowRight className="w-6 h-6" />
+                {t(lang, "pengumuman_lihat_semua")} <ArrowRight className="w-6 h-6" />
               </a>
             </div>
           </div>
@@ -344,16 +385,15 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayPrograms.map((prog: any, i) => (
-              <ScrollReveal key={prog.slug} delay={i * 0.08}>
+              <ScrollReveal key={prog.slug ?? prog.id ?? i} delay={i * 0.08}>
                 <div className="program-card">
                   <div className="program-icon">
                     {PROGRAM_ICONS[prog.icon] ?? <span className="text-2xl">🕌</span>}
                   </div>
                   <h3 className="font-semibold text-gray-900 text-lg mb-3">
-                    {/* CMS: title string langsung, data.ts: title object {id, en} */}
                     {typeof prog.title === "string"
                       ? prog.title
-                      : prog.title[lang as keyof typeof prog.title]}
+                      : prog.title?.[lang as keyof typeof prog.title]}
                   </h3>
                   <p className="text-gray-500 text-sm leading-relaxed">
                     {typeof prog.description === "string"
@@ -391,7 +431,7 @@ export default function Home() {
               </p>
             )}
           </ScrollReveal>
-          
+
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
             {PRAYER_LIVE.map((prayer, i) => (
               <ScrollReveal key={prayer.key} delay={i * 0.08}>
@@ -417,7 +457,7 @@ export default function Home() {
               </ScrollReveal>
             ))}
           </div>
-          
+
           {/* Friday prayer special card */}
           <ScrollReveal>
             {(() => {
@@ -462,7 +502,7 @@ export default function Home() {
               );
             })()}
           </ScrollReveal>
-                
+
           <ScrollReveal>
             <p className="text-center text-green-400 text-sm mt-6">{t(lang, "jadwal_note")}</p>
           </ScrollReveal>
@@ -473,7 +513,6 @@ export default function Home() {
       <section id="koperasi" className="py-28 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
 
-          {/* Header */}
           <ScrollReveal className="mb-16">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="flex-1">
@@ -491,8 +530,6 @@ export default function Home() {
           </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
-            {/* Products */}
             <div className="lg:col-span-2">
               <ScrollReveal>
                 <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
@@ -501,40 +538,35 @@ export default function Home() {
                 </h3>
               </ScrollReveal>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {KOPERASI_PRODUCTS.map((prod, i) => (
-                  <ScrollReveal key={prod.id} delay={i * 0.06}>
+                {displayKoperasi.map((prod: any, i) => (
+                  <ScrollReveal key={prod.id ?? i} delay={i * 0.06}>
                     <div
-                      className="
-                        kop-card
-                        cursor-pointer
-                        transition-all
-                        duration-300
-                        hover:scale-105
-                        hover:shadow-lg
-                      "
+                      className="kop-card cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg"
                       onClick={() => router.push("/koperasi")}
                     >
-                      <div className="text-3xl mb-3">{prod.icon}</div>
+                      <div className="text-3xl mb-3">{prod.icon ?? "🛒"}</div>
                       <h4 className="font-semibold text-gray-900 mb-1">
-                        {prod.name[lang as keyof typeof prod.name]}
+                        {typeof prod.name === "string"
+                          ? prod.name
+                          : prod.name?.[lang as keyof typeof prod.name]}
                       </h4>
                       <p className="text-gray-500 text-sm leading-relaxed">
-                        {prod.desc[lang as keyof typeof prod.desc]}
+                        {typeof prod.desc === "string"
+                          ? prod.desc
+                          : prod.desc?.[lang as keyof typeof prod.desc]}
                       </p>
                     </div>
                   </ScrollReveal>
                 ))}
               </div>
-              <div className="mt-10 flex flex-col items-start sm:items-start gap-2">
-              <a href="/koperasi" className="inline-flex items-center gap-2 text-green-700 hover:text-green-900 font-semibold text-md transition-colors flex-shrink-0">
-                {t(lang, "koperasi_lihat_semua")} <ArrowRight className="w-6 h-6" />
-              </a>
-            </div>
+              <div className="mt-10">
+                <a href="/koperasi" className="inline-flex items-center gap-2 text-green-700 hover:text-green-900 font-semibold text-md transition-colors flex-shrink-0">
+                  {t(lang, "koperasi_lihat_semua")} <ArrowRight className="w-6 h-6" />
+                </a>
+              </div>
             </div>
 
-            {/* Sidebar */}
             <div className="space-y-6">
-              {/* Benefits */}
               <ScrollReveal>
                 <div className="rounded-xl p-6 border border-green-100"
                      style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}>
@@ -553,7 +585,6 @@ export default function Home() {
                 </div>
               </ScrollReveal>
 
-              {/* Hours */}
               <ScrollReveal delay={0.1}>
                 <div className="rounded-xl p-6 bg-gray-50 border border-gray-100">
                   <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
@@ -565,7 +596,6 @@ export default function Home() {
                 </div>
               </ScrollReveal>
 
-              {/* CTA */}
               <ScrollReveal delay={0.15}>
                 <div className="rounded-xl p-6 text-white"
                      style={{ background: "linear-gradient(135deg, #15803d, #16a34a)" }}>
@@ -598,27 +628,33 @@ export default function Home() {
           </ScrollReveal>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {GALLERY_ITEMS.map((item, i) => (
-              <ScrollReveal key={item.id} delay={i * 0.06}
+            {displayGallery.map((item: any, i) => (
+              <ScrollReveal key={item.id ?? i} delay={i * 0.06}
                             className={i === 0 ? "col-span-2 md:col-span-1 md:row-span-2" : ""}>
                 <div className="gallery-item" style={{ height: i === 0 ? "340px" : "160px" }}>
-                  {/* Placeholder – replace with <Image> from Contentful */}
-                  <div className="w-full h-full flex items-center justify-center"
-                       style={{ background: `linear-gradient(135deg, ${item.color}, ${item.color}99)` }}>
-                    <span className="text-4xl">🕌</span>
-                  </div>
+                  {item.src ? (
+                    <img src={item.src} alt={typeof item.label === "string" ? item.label : item.label?.[lang] ?? ""}
+                         className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center"
+                         style={{ background: `linear-gradient(135deg, ${item.color ?? "#14532d"}, ${item.color ?? "#14532d"}99)` }}>
+                      <span className="text-4xl">🕌</span>
+                    </div>
+                  )}
                   <div className="gallery-overlay">
                     <span className="text-white text-sm font-semibold text-center px-4">
-                      {item.label[lang as keyof typeof item.label]}
+                      {typeof item.label === "string"
+                        ? item.label
+                        : item.label?.[lang as keyof typeof item.label]}
                     </span>
                   </div>
                 </div>
               </ScrollReveal>
             ))}
           </div>
-            <a href="/galeri" className="inline-flex mt-20 items-center gap-2 text-green-700 hover:text-green-900 font-semibold text-md transition-colors flex-shrink-0">
-              {t(lang, "gallery_lihat_semua")} <ArrowRight className="w-6 h-6" />
-            </a>
+          <a href="/galeri" className="inline-flex mt-20 items-center gap-2 text-green-700 hover:text-green-900 font-semibold text-md transition-colors flex-shrink-0">
+            {t(lang, "gallery_lihat_semua")} <ArrowRight className="w-6 h-6" />
+          </a>
         </div>
       </section>
 
@@ -681,8 +717,6 @@ export default function Home() {
                     </div>
                   </div>
                 ))}
-
-                {/* Social links */}
                 <div className="pt-4 flex gap-4">
                   <a href={MOSQUE.FACEBOOK} target="_blank" rel="noopener noreferrer"
                      className="flex items-center gap-2 text-sm font-medium text-white px-4 py-2 rounded transition-colors"
@@ -698,7 +732,6 @@ export default function Home() {
               </div>
             </ScrollReveal>
 
-            {/* Contact Form */}
             <ScrollReveal>
               <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
                 <div>
