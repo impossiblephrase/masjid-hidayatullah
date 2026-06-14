@@ -82,17 +82,17 @@ function DetailModal({
           </button>
         </div>
 
-        {/* Area Gambar - Menampilkan Gambar Secara Penuh */}
+        {/* Area Gambar - Menampilkan Gambar Secara Penuh mengikuti lebar */}
         {item.gambar ? (
-          <div className="w-full bg-gray-900 flex items-center justify-center min-h-[300px] md:min-h-[400px]">
+          <div className="w-full">
             <img
               src={item.gambar}
               alt={judul}
-              className="max-w-full max-h-[70vh] object-contain shadow-lg"
+              className="w-full h-auto block rounded-t-2xl"
             />
           </div>
         ) : (
-          <div className="h-32 flex items-center justify-center"
+          <div className="h-32 flex items-center justify-center rounded-t-2xl"
                style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}>
             <span className="text-5xl">{style.icon}</span>
           </div>
@@ -303,7 +303,8 @@ export default function PengumumanPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col"
+                  onClick={() => setActiveItem(item)}
+                  className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col cursor-pointer"
                 >
                   {/* Gambar */}
                   {item.gambar ? (

@@ -4,24 +4,19 @@ const SPACE = process.env.CONTENTFUL_SPACE_ID ?? "";
 const TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN ?? "";
 const BASE = `https://cdn.contentful.com/spaces/${SPACE}/environments/master`;
 
+/**
+ * Fungsi unwrap untuk menangani data terlokalisasi dari Contentful (locale=*)
+ * Contentful akan mengirimkan objek seperti: { "id": "Halo", "en-US": "Hello", "ko": "Annyeong" }
+ */
 function unwrap(field: any): any {
-  // Contentful localized field: key bisa "en-US" atau "id"
-  if (field?.["en-US"] !== undefined || field?.["id"] !== undefined) {
-    return {
-      id:  field["id"]    ?? field["en-US"] ?? "",
-      en:  field["en-US"] ?? field["id"]    ?? "",
-      ko:  field["ko"]    ?? field["en-US"] ?? "",
-    };
-  }
-  // Jika field adalah string langsung (tidak ter-lokalisasi di Contentful)
-  if (typeof field === "string") {
-    return {
-      id: field,
-      en: field,
-      ko: field,
-    };
-  }
-  return field;
+  if (!field) return { id: "", en: "", ko: "" };
+
+  // Jika field adalah objek dengan key locale (hasil dari locale=*)
+  return {
+    id: field["id"]    ?? field["en-US"] ?? "",
+    en: field["en-US"] ?? field["id"]    ?? "",
+    ko: field["ko"]    ?? field["en-US"] ?? "",
+  };
 }
 
 export async function GET() {
@@ -30,10 +25,9 @@ export async function GET() {
   }
 
   try {
-    // Mencoba mengambil data, perhatikan content_type mungkin berbeda (biasanya ID di Contentful lowercase)
-    // Jika Anda menamai Content Type "pengumumanMasjid", ID-nya biasanya "pengumumanMasjid"
+    // PENTING: Tambahkan &locale=* agar Contentful mengirimkan semua bahasa sekaligus
     const res = await fetch(
-      `${BASE}/entries?content_type=pengumumanMasjid&access_token=${TOKEN}`,
+      `${BASE}/entries?content_type=pengumumanMasjid&locale=*&access_token=${TOKEN}`,
       { next: { revalidate: 60 } }
     );
 
@@ -50,8 +44,7 @@ export async function GET() {
         const fields = item.fields;
         let gambarUrl: string | undefined;
 
-        // Mendukung field dengan huruf kapital sesuai input user (PascalCase)
-        // Contentful API biasanya menggunakan ID field yang Anda tentukan
+        // Ambil data berdasarkan ID field (mendukung PascalCase sesuai input user)
         const judul = fields.Judul || fields.judul;
         const isi = fields.Isi || fields.isi;
         const tanggal = fields.Tanggal || fields.tanggal;
@@ -60,27 +53,49 @@ export async function GET() {
         const pinned = fields.Pinned !== undefined ? fields.Pinned : fields.pinned;
         const gambar = fields.Gambar || fields.gambar;
 
-        if (gambar?.sys?.id) {
-          const asset = assets.find((a: any) => a.sys.id === gambar.sys.id);
-          if (asset?.fields?.file?.url) {
-            gambarUrl = `https:${asset.fields.file.url}`;
+        // Ambil gambar (Asset di Contentful biasanya tidak terlokalisasi di level entry jika hanya 1 file)
+        // Namun jika locale=* digunakan, sys.id mungkin ada di dalam key locale pertama (misal: gambar['id'].sys.id)
+        let assetId: string | undefined;
+        if (gambar) {
+          // Cari sys.id di dalam salah satu locale yang tersedia
+          const firstLocale = Object.keys(gambar)[0];
+          assetId = gambar[firstLocale]?.sys?.id;
+        }
+
+        if (assetId) {
+          const asset = assets.find((a: any) => a.sys.id === assetId);
+          if (asset?.fields?.file) {
+            // Asset fields juga akan terlokalisasi karena locale=*
+            const fileLocale = Object.keys(asset.fields.file)[0];
+            const url = asset.fields.file[fileLocale]?.url;
+            if (url) {
+              gambarUrl = `https:${url}`;
+            }
           }
         }
+
+        // Ambil nilai scalar (bukan objek bahasa) untuk tanggal, kategori, dll
+        const getScalar = (val: any) => {
+          if (!val) return undefined;
+          if (typeof val !== 'object') return val;
+          const firstLocale = Object.keys(val)[0];
+          return val[firstLocale];
+        };
 
         return {
           id: item.sys.id,
           judul: unwrap(judul),
           isi: unwrap(isi),
-          tanggal: tanggal || new Date().toISOString(),
-          kategori: kategori ?? "umum",
-          pinned: pinned ?? false,
-          aktif: aktif ?? true,
+          tanggal: getScalar(tanggal) || new Date().toISOString(),
+          kategori: getScalar(kategori) ?? "umum",
+          pinned: getScalar(pinned) ?? false,
+          aktif: getScalar(aktif) ?? true,
           gambar: gambarUrl,
         };
       })
       .filter((item: any) => item.aktif !== false);
 
-    // Sort manual jika Contentful order gagal karena perbedaan nama field
+    // Sort manual
     normalized.sort((a: any, b: any) => {
       if (a.pinned !== b.pinned) return b.pinned ? 1 : -1;
       return new Date(b.tanggal).getTime() - new Date(a.tanggal).getTime();
