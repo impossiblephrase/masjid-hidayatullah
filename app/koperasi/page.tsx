@@ -193,7 +193,7 @@ export default function KoperasiPage() {
             <p>{t(lang, "kop_empty")}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
+          <div className="grid grid-cols-2 gap-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-1 md:gap-1">
             {produkFiltered.map(prod => {
               const nama = typeof prod.nama === "string" ? prod.nama : prod.nama[lang as keyof typeof prod.nama];
               const desc = typeof prod.deskripsi === "string" ? prod.deskripsi : prod.deskripsi[lang as keyof typeof prod.deskripsi];
@@ -201,7 +201,7 @@ export default function KoperasiPage() {
 
               return (
                 <div key={prod.id}
-                     className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all flex flex-col">
+                     className="bg-white rounded-sm overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all flex flex-col">
                   
                   {/* Gambar dengan rasio 4:5 (portrait) + badge stok */}
                   <div 
