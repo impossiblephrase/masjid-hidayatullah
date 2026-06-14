@@ -126,16 +126,16 @@ function DetailModal({
           </div>
 
           {/* Judul */}
-          <h2 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight mb-6"
+          <h2 className="text-lg md:text-xl font-bold text-gray-900 leading-tight mb-6"
               style={{ fontFamily: "var(--font-display)" }}>
             {judul}
           </h2>
 
           {/* Garis Pemisah Halus */}
-          <div className="w-16 h-1 bg-green-600 rounded-full mb-8"></div>
+          <div className="w-16 h-1 bg-green-600 rounded-full mb-2"></div>
 
           {/* Isi — render newline sebagai paragraf */}
-          <div className="text-gray-700 leading-relaxed space-y-5 text-lg">
+          <div className="text-gray-700 leading-relaxed space-y-5 text-base">
             {isi.split("\n").filter(Boolean).map((para, i) => (
               <p key={i}>{para}</p>
             ))}
@@ -144,7 +144,7 @@ function DetailModal({
           {/* Tombol Kembali (Bawah) */}
           <button
             onClick={onClose}
-            className="mt-12 w-full py-4 rounded-2xl text-white font-bold text-lg transition-all hover:brightness-110 shadow-lg shadow-green-900/10"
+            className="mt-12 w-full py-4 rounded-2xl text-white font-bold text-base transition-all hover:brightness-110 shadow-lg shadow-green-900/10"
             style={{ background: "linear-gradient(135deg, #15803d, #16a34a)" }}
           >
             {({ id: "Tutup Pengumuman", en: "Close Announcement", ko: "닫기" } as Record<string,string>)[lang] ?? "Tutup"}
