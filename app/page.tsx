@@ -356,7 +356,7 @@ export default function Home() {
                       <div className="mt-4 pt-4 flex items-center justify-between"
                            style={{ borderTop: "1px solid #f3f4f6" }}>
                         <span className="text-gray-400 text-xs">📅 {item.tanggal}</span>
-                        <a href="#contact"
+                        <a href="/pengumuman"
                            className="text-xs font-semibold flex items-center gap-1 transition-colors"
                            style={{ color: "#15803d" }}>
                           {t(lang, "pengumuman_selengkapnya")} →
