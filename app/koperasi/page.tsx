@@ -1,7 +1,6 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
-import { Search, ShoppingBag, Phone, Clock, Tag, Megaphone, CheckCircle, XCircle, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { Search, ShoppingBag, Phone, Clock, Tag, Megaphone, ChevronRight } from "lucide-react";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
 import { PRODUK_LIST, PENGUMUMAN_LIST, KATEGORI_LIST, type KategoriKey } from "../data";
@@ -22,21 +21,17 @@ export default function KoperasiPage() {
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
 
-
-  // untuk pop up gambar
   useEffect(() => {
     if (selectedProduct) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
     }
-  
     return () => {
       document.body.style.overflow = "";
     };
   }, [selectedProduct]);
 
-  // Fetch dari Contentful
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -64,23 +59,18 @@ export default function KoperasiPage() {
     fetchData();
   }, []);
 
-  // Gunakan data dari Contentful jika ada isinya, jika kosong fallback ke data statis
   const displayProduk = produkCMS && produkCMS.length > 0 ? produkCMS : PRODUK_LIST;
-  const displayPengumuman =
-    pengumumanCMS && pengumumanCMS.length > 0 ? pengumumanCMS : PENGUMUMAN_LIST;
+  const displayPengumuman = pengumumanCMS && pengumumanCMS.length > 0 ? pengumumanCMS : PENGUMUMAN_LIST;
 
   const produkFiltered = useMemo(() => {
     return displayProduk.filter(p => {
       const matchKat  = activeKat === "semua" || p.kategori === activeKat;
-      
-      // Handle both static data (with localized names) and CMS data (with nama object)
       let nameLower = "";
       if (typeof p.nama === "string") {
         nameLower = p.nama.toLowerCase();
       } else if (p.nama && typeof p.nama === "object") {
         nameLower = (p.nama[lang as keyof typeof p.nama] || "").toLowerCase();
       }
-      
       const matchSearch = search === "" || nameLower.includes(search.toLowerCase());
       return matchKat && matchSearch;
     });
@@ -90,8 +80,7 @@ export default function KoperasiPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-
-      {/* ── Header ── */}
+      {/* Header dengan gradasi hijau */}
       <div className="text-white py-36 px-6"
            style={{ background: "linear-gradient(135deg, #052e16 0%, #15803d 100%)" }}>
         <div className="max-w-7xl mx-auto">
@@ -134,8 +123,7 @@ export default function KoperasiPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-10">
-
-        {/* ── Pengumuman / Promo ── */}
+        {/* Pengumuman */}
         {pengumumanAktif.length > 0 && (
           <div className="mb-10">
             <div className="flex items-center gap-2 mb-4">
@@ -144,18 +132,10 @@ export default function KoperasiPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {pengumumanAktif.map(p => {
-                // Determine badge style - for CMS data use tipe field, for static data use tipe
                 const tipeField = p.tipe || "info";
                 const badge = TIPE_BADGE[tipeField] ?? TIPE_BADGE.info;
-                
-                // Handle both static (localized) and CMS data
-                const judulText = typeof p.judul === "string" 
-                  ? p.judul 
-                  : p.judul[lang as keyof typeof p.judul];
-                const isiText = typeof p.isi === "string"
-                  ? p.isi
-                  : p.isi[lang as keyof typeof p.isi];
-                
+                const judulText = typeof p.judul === "string" ? p.judul : p.judul[lang as keyof typeof p.judul];
+                const isiText = typeof p.isi === "string" ? p.isi : p.isi[lang as keyof typeof p.isi];
                 return (
                   <div key={p.id} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex gap-4">
                     <div className="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center"
@@ -170,12 +150,8 @@ export default function KoperasiPage() {
                         </span>
                         <span className="text-gray-400 text-xs">{p.tanggal}</span>
                       </div>
-                      <h3 className="font-semibold text-gray-900 text-sm mb-1">
-                        {judulText}
-                      </h3>
-                      <p className="text-gray-500 text-sm leading-relaxed">
-                        {isiText}
-                      </p>
+                      <h3 className="font-semibold text-gray-900 text-sm mb-1">{judulText}</h3>
+                      <p className="text-gray-500 text-sm leading-relaxed">{isiText}</p>
                     </div>
                   </div>
                 );
@@ -184,9 +160,8 @@ export default function KoperasiPage() {
           </div>
         )}
 
-        {/* ── Filter + Search ── */}
+        {/* Filter dan Search */}
         <div className="flex flex-col sm:flex-row gap-4 mb-6">
-          {/* Kategori tabs */}
           <div className="flex flex-wrap gap-2 flex-1">
             {KATEGORI_LIST.map(kat => (
               <button key={kat.key}
@@ -203,8 +178,6 @@ export default function KoperasiPage() {
               </button>
             ))}
           </div>
-
-          {/* Search */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input type="text" value={search} onChange={e => setSearch(e.target.value)}
@@ -213,90 +186,88 @@ export default function KoperasiPage() {
           </div>
         </div>
 
-        {/* ── Product Grid ── */}
+        {/* Product Grid - Marketplace style */}
         {produkFiltered.length === 0 ? (
           <div className="text-center py-20 text-gray-400">
             <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30" />
             <p>{t(lang, "kop_empty")}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
             {produkFiltered.map(prod => {
-              // Handle both static data (with localized names) and CMS data (with nama object)
-              const nama = typeof prod.nama === "string"
-                ? prod.nama
-                : prod.nama[lang as keyof typeof prod.nama];
-              const desc = typeof prod.deskripsi === "string"
-                ? prod.deskripsi
-                : prod.deskripsi[lang as keyof typeof prod.deskripsi];
+              const nama = typeof prod.nama === "string" ? prod.nama : prod.nama[lang as keyof typeof prod.nama];
+              const desc = typeof prod.deskripsi === "string" ? prod.deskripsi : prod.deskripsi[lang as keyof typeof prod.deskripsi];
               const katLabel = KATEGORI_LIST.find(k => k.key === prod.kategori)?.label[lang as keyof typeof KATEGORI_LIST[0]["label"]] ?? prod.kategori;
 
               return (
                 <div key={prod.id}
-                     className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
-
-                  {/* Image / Emoji area */}
-                  {prod.gambarUrl ? (
-                    <div
-                    className="h-64 overflow-hidden bg-gray-100 cursor-pointer"
-                    onClick={() =>
-                      setSelectedProduct({
-                        ...prod,
-                        nama,
-                        desc,
-                        katLabel,
-                      })
-                    }
+                     className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all flex flex-col">
+                  
+                  {/* Gambar dengan rasio 4:5 (portrait) + badge stok */}
+                  <div 
+                    className="relative bg-gray-100 cursor-pointer aspect-[4/5]"
+                    onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}
                   >
-                    <img
-                      src={prod.gambarUrl}
-                      alt={nama}
-                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                    />
-                  </div>
-                  ) : (
-                    <div className="h-36 flex items-center justify-center text-5xl"
-                         style={{ background: prod.tersedia
-                           ? "linear-gradient(135deg, #f0fdf4, #dcfce7)"
-                           : "#f9fafb" }}>
-                      {prod.emoji}
-                    </div>
-                  )}
-
-                  {/* Content */}
-                  <div className="p-4 flex flex-col flex-1">
-                    {/* Kategori + stok badge */}
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs text-green-700 font-medium bg-green-50 px-2 py-0.5 rounded">
-                        {katLabel}
-                      </span>
-                      <span className={`flex items-center gap-1 text-xs font-medium ${prod.tersedia ? "text-green-600" : "text-red-400"}`}>
-                        {prod.tersedia
-                          ? <><CheckCircle className="w-3 h-3" />{t(lang, "kop_tersedia")}</>
-                          : <><XCircle className="w-3 h-3" />{t(lang, "kop_stok_habis")}</>}
-                      </span>
-                    </div>
-
-                    <h3 className="font-semibold text-gray-900 text-sm mb-1 leading-snug">{nama}</h3>
-                    <p className="text-gray-500 text-xs leading-relaxed flex-1 mb-3">{desc}</p>
-
-                    {/* Price + CTA */}
-                    <div className="flex items-center justify-between gap-2 mt-auto">
-                      <div>
-                        {prod.harga ? (
-                          <div className="font-bold text-green-700 text-sm">{prod.harga}</div>
-                        ) : (
-                          <div className="text-gray-400 text-xs italic">{t(lang, "kop_price")}: —</div>
-                        )}
+                    {prod.gambarUrl ? (
+                      <img
+                        src={prod.gambarUrl}
+                        alt={nama}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-5xl bg-gradient-to-br from-green-50 to-gray-100">
+                        {prod.emoji}
                       </div>
-                      <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
-                         target="_blank" rel="noopener noreferrer"
-                         className="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors text-white"
-                         style={{ background: prod.tersedia ? "#15803d" : "#9ca3af",
-                                  pointerEvents: prod.tersedia ? undefined : "none" }}>
-                        {t(lang, "kop_hubungi_beli")} <ChevronRight className="w-3 h-3" />
-                      </a>
+                    )}
+                    
+                    {/* Badge stok di pojok kiri atas */}
+                    <div className="absolute top-2 left-2">
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                        prod.tersedia ? "bg-green-600 text-white" : "bg-gray-600 text-white"
+                      }`}>
+                        {prod.tersedia ? t(lang, "kop_tersedia") : t(lang, "kop_stok_habis")}
+                      </span>
                     </div>
+                  </div>
+
+                  {/* Informasi produk (tanpa deskripsi) */}
+                  <div className="p-2 flex flex-col gap-1">
+                    {/* Kategori hanya tampil di desktop */}
+                    <span className="hidden sm:inline-block text-[10px] text-green-700 bg-green-50 px-1.5 py-0.5 rounded-full self-start">
+                      {katLabel}
+                    </span>
+                    
+                    {/* Nama produk - max 2 baris */}
+                    <h3 className="font-semibold text-gray-800 text-xs leading-tight line-clamp-2 min-h-[2rem]">
+                      {nama}
+                    </h3>
+                    
+                    {/* Harga */}
+                    {prod.harga ? (
+                      <div className="font-bold text-green-700 text-sm mt-0.5">
+                        {prod.harga}
+                      </div>
+                    ) : (
+                      <div className="text-gray-400 text-[10px] italic mt-0.5">
+                        {t(lang, "kop_price")}: —
+                      </div>
+                    )}
+                    
+                    {/* Tombol WhatsApp full width */}
+                    <a
+                      href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex items-center justify-center gap-1 text-[11px] font-semibold py-1.5 rounded-lg transition-colors mt-1 ${
+                        prod.tersedia
+                          ? "bg-green-600 text-white hover:bg-green-700"
+                          : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                      }`}
+                      style={{ pointerEvents: prod.tersedia ? "auto" : "none" }}
+                    >
+                      <ShoppingBag className="w-3 h-3" />
+                      {t(lang, "kop_hubungi_beli")}
+                    </a>
                   </div>
                 </div>
               );
@@ -304,57 +275,44 @@ export default function KoperasiPage() {
           </div>
         )}
 
-        {/* ── Contentful note ── */}
+        {/* Catatan CMS */}
         <div className="mt-16 p-6 rounded-xl border border-dashed border-green-200 bg-green-50 text-center">
           <p className="text-green-700 text-sm">
             💡 Konten produk dan pengumuman dapat dikelola melalui{" "}
             <a href="https://contentful.com" target="_blank" rel="noopener noreferrer"
                className="font-semibold underline hover:text-green-900">Contentful CMS</a>.
-            {" "}Lihat <code className="bg-green-100 px-1 rounded text-xs">lib/contentful.ts</code> untuk panduan setup.
           </p>
         </div>
       </div>
+
+      {/* Modal popup gambar dan detail produk */}
       {selectedProduct && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={() => setSelectedProduct(null)}
         >
-          <div
-            className="relative max-w-5xl w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
             <img
               src={selectedProduct.gambarUrl}
               alt={selectedProduct.nama}
               className="w-full max-h-[85vh] object-contain rounded-xl bg-white"
             />
-
             <button
               onClick={() => setSelectedProduct(null)}
               className="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white"
             >
               ✕
             </button>
-
             <div className="mt-4 text-white">
               <div className="flex items-center gap-2 mb-2">
                 <span className="px-2 py-1 rounded bg-green-700 text-xs">
                   {selectedProduct.katLabel}
                 </span>
               </div>
-
-              <h2 className="text-2xl font-bold">
-                {selectedProduct.nama}
-              </h2>
-
-              <p className="text-gray-300 mt-2">
-                {selectedProduct.desc}
-              </p>
-
+              <h2 className="text-2xl font-bold">{selectedProduct.nama}</h2>
+              <p className="text-gray-300 mt-2">{selectedProduct.desc}</p>
               {selectedProduct.harga && (
-                <p className="text-green-400 text-xl font-bold mt-3">
-                  {selectedProduct.harga}
-                </p>
+                <p className="text-green-400 text-xl font-bold mt-3">{selectedProduct.harga}</p>
               )}
             </div>
           </div>
