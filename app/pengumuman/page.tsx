@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
-import { X, Calendar, Image as ImageIcon, Megaphone, Maximize2 } from "lucide-react";
+import { X, Calendar, Image as ImageIcon, Megaphone } from "lucide-react";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
 import { PENGUMUMAN_MASJID } from "../data";
@@ -23,48 +23,6 @@ const KATEGORI_STYLE: Record<string, { bg: string; text: string; icon: string; l
   umum:     { bg: "#f3f4f6", text: "#374151", icon: "📢", label: { id: "Umum",     en: "General",      ko: "일반"     } },
 };
 
-// ── Lightbox Component ───────────────────────────────────────
-function Lightbox({
-  imageUrl,
-  title,
-  onClose,
-}: {
-  imageUrl: string;
-  title: string;
-  onClose: () => void;
-}) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 md:p-8"
-      onClick={onClose}
-    >
-      <div className="relative max-w-5xl w-full h-full flex flex-col items-center justify-center" onClick={e => e.stopPropagation()}>
-        <button
-          onClick={onClose}
-          className="absolute -top-12 right-0 text-white/70 hover:text-white transition-colors p-2"
-          aria-label="Tutup"
-        >
-          <X className="w-8 h-8" />
-        </button>
-        <img
-          src={imageUrl}
-          alt={title}
-          className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
-        />
-        <div className="absolute -bottom-12 left-0 right-0 text-center">
-          <p className="text-white font-medium text-lg">{title}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ── Modal detail pengumuman ───────────────────────────────────
 function DetailModal({
   item,
@@ -79,14 +37,13 @@ function DetailModal({
   const judul   = item.judul[lang as keyof typeof item.judul];
   const isi     = item.isi[lang as keyof typeof item.isi];
   const katLabel = style.label[lang as keyof typeof style.label];
-  const [showLightbox, setShowLightbox] = useState(false);
 
   // Tutup modal ketika tekan Escape
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !showLightbox) onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, showLightbox]);
+  }, [onClose]);
 
   // Kunci scroll body saat modal terbuka
   useEffect(() => {
@@ -95,110 +52,106 @@ function DetailModal({
   }, []);
 
   return (
-    <>
-      {showLightbox && item.gambar && (
-        <Lightbox 
-          imageUrl={item.gambar} 
-          title={judul} 
-          onClose={() => setShowLightbox(false)} 
-        />
-      )}
-      
-      {/* Backdrop */}
+    /* Backdrop */
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(6px)" }}
+      onClick={onClose}
+    >
+      {/* Modal panel — klik di dalam tidak tutup */}
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4"
-        style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
-        onClick={onClose}
+        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto flex flex-col"
+        onClick={e => e.stopPropagation()}
       >
-        {/* Modal panel — klik di dalam tidak tutup */}
-        <div
-          className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
-          onClick={e => e.stopPropagation()}
+        {/* Tombol tutup melayang */}
+        <button
+          onClick={onClose}
+          className="fixed top-6 right-6 z-[60] w-10 h-10 rounded-full flex items-center justify-center transition-all bg-white/20 hover:bg-white/40 text-white backdrop-blur-md border border-white/20 md:flex hidden"
+          aria-label="Tutup"
         >
-          {/* Tombol tutup */}
-          <button
+          <X className="w-6 h-6" />
+        </button>
+
+        {/* Header Mobile (Tutup) */}
+        <div className="md:hidden flex justify-end p-4 absolute top-0 right-0 z-10">
+           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-            style={{ background: "rgba(0,0,0,0.08)" }}
-            aria-label="Tutup"
+            className="w-8 h-8 rounded-full flex items-center justify-center bg-black/10 backdrop-blur-sm"
           >
-            <X className="w-5 h-5 text-gray-700" />
+            <X className="w-5 h-5 text-gray-800" />
           </button>
+        </div>
 
-          {/* Gambar */}
-          {item.gambar ? (
-            <div 
-              className="h-56 sm:h-72 overflow-hidden rounded-t-2xl bg-gray-100 relative group cursor-zoom-in"
-              onClick={() => setShowLightbox(true)}
-            >
-              <img
-                src={item.gambar}
-                alt={judul}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                <div className="bg-white/90 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-                  <Maximize2 className="w-5 h-5 text-green-700" />
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="h-32 flex items-center justify-center rounded-t-2xl"
-                 style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}>
-              <span className="text-5xl">{style.icon}</span>
-            </div>
-          )}
+        {/* Area Gambar - Menampilkan Gambar Secara Penuh */}
+        {item.gambar ? (
+          <div className="w-full bg-gray-900 flex items-center justify-center min-h-[300px] md:min-h-[400px]">
+            <img
+              src={item.gambar}
+              alt={judul}
+              className="max-w-full max-h-[70vh] object-contain shadow-lg"
+            />
+          </div>
+        ) : (
+          <div className="h-32 flex items-center justify-center"
+               style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}>
+            <span className="text-5xl">{style.icon}</span>
+          </div>
+        )}
 
-          {/* Konten */}
-          <div className="p-6 sm:p-8">
-            {/* Badge kategori + tanggal */}
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
+        {/* Konten Detail di Bawah Gambar */}
+        <div className="p-6 sm:p-10 bg-white">
+          {/* Badge kategori + tanggal */}
+          <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
+            <div className="flex gap-2 items-center">
               <span
-                className="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1"
+                className="text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm"
                 style={{ background: style.bg, color: style.text }}
               >
                 {style.icon} {katLabel}
               </span>
               {item.pinned && (
-                <span className="text-xs font-bold px-2 py-0.5 rounded"
-                      style={{ background: "#f0fdf4", color: "#15803d" }}>
+                <span className="text-xs font-bold px-3 py-1.5 rounded-full shadow-sm"
+                      style={{ background: "#fef9c3", color: "#a16207" }}>
                   📌 {t(lang as any, "pengumuman_pinned")}
                 </span>
               )}
-              <span className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
-                <Calendar className="w-3 h-3" />
-                {new Date(item.tanggal).toLocaleDateString(
-                  lang === "id" ? "id-ID" : lang === "ko" ? "ko-KR" : "en-US",
-                  { year: "numeric", month: "long", day: "numeric" }
-                )}
-              </span>
             </div>
-
-            {/* Judul */}
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug mb-4"
-                style={{ fontFamily: "var(--font-display)" }}>
-              {judul}
-            </h2>
-
-            {/* Isi — render newline sebagai paragraf */}
-            <div className="text-gray-600 leading-relaxed space-y-3">
-              {isi.split("\n").filter(Boolean).map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-
-            {/* Tombol tutup bawah */}
-            <button
-              onClick={onClose}
-              className="mt-8 w-full py-3 rounded-xl text-white font-semibold transition-colors"
-              style={{ background: "#15803d" }}
-            >
-              ← {({ id: "Kembali", en: "Back", ko: "돌아가기" } as Record<string,string>)[lang] ?? "Kembali"}
-            </button>
+            <span className="text-sm text-gray-400 font-medium flex items-center gap-2">
+              <Calendar className="w-4 h-4" />
+              {new Date(item.tanggal).toLocaleDateString(
+                lang === "id" ? "id-ID" : lang === "ko" ? "ko-KR" : "en-US",
+                { year: "numeric", month: "long", day: "numeric" }
+              )}
+            </span>
           </div>
+
+          {/* Judul */}
+          <h2 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight mb-6"
+              style={{ fontFamily: "var(--font-display)" }}>
+            {judul}
+          </h2>
+
+          {/* Garis Pemisah Halus */}
+          <div className="w-16 h-1 bg-green-600 rounded-full mb-8"></div>
+
+          {/* Isi — render newline sebagai paragraf */}
+          <div className="text-gray-700 leading-relaxed space-y-5 text-lg">
+            {isi.split("\n").filter(Boolean).map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
+
+          {/* Tombol Kembali (Bawah) */}
+          <button
+            onClick={onClose}
+            className="mt-12 w-full py-4 rounded-2xl text-white font-bold text-lg transition-all hover:brightness-110 shadow-lg shadow-green-900/10"
+            style={{ background: "linear-gradient(135deg, #15803d, #16a34a)" }}
+          >
+            {({ id: "Tutup Pengumuman", en: "Close Announcement", ko: "닫기" } as Record<string,string>)[lang] ?? "Tutup"}
+          </button>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
