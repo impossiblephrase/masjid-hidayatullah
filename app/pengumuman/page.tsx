@@ -60,7 +60,7 @@ function DetailModal({
     >
       {/* Modal panel — klik di dalam tidak tutup */}
       <div
-        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto flex flex-col"
+        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto flex flex-col"
         onClick={e => e.stopPropagation()}
       >
         {/* Tombol tutup melayang */}
@@ -84,22 +84,24 @@ function DetailModal({
 
         {/* Area Gambar - Menampilkan Gambar Secara Penuh mengikuti lebar */}
         {item.gambar ? (
-          <div className="w-full h-[250px] md:h-[350px] overflow-hidden rounded-t-2xl">
+          <div className="w-full max-h-[500px] object-cover block rounded-t-lg">
             <img
               src={item.gambar}
               alt={judul}
-              className="w-full h-full object-cover"
+              className="w-full h-auto block rounded-t-2xl"
             />
           </div>
         ) : (
-          <div className="h-32 flex items-center justify-center rounded-t-2xl"
-               style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}>
+          <div
+            className="h-32 flex items-center justify-center rounded-t-lg"
+            style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}
+          >
             <span className="text-5xl">{style.icon}</span>
           </div>
         )}
 
         {/* Konten Detail di Bawah Gambar */}
-        <div className="p-6 sm:p-10 bg-white">
+        <div className="p-6 sm:p-10 bg-white max-w-3xl mx-auto">
           {/* Badge kategori + tanggal */}
           <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
             <div className="flex gap-2 items-center">
