@@ -20,6 +20,21 @@ export default function KoperasiPage() {
   const [produkCMS, setProdukCMS] = useState<any[] | null>(null);
   const [pengumumanCMS, setPengumumanCMS] = useState<any[] | null>(null);
   const [loading, setLoading] = useState(true);
+  const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
+
+
+  // untuk pop up gambar
+  useEffect(() => {
+    if (selectedProduct) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+  
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedProduct]);
 
   // Fetch dari Contentful
   useEffect(() => {
@@ -222,13 +237,23 @@ export default function KoperasiPage() {
 
                   {/* Image / Emoji area */}
                   {prod.gambarUrl ? (
-                    <div className="aspect-[4/3] overflow-hidden bg-gray-100">
-                      <img
-                        src={prod.gambarUrl}
-                        alt={nama} 
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                    <div
+                    className="h-56 overflow-hidden bg-gray-100 cursor-pointer"
+                    onClick={() =>
+                      setSelectedProduct({
+                        ...prod,
+                        nama,
+                        desc,
+                        katLabel,
+                      })
+                    }
+                  >
+                    <img
+                      src={prod.gambarUrl}
+                      alt={nama}
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                  </div>
                   ) : (
                     <div className="h-36 flex items-center justify-center text-5xl"
                          style={{ background: prod.tersedia
@@ -289,6 +314,52 @@ export default function KoperasiPage() {
           </p>
         </div>
       </div>
+      {selectedProduct && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setSelectedProduct(null)}
+        >
+          <div
+            className="relative max-w-5xl w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={selectedProduct.gambarUrl}
+              alt={selectedProduct.nama}
+              className="w-full max-h-[85vh] object-contain rounded-xl bg-white"
+            />
+
+            <button
+              onClick={() => setSelectedProduct(null)}
+              className="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white"
+            >
+              ✕
+            </button>
+
+            <div className="mt-4 text-white">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="px-2 py-1 rounded bg-green-700 text-xs">
+                  {selectedProduct.katLabel}
+                </span>
+              </div>
+
+              <h2 className="text-2xl font-bold">
+                {selectedProduct.nama}
+              </h2>
+
+              <p className="text-gray-300 mt-2">
+                {selectedProduct.desc}
+              </p>
+
+              {selectedProduct.harga && (
+                <p className="text-green-400 text-xl font-bold mt-3">
+                  {selectedProduct.harga}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
