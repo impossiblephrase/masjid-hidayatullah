@@ -222,10 +222,10 @@ export default function KoperasiPage() {
 
                   {/* Image / Emoji area */}
                   {prod.gambarUrl ? (
-                    <div className="h-36 overflow-hidden bg-gray-100">
+                    <div className="aspect-[4/3] overflow-hidden bg-gray-100">
                       <img
                         src={prod.gambarUrl}
-                        alt={nama}
+                        alt={nama} 
                         className="w-full h-full object-cover"
                       />
                     </div>
