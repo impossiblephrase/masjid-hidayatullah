@@ -157,6 +157,7 @@ export const TRANSLATIONS = {
     pengumuman_empty:          "Belum ada pengumuman.",
     pengumuman_no_image:       "Tidak ada gambar",
     pengumuman_read_more:      "Selengkapnya",
+    pengumuman_close:      "Kembali ke Pengumuman",  // ← tambah
     pengumuman_contentful_note: "Konten pengumuman dapat dikelola melalui",
     pengumuman_contentful_guide: "Lihat",
     pengumuman_lihat_semua: "Lihat Semua Pengumuman",
@@ -335,6 +336,7 @@ export const TRANSLATIONS = {
     pengumuman_empty:          "No announcements yet.",
     pengumuman_no_image:       "No image",
     pengumuman_read_more:      "Read More",
+    pengumuman_close:      "Back to Announcements",  // ← tambah
     pengumuman_contentful_note: "Announcements can be managed through",
     pengumuman_contentful_guide: "See",
     pengumuman_lihat_semua: "View All Announcements",
@@ -512,6 +514,7 @@ export const TRANSLATIONS = {
     pengumuman_empty:          "아직 공지사항이 없습니다.",
     pengumuman_no_image:       "이미지 없음",
     pengumuman_read_more:      "자세히 보기",
+    pengumuman_close:      "공지사항으로 돌아가기",   // ← tambah
     pengumuman_contentful_note: "공지사항은 다음을 통해 관리할 수 있습니다:",
     pengumuman_contentful_guide: "참조",
     pengumuman_lihat_semua: "모든 공지사항 보기",
