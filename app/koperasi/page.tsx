@@ -232,16 +232,21 @@ export default function KoperasiPage() {
 
                   {/* Informasi produk (tanpa deskripsi) */}
                   <div className="p-2 flex flex-col gap-1">
-                    {/* Kategori hanya tampil di desktop */}
+                    {/* Kategori (hanya desktop) */}
                     <span className="hidden sm:inline-block text-[10px] text-green-700 bg-green-50 px-1.5 py-0.5 rounded-full self-start">
                       {katLabel}
                     </span>
-                    
-                    {/* Nama produk - max 2 baris */}
+                                      
+                    {/* Nama produk */}
                     <h3 className="font-semibold text-gray-800 text-xs leading-tight line-clamp-2 min-h-[2rem]">
                       {nama}
                     </h3>
-                    
+                                      
+                    {/* ✨ DESKRIPSI dengan teks sangat kecil ✨ */}
+                    <p className="text-[10px] text-gray-400 leading-tight line-clamp-2 mt-0.5">
+                      {desc}
+                    </p>
+                                      
                     {/* Harga */}
                     {prod.harga ? (
                       <div className="font-bold text-green-700 text-sm mt-0.5">
