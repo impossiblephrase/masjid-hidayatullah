@@ -84,11 +84,11 @@ function DetailModal({
 
         {/* Area Gambar - Menampilkan Gambar Secara Penuh mengikuti lebar */}
         {item.gambar ? (
-          <div className="w-full max-h-[500px] object-cover block rounded-t-lg">
+          <div className="w-full">
             <img
               src={item.gambar}
               alt={judul}
-              className="w-full h-auto block rounded-t-2xl"
+              className="w-full max-h-[500px] object-cover block rounded-t-lg"
             />
           </div>
         ) : (
