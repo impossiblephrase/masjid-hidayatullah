@@ -215,6 +215,7 @@ export type PengumumanMasjid = {
   kategori: "kajian" | "sosial" | "kegiatan" | "umum";
   pinned: boolean;
   aktif: boolean;
+  gambar?: string;  // ← tambah baris ini
 };
 
 export const PENGUMUMAN_MASJID: PengumumanMasjid[] = [
