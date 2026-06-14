@@ -5,9 +5,15 @@ const TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN ?? "";
 const BASE = `https://cdn.contentful.com/spaces/${SPACE}/environments/master`;
 
 function unwrap(field: any): any {
-  if (field?.en !== undefined) {
-    return { id: field.id ?? "", en: field.en ?? "", ko: field.ko ?? "" };
+  // Contentful localized field: key bisa "en-US" atau "id"
+  if (field?.["en-US"] !== undefined || field?.["id"] !== undefined) {
+    return {
+      id:  field["id"]    ?? field["en-US"] ?? "",
+      en:  field["en-US"] ?? field["id"]    ?? "",
+      ko:  field["ko"]    ?? field["en-US"] ?? "",
+    };
   }
+  // Sudah dinormalisasi atau plain string
   return field;
 }
 

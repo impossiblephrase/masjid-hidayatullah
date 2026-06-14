@@ -345,6 +345,14 @@ export default function Home() {
                       <p className="text-gray-500 text-sm leading-relaxed flex-1">
                         {item.isi[lang as keyof typeof item.isi]}
                       </p>
+                      {item.gambar && (
+                        <img
+                          src={item.gambar}
+                          alt={item.judul[lang as keyof typeof item.judul]}
+                          className="mt-3 rounded-lg w-full object-cover"
+                          style={{ maxHeight: "140px" }}
+                        />
+                      )}
                       <div className="mt-4 pt-4 flex items-center justify-between"
                            style={{ borderTop: "1px solid #f3f4f6" }}>
                         <span className="text-gray-400 text-xs">📅 {item.tanggal}</span>
