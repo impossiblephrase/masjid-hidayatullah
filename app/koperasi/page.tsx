@@ -238,7 +238,7 @@ export default function KoperasiPage() {
                   {/* Image / Emoji area */}
                   {prod.gambarUrl ? (
                     <div
-                    className="h-56 overflow-hidden bg-gray-100 cursor-pointer"
+                    className="h-64 overflow-hidden bg-gray-100 cursor-pointer"
                     onClick={() =>
                       setSelectedProduct({
                         ...prod,
