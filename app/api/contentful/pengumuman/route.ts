@@ -19,6 +19,20 @@ function unwrap(field: any): any {
   };
 }
 
+// Khusus untuk long text / desc yang hanya punya 2 locale (id + en-US)
+// Markdown string, bukan di-truncate atau dimodifikasi
+function unwrapLongText(field: any): any {
+  if (!field) return { id: "", en: "" };
+
+  // Jika sudah berupa string biasa (bukan terlokalisasi)
+  if (typeof field === "string") return { id: field, en: field };
+
+  return {
+    id: field["id"]    ?? field["en-US"] ?? "",
+    en: field["en-US"] ?? field["id"]    ?? "",
+  };
+}
+
 export async function GET() {
   if (!SPACE || !TOKEN) {
     return NextResponse.json([], { status: 200 });

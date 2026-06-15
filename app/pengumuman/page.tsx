@@ -4,6 +4,8 @@ import { X, Calendar, Image as ImageIcon, Megaphone } from "lucide-react";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
 import { PENGUMUMAN_MASJID } from "../data";
+import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
 
 type AnnouncementWithImage = {
   id: string;
@@ -137,10 +139,8 @@ function DetailModal({
           <div className="w-16 h-1 bg-green-600 rounded-full mb-2"></div>
 
           {/* Isi — render newline sebagai paragraf */}
-          <div className="text-gray-700 leading-relaxed space-y-5 text-base">
-            {isi.split("\n").filter(Boolean).map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
+          <div className="text-gray-700 leading-relaxed text-base prose prose-sm max-w-none prose-headings:text-gray-900 prose-a:text-green-700">
+            <ReactMarkdown remarkPlugins={[remarkBreaks]}>{isi}</ReactMarkdown>
           </div>
 
           {/* Tombol Kembali (Bawah) */}
