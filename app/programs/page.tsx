@@ -446,20 +446,18 @@ export default function ProgramsPage() {
                 const desc     = getLang(featured.description, lang);
                 const schedule = featured.schedule ? getLang(featured.schedule, lang) : null;
                 return (
-                  <div style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: 48,
-                    borderBottom: "1px solid #f0fdf4",
-                    padding: "48px 0",
-                    alignItems: "center",
-                  }}>
+                  <div
+                    // Ganti properti style dengan className Tailwind CSS
+                    className="grid grid-cols-1 gap-6 py-6 items-center
+                               md:grid-cols-2 md:gap-12 md:py-12"
+                  >
                     {/* Image side */}
-                    <div style={{
-                      position: "relative", overflow: "hidden",
-                      aspectRatio: "4/3", borderRadius: 16,
-                      cursor: featured.imageUrl ? "zoom-in" : "default",
-                    }}
+                    <div
+                      style={{
+                        position: "relative", overflow: "hidden",
+                        aspectRatio: "4/3", borderRadius: 16,
+                        cursor: featured.imageUrl ? "zoom-in" : "default",
+                      }}
                       onClick={() => featured.imageUrl && openLightbox(featured.imageUrl, title)}
                     >
                       {featured.imageUrl ? (
@@ -477,7 +475,7 @@ export default function ProgramsPage() {
                           <span style={{ fontSize: 80, opacity: 0.85 }}>{ICON_EMOJI[featured.icon] ?? "🕌"}</span>
                         </div>
                       )}
-
+              
                       {/* Featured badge */}
                       <div style={{
                         position: "absolute", top: 20, left: 20,
@@ -489,7 +487,7 @@ export default function ProgramsPage() {
                         Program Utama
                       </div>
                     </div>
-
+                    
                     {/* Text side */}
                     <div style={{
                       padding: "0 8px",
@@ -504,7 +502,7 @@ export default function ProgramsPage() {
                       }}>
                         {ICON_NODE[featured.icon] ?? ICON_NODE.mosque}
                       </div>
-
+                    
                       <h2 style={{
                         fontFamily: "var(--font-display)",
                         fontSize: 28, fontWeight: 700,
@@ -512,13 +510,13 @@ export default function ProgramsPage() {
                       }}>
                         {title}
                       </h2>
-
+                    
                       <div style={{ width: 48, height: 3, background: "#16a34a", borderRadius: 2 }} />
-
+                    
                       <p style={{ fontSize: 15, lineHeight: 1.8, color: "#374151", margin: 0 }}>
                         {desc}
                       </p>
-
+                    
                       {schedule && (
                         <div style={{
                           display: "flex", alignItems: "flex-start", gap: 12,
