@@ -68,7 +68,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div>
+          {/* <div>
             <h4 className="text-white text-sm font-semibold mb-4">{t(lang, "footer_program")}</h4>
             <ul className="space-y-2.5 text-sm">
               {PROGRAMS.map(p => (
@@ -79,7 +79,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           <div>
             <h4 className="text-white text-sm font-semibold mb-4">{t(lang, "footer_links")}</h4>
