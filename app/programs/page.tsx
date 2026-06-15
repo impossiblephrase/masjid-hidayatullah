@@ -63,6 +63,7 @@ function ProgramModal({ program, lang, onClose }: {
   const description = getLang(program.description, lang);
   const schedule    = program.schedule ? getLang(program.schedule, lang) : null;
   const icon        = PROGRAM_ICONS[program.icon] ?? PROGRAM_ICONS.mosque;
+  const [lightbox, setLightbox] = useState(false);
 
   return (
     <div
@@ -71,18 +72,19 @@ function ProgramModal({ program, lang, onClose }: {
       onClick={onClose}
     >
       <div
-        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}
       >
         {/* Header gambar / gradient */}
         {program.imageUrl ? (
-          <div className="relative h-56 overflow-hidden rounded-t-2xl">
+          <div className="relative h-80 overflow-hidden rounded-t-2xl bg-black">
             <img
               src={program.imageUrl}
               alt={title}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5), transparent)" }} />
+              className="relative z-10 w-full h-full object-contain cursor-zoom-in"
+              onClick={() => setLightbox(true)}
+          />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5), transparent)" }} />
             <button
               onClick={onClose}
               className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-white transition-colors"
@@ -148,6 +150,27 @@ function ProgramModal({ program, lang, onClose }: {
           </a> */}
         </div>
       </div>
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.92)" }}
+          onClick={() => setLightbox(false)}
+        >
+          <button
+            className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-white"
+            style={{ background: "rgba(255,255,255,0.15)" }}
+            onClick={() => setLightbox(false)}
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <img
+            src={program.imageUrl!}
+            alt={title}
+            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
