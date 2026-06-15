@@ -66,6 +66,13 @@ function calcJumat(dhuhrStr: string) {
   return { adzan: dhuhrStr, mulai: fmt(mulai), selesai: fmt(selesai) };
 }
 
+// ── Helper: potong teks untuk preview ────────────────────────
+function truncateText(text: string, length: number = 120) {
+  if (!text) return "";
+  if (text.length <= length) return text;
+  return text.substring(0, length).trim() + "...";
+}
+
 export default function Home() {
   const router = useRouter();
   const { lang } = useLang();
@@ -343,7 +350,7 @@ export default function Home() {
                         {item.judul[lang as keyof typeof item.judul]}
                       </h3>
                       <p className="text-gray-500 text-sm leading-relaxed flex-1">
-                        {item.isi[lang as keyof typeof item.isi]}
+                        {truncateText(item.isi[lang as keyof typeof item.isi])}
                       </p>
                       {item.gambar && (
                         <img
