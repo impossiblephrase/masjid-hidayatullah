@@ -125,7 +125,7 @@ function ProgramModal({ program, lang, onClose }: {
 
           {/* Jadwal */}
           {schedule && (
-            <div className="flex items-start gap-3 p-4 rounded-xl mb-5"
+            <div className="flex items-start gap-3 p-4 rounded-xl mb-0"
                  style={{ background: "#f0fdf4", border: "1px solid #bbf7d0" }}>
               <Clock className="w-4 h-4 text-green-700 flex-shrink-0 mt-0.5" />
               <div>
@@ -138,14 +138,14 @@ function ProgramModal({ program, lang, onClose }: {
           )}
 
           {/* CTA */}
-          <a
+          {/* <a
             href="#contact"
             onClick={onClose}
             className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-white font-semibold text-sm transition-opacity hover:opacity-90"
             style={{ background: "linear-gradient(135deg, #15803d, #16a34a)" }}
           >
             Hubungi Kami <ArrowRight className="w-4 h-4" />
-          </a>
+          </a> */}
         </div>
       </div>
     </div>
