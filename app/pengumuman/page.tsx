@@ -37,6 +37,7 @@ function DetailModal({
   const judul   = item.judul[lang as keyof typeof item.judul];
   const isi     = item.isi[lang as keyof typeof item.isi];
   const katLabel = style.label[lang as keyof typeof style.label];
+  const [lightbox, setLightbox] = useState(false);
 
   // Tutup modal ketika tekan Escape
   useEffect(() => {
@@ -85,10 +86,11 @@ function DetailModal({
         {/* Area Gambar - Menampilkan Gambar Secara Penuh mengikuti lebar */}
         {item.gambar ? (
           <div className="w-full">
-            <img
+           <img
               src={item.gambar}
               alt={judul}
-              className="w-full h-auto block rounded-t-2xl"
+              className="w-full h-auto block rounded-t-2xl cursor-zoom-in"
+              onClick={() => setLightbox(true)}
             />
           </div>
         ) : (
@@ -151,6 +153,27 @@ function DetailModal({
           </button>
         </div>
       </div>
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.92)" }}
+          onClick={() => setLightbox(false)}
+        >
+          <button
+            className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-white"
+            style={{ background: "rgba(255,255,255,0.15)" }}
+            onClick={() => setLightbox(false)}
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <img
+            src={item.gambar!}
+            alt={judul}
+            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
