@@ -6,6 +6,7 @@ import { t } from "../i18n";
 import { PENGUMUMAN_MASJID } from "../data";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
+import Image from "next/image";
 
 type AnnouncementWithImage = {
   id: string;
@@ -140,7 +141,20 @@ function DetailModal({
 
           {/* Isi — render newline sebagai paragraf */}
           <div className="text-gray-700 leading-relaxed text-base prose prose-sm max-w-none prose-headings:text-gray-900 prose-a:text-green-700">
-            <ReactMarkdown remarkPlugins={[remarkBreaks]}>{isi}</ReactMarkdown>
+          <ReactMarkdown
+            remarkPlugins={[remarkBreaks]}
+            components={{
+              img: ({ src, alt }) => (
+                <img
+                  src={src}
+                  alt={alt ?? ""}
+                  className="w-full rounded-xl my-4 object-cover"
+                />
+              ),
+            }}
+          >
+            {isi}
+          </ReactMarkdown>
           </div>
 
           {/* Tombol Kembali (Bawah) */}
