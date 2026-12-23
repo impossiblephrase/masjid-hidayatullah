@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
-import { X, Calendar, Image as ImageIcon, Megaphone } from "lucide-react";
+import { Calendar, Megaphone, ArrowRight, Pin } from "lucide-react";
 import CmsHint from "../../components/CmsHint";
 import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
@@ -8,7 +8,8 @@ import { t } from "../i18n";
 import { PENGUMUMAN_MASJID } from "../data";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import Image from "next/image";
+import Sheet from "../../components/Sheet";
+import ScrollReveal from "../../components/ScrollReveal";
 
 type AnnouncementWithImage = {
   id: string;
@@ -21,176 +22,50 @@ type AnnouncementWithImage = {
   gambar?: string;
 };
 
-const KATEGORI_STYLE: Record<string, { bg: string; text: string; icon: string; label: { id: string; en: string; ko: string } }> = {
-  kajian:   { bg: "#dbeafe", text: "#1e40af", icon: "📖", label: { id: "Kajian",   en: "Study Circle", ko: "학습 모임" } },
-  sosial:   { bg: "#fce7f3", text: "#9d174d", icon: "", label: { id: "Sosial",   en: "Social",       ko: "사회"     } },
-  kegiatan: { bg: "#fef9c3", text: "#a16207", icon: "📅", label: { id: "Kegiatan", en: "Events",       ko: "행사"     } },
-  umum:     { bg: "#f3f4f6", text: "#374151", icon: "📢", label: { id: "Umum",     en: "General",      ko: "일반"     } },
+const KATEGORI_STYLE: Record<string, { bg: string; text: string; label: { id: string; en: string; ko: string } }> = {
+  kajian:   { bg: "#dcebe2", text: "#0a3f2f", label: { id: "Kajian",   en: "Study Circle", ko: "학습 모임" } },
+  sosial:   { bg: "#f6dfe0", text: "#8a3a45", label: { id: "Sosial",   en: "Social",       ko: "사회" } },
+  kegiatan: { bg: "#f0e2b9", text: "#7a5a12", label: { id: "Kegiatan", en: "Events",       ko: "행사" } },
+  umum:     { bg: "#ece6d6", text: "#4a5b52", label: { id: "Umum",     en: "General",      ko: "일반" } },
 };
 
-// ── Modal detail pengumuman ───────────────────────────────────
-function DetailModal({
-  item,
-  lang,
-  onClose,
-}: {
-  item: AnnouncementWithImage;
-  lang: string;
-  onClose: () => void;
-}) {
-  const style   = KATEGORI_STYLE[item.kategori] ?? KATEGORI_STYLE.umum;
-  const judul   = item.judul[lang as keyof typeof item.judul];
-  const isi     = item.isi[lang as keyof typeof item.isi];
-  const katLabel = style.label[lang as keyof typeof style.label];
-  const [lightbox, setLightbox] = useState(false);
+const fmtDate = (d: string, lang: string) => {
+  const dt = new Date(d);
+  if (isNaN(dt.getTime())) return d;
+  return dt.toLocaleDateString(lang === "ko" ? "ko-KR" : lang === "en" ? "en-GB" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
+};
 
-  // Tutup modal ketika tekan Escape
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  // Kunci scroll body saat modal terbuka
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
-
+function Cover({ item, className = "" }: { item: AnnouncementWithImage; className?: string }) {
+  if (item.gambar) return <img src={item.gambar} alt="" className={`w-full object-cover ${className}`} />;
   return (
-    /* Backdrop */
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(6px)" }}
-      onClick={onClose}
-    >
-      {/* Modal panel — klik di dalam tidak tutup */}
-      <div
-        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto flex flex-col"
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Tombol tutup melayang */}
-        <button
-          onClick={onClose}
-          className="fixed top-6 right-6 z-[60] w-10 h-10 rounded-full flex items-center justify-center transition-all bg-white/20 hover:bg-white/40 text-white backdrop-blur-md border border-white/20 md:flex hidden"
-          aria-label="Tutup"
-        >
-          <X className="w-6 h-6" />
-        </button>
+    <div className={`gelap relative flex items-center justify-center overflow-hidden ${className}`} style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}>
+      <div className="pola-emas absolute inset-0" aria-hidden />
+      <Megaphone className="relative h-12 w-12 text-emas-light/80" />
+    </div>
+  );
+}
 
-        {/* Header Mobile (Tutup) */}
-        <div className="md:hidden flex justify-end p-4 absolute top-0 right-0 z-10">
-           <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center bg-black/10 backdrop-blur-sm"
-          >
-            <X className="w-5 h-5 text-gray-800" />
-          </button>
+function DetailModal({ item, lang, onClose }: { item: AnnouncementWithImage; lang: string; onClose: () => void }) {
+  const style = KATEGORI_STYLE[item.kategori] ?? KATEGORI_STYLE.umum;
+  const judul = item.judul[lang as keyof typeof item.judul];
+  const isi = item.isi[lang as keyof typeof item.isi];
+  const l = lang as "id" | "en" | "ko";
+  return (
+    <Sheet onClose={onClose} label={judul}>
+      <Cover item={item} className="aspect-[16/9]" />
+      <div className="space-y-4 px-6 pb-8 pt-6 sm:px-9">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: style.bg, color: style.text }}>{style.label[l]}</span>
+          {item.pinned && <span className="inline-flex items-center gap-1 rounded-full bg-emas-soft px-3 py-1 text-xs font-semibold text-emas"><Pin className="h-3 w-3" />{t(l, "pengumuman_pinned")}</span>}
+          <span className="inline-flex items-center gap-1 text-xs text-tinta-soft"><Calendar className="h-3.5 w-3.5" />{fmtDate(item.tanggal, lang)}</span>
         </div>
-
-        {/* Area Gambar - Menampilkan Gambar Secara Penuh mengikuti lebar */}
-        {item.gambar ? (
-          <div className="w-full">
-           <img
-              src={item.gambar}
-              alt={judul}
-              className="w-full h-auto block rounded-t-2xl cursor-zoom-in"
-              onClick={() => setLightbox(true)}
-            />
-          </div>
-        ) : (
-          <div className="h-32 flex items-center justify-center rounded-t-2xl"
-               style={{ background: "linear-gradient(135deg, #eef6f1, #dcebe2)" }}>
-            <span className="text-5xl">{style.icon}</span>
-          </div>
-        )}
-
-        {/* Konten Detail di Bawah Gambar */}
-        <div className="p-6 sm:p-10 bg-white">
-          {/* Badge kategori + tanggal */}
-          <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
-            <div className="flex gap-2 items-center">
-              <span
-                className="text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm"
-                style={{ background: style.bg, color: style.text }}
-              >
-                {style.icon} {katLabel}
-              </span>
-              {item.pinned && (
-                <span className="text-xs font-bold px-3 py-1.5 rounded-full shadow-sm"
-                      style={{ background: "#fef9c3", color: "#a16207" }}>
-                  📌 {t(lang as any, "pengumuman_pinned")}
-                </span>
-              )}
-            </div>
-            <span className="text-sm text-gray-400 font-medium flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
-              {new Date(item.tanggal).toLocaleDateString(
-                lang === "id" ? "id-ID" : lang === "ko" ? "ko-KR" : "en-US",
-                { year: "numeric", month: "long", day: "numeric" }
-              )}
-            </span>
-          </div>
-
-          {/* Judul */}
-          <h2 className="text-lg md:text-xl font-bold text-gray-900 leading-tight mb-6"
-              style={{ fontFamily: "var(--font-display)" }}>
-            {judul}
-          </h2>
-
-          {/* Garis Pemisah Halus */}
-          <div className="w-16 h-1 bg-green-600 rounded-full mb-2"></div>
-
-          {/* Isi — render newline sebagai paragraf */}
-          <div className="text-gray-700 leading-relaxed text-base prose prose-sm max-w-none prose-headings:text-gray-900 prose-a:text-green-700">
-          <ReactMarkdown
-            remarkPlugins={[remarkBreaks]}
-            components={{
-              img: ({ src, alt }) => (
-                <img
-                  src={src}
-                  alt={alt ?? ""}
-                  className="w-full rounded-xl my-4 object-cover"
-                />
-              ),
-            }}
-          >
-            {isi}
-          </ReactMarkdown>
-          </div>
-
-          {/* Tombol Kembali (Bawah) */}
-          <button
-            onClick={onClose}
-            className="mt-12 w-full py-4 rounded-2xl text-white font-bold text-base transition-all hover:brightness-110 shadow-lg shadow-green-900/10"
-            style={{ background: "linear-gradient(135deg, #0f5a43, #1b7456)" }}
-          >
-            {({ id: "Tutup Pengumuman", en: "Close Announcement", ko: "닫기" } as Record<string,string>)[lang] ?? "Tutup"}
-          </button>
+        <h2 className="text-3xl leading-tight text-tinta">{judul}</h2>
+        <div className="h-1 w-12 rounded-full bg-emas" />
+        <div className="prose prose-sm max-w-none leading-relaxed text-tinta-soft [&_a]:text-zamrud [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-3 [&_strong]:text-tinta">
+          <ReactMarkdown remarkPlugins={[remarkBreaks]}>{isi}</ReactMarkdown>
         </div>
       </div>
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
-          style={{ background: "rgba(0,0,0,0.92)" }}
-          onClick={() => setLightbox(false)}
-        >
-          <button
-            className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-white"
-            style={{ background: "rgba(255,255,255,0.15)" }}
-            onClick={() => setLightbox(false)}
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <img
-            src={item.gambar!}
-            alt={judul}
-            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
-            onClick={e => e.stopPropagation()}
-          />
-        </div>
-      )}
-    </div>
+    </Sheet>
   );
 }
 
@@ -241,161 +116,71 @@ export default function PengumumanPage() {
     return Array.from(cats);
   }, [pengumuman]);
 
+  const chip = (on: boolean) =>
+    `rounded-full border px-4 py-2 text-sm font-semibold transition-all ${on ? "border-zamrud bg-zamrud text-kertas shadow-md" : "border-emas/30 bg-white text-tinta-soft hover:border-emas hover:text-zamrud"}`;
+
   return (
     <div className="min-h-screen bg-kertas">
-      {/* Modal */}
-      {activeItem && (
-        <DetailModal
-          item={activeItem}
-          lang={lang}
-          onClose={() => setActiveItem(null)}
-        />
-      )}
+      {activeItem && <DetailModal item={activeItem} lang={lang} onClose={() => setActiveItem(null)} />}
 
-      {/* Hero */}
       <PageHero
-          icon={<Megaphone className="h-5 w-5" />}
-          title1={t(lang, "pengumuman_page_title1")} title2={t(lang, "pengumuman_page_title2")} desc={t(lang, "pengumuman_page_desc")}
-        />
+        icon={<Megaphone className="h-5 w-5" />}
+        title1={t(lang, "pengumuman_page_title1")} title2={t(lang, "pengumuman_page_title2")} desc={t(lang, "pengumuman_page_desc")}
+      />
 
-
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        {/* Filter kategori */}
-        {categories.length > 0 && (
-          <div className="mb-8">
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setSelectedKat(null)}
-                className="px-4 py-2 rounded-full text-sm font-medium transition-all"
-                style={{
-                  background: !selectedKat ? "#0f5a43" : "white",
-                  color:      !selectedKat ? "white" : "#374151",
-                  border:     !selectedKat ? "1px solid #0f5a43" : "1px solid #e5e7eb",
-                  boxShadow:  !selectedKat ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
-                }}
-              >
-                {t(lang, "pengumuman_filter_all")}
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 md:py-16 lg:px-12">
+        {categories.length > 1 && (
+          <div className="mb-10 flex flex-wrap gap-2">
+            <button onClick={() => setSelectedKat(null)} className={chip(!selectedKat)}>{t(lang, "pengumuman_filter_all")}</button>
+            {categories.map(k => (
+              <button key={k} onClick={() => setSelectedKat(k)} className={chip(selectedKat === k)}>
+                {(KATEGORI_STYLE[k] ?? KATEGORI_STYLE.umum).label[lang as "id" | "en" | "ko"]}
               </button>
-              {categories.map(kat => {
-                const s = KATEGORI_STYLE[kat] ?? KATEGORI_STYLE.umum;
-                return (
-                  <button
-                    key={kat}
-                    onClick={() => setSelectedKat(kat)}
-                    className="px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5"
-                    style={{
-                      background: selectedKat === kat ? s.bg    : "white",
-                      color:      selectedKat === kat ? s.text  : "#374151",
-                      border:     selectedKat === kat ? `1px solid ${s.text}` : "1px solid #e5e7eb",
-                      boxShadow:  selectedKat === kat ? `0 2px 8px ${s.bg}` : undefined,
-                    }}
-                  >
-                    <span>{s.icon}</span>
-                    {s.label[lang as keyof typeof s.label]}
-                  </button>
-                );
-              })}
-            </div>
+            ))}
           </div>
         )}
 
-        {/* Loading */}
         {loading && (
-          <div className="text-center py-20 text-gray-400">
-            <Megaphone className="w-12 h-12 mx-auto mb-3 opacity-30 animate-pulse" />
-            <p>{t(lang, "pengumuman_loading")}</p>
+          <div className="py-24 text-center text-tinta-soft">
+            <div className="mx-auto mb-4 h-11 w-11 animate-spin rounded-full border-[3px] border-zamrud border-t-transparent" />
+            <p className="text-sm">{t(lang, "pengumuman_loading")}</p>
           </div>
         )}
 
-        {/* Empty */}
         {!loading && filtered.length === 0 && (
-          <div className="text-center py-20 text-gray-400">
-            <Megaphone className="w-12 h-12 mx-auto mb-3 opacity-30" />
-            <p>{t(lang, "pengumuman_empty")}</p>
-          </div>
+          <div className="py-24 text-center text-tinta-soft"><Megaphone className="mx-auto mb-3 h-10 w-10 opacity-30" /><p>{t(lang, "pengumuman_empty")}</p></div>
         )}
 
-        {/* Grid kartu */}
         {!loading && filtered.length > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {filtered.map(item => {
-              const s      = KATEGORI_STYLE[item.kategori] ?? KATEGORI_STYLE.umum;
-              const judul  = item.judul[lang as keyof typeof item.judul];
-              const isi    = item.isi[lang as keyof typeof item.isi];
-              const katLabel = s.label[lang as keyof typeof s.label];
-
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((item, i) => {
+              const style = KATEGORI_STYLE[item.kategori] ?? KATEGORI_STYLE.umum;
+              const judul = item.judul[lang as keyof typeof item.judul];
+              const isi = item.isi[lang as keyof typeof item.isi];
               return (
-                <div
-                  key={item.id}
-                  onClick={() => setActiveItem(item)}
-                  className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col cursor-pointer"
-                >
-                  {/* Gambar */}
-                  {item.gambar ? (
-                    <div 
-                      className="h-48 overflow-hidden bg-gray-100 relative cursor-pointer"
-                      onClick={() => setActiveItem(item)}
-                    >
-                      <img
-                        src={item.gambar}
-                        alt={judul}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                      />
-                      {item.pinned && (
-                        <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold"
-                             style={{ background: "#fef9c3", color: "#a16207" }}>
-                          ⭐ {t(lang, "pengumuman_pinned")}
-                        </div>
-                      )}
+                <ScrollReveal key={item.id} delay={(i % 3) * 0.07}>
+                  <button type="button" onClick={() => setActiveItem(item)}
+                    className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
+                    <div className="relative overflow-hidden">
+                      <Cover item={item} className="aspect-[16/10] transition-transform duration-500 group-hover:scale-105" />
+                      {item.pinned && <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emas px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-zamrud-deep"><Pin className="h-3 w-3" />{t(lang, "pengumuman_pinned")}</span>}
                     </div>
-                  ) : (
-                    <div className="h-48 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-50">
-                      <div className="text-center">
-                        <ImageIcon className="w-12 h-12 text-gray-300 mx-auto mb-2" />
-                        <p className="text-gray-400 text-sm">{t(lang, "pengumuman_no_image")}</p>
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="rounded-full px-3 py-1 text-[0.7rem] font-bold" style={{ background: style.bg, color: style.text }}>{style.label[lang as "id" | "en" | "ko"]}</span>
+                        <span className="text-xs text-tinta-soft">{fmtDate(item.tanggal, lang)}</span>
                       </div>
+                      <h3 className="mb-2 line-clamp-2 text-2xl leading-snug text-tinta">{judul}</h3>
+                      <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-tinta-soft">{isi.replace(/[#*_>`\[\]]/g, "")}</p>
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-zamrud transition-all group-hover:gap-2.5">{t(lang, "pengumuman_read_more")} <ArrowRight className="h-4 w-4" /></span>
                     </div>
-                  )}
-
-                  {/* Konten kartu */}
-                  <div className="p-6 flex flex-col flex-1">
-                    <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                      <span className="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1"
-                            style={{ background: s.bg, color: s.text }}>
-                        <span>{s.icon}</span> {katLabel}
-                      </span>
-                      <span className="text-xs text-gray-400 flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {new Date(item.tanggal).toLocaleDateString(
-                          lang === "id" ? "id-ID" : lang === "ko" ? "ko-KR" : "en-US",
-                          { year: "numeric", month: "short", day: "numeric" }
-                        )}
-                      </span>
-                    </div>
-
-                    <h3 className="font-bold text-lg text-gray-900 mb-2 leading-snug line-clamp-2">
-                      {judul}
-                    </h3>
-                    <p className="text-gray-600 text-sm leading-relaxed flex-1 mb-4 line-clamp-3">
-                      {isi}
-                    </p>
-
-                    {/* Tombol selengkapnya → buka modal */}
-                    <button
-                      onClick={() => setActiveItem(item)}
-                      className="inline-flex items-center gap-1 font-semibold text-sm transition-colors self-start"
-                      style={{ color: "#0f5a43" }}
-                    >
-                      {t(lang, "pengumuman_read_more")} →
-                    </button>
-                  </div>
-                </div>
+                  </button>
+                </ScrollReveal>
               );
             })}
           </div>
         )}
-
-      <CmsHint what={{id:"Pengumuman",en:"Announcements",ko:"공지사항"}} />
+        <CmsHint what={{ id: "Pengumuman", en: "Announcements", ko: "공지사항" }} />
       </div>
     </div>
   );

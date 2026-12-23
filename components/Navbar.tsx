@@ -96,7 +96,7 @@ export default function Navbar() {
   const contact = (
     <a href="/#contact" className={emasBtn} onClick={(e) => click(e, "/", "contact")}>{t(lang, "nav_cta")}</a>
   );
-  const glass = !landing && !pastHero;
+  const glass = !landing && !scrolled;
   const items = links.map(({ href, anchor, key }) => (
     <a key={key} href={hrefOf(href, anchor)} className={pill(isOn(href, anchor), glass)} onClick={(e) => click(e, href, anchor)}>
       {t(lang, key)}

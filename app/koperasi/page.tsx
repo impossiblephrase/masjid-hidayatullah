@@ -1,6 +1,8 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
-import { Search, ShoppingBag, Phone, Clock, Tag, Megaphone, ChevronRight } from "lucide-react";
+import { Search, ShoppingBag, Phone, Clock, Megaphone, MessageCircle } from "lucide-react";
+import Sheet from "../../components/Sheet";
+import ScrollReveal from "../../components/ScrollReveal";
 import CmsHint from "../../components/CmsHint";
 import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
@@ -9,9 +11,9 @@ import { PRODUK_LIST, PENGUMUMAN_LIST, KATEGORI_LIST, type KategoriKey } from ".
 import { MOSQUE } from "../data";
 
 const TIPE_BADGE: Record<string, { bg: string; text: string; label: { id: string; en: string; ko: string } }> = {
-  promo:   { bg: "#fef9c3", text: "#a16207", label: { id: "Promo",     en: "Promo",       ko: "프로모션" } },
-  info:    { bg: "#dbeafe", text: "#1e40af", label: { id: "Info",      en: "Info",        ko: "정보" } },
-  penting: { bg: "#fee2e2", text: "#991b1b", label: { id: "Penting",   en: "Important",   ko: "중요" } },
+  promo:   { bg: "#f0e2b9", text: "#7a5a12", label: { id: "Promo",     en: "Promo",       ko: "프로모션" } },
+  info:    { bg: "#dcebe2", text: "#0a3f2f", label: { id: "Info",      en: "Info",        ko: "정보" } },
+  penting: { bg: "#f6dfe0", text: "#8a3a45", label: { id: "Penting",   en: "Important",   ko: "중요" } },
 };
 
 export default function KoperasiPage() {
@@ -22,17 +24,6 @@ export default function KoperasiPage() {
   const [pengumumanCMS, setPengumumanCMS] = useState<any[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
-
-  useEffect(() => {
-    if (selectedProduct) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [selectedProduct]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -106,36 +97,31 @@ export default function KoperasiPage() {
         />
 
 
-      <div className="max-w-7xl mx-auto px-6 py-10">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 md:py-16 lg:px-12">
         {/* Pengumuman */}
         {pengumumanAktif.length > 0 && (
-          <div className="mb-10">
-            <div className="flex items-center gap-2 mb-4">
-              <Megaphone className="w-5 h-5" style={{ color: "#0f5a43" }} />
-              <h2 className="font-semibold text-gray-900">{t(lang, "kop_promo_title")}</h2>
+          <div className="mb-14">
+            <div className="mb-5 flex items-center gap-4">
+              <span className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em] text-emas">{t(lang, "kop_promo_title")}</span>
+              <span className="h-px flex-1 bg-emas/30" />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {pengumumanAktif.map(p => {
-                const tipeField = p.tipe || "info";
-                const badge = TIPE_BADGE[tipeField] ?? TIPE_BADGE.info;
+                const badge = TIPE_BADGE[p.tipe || "info"] ?? TIPE_BADGE.info;
                 const judulText = typeof p.judul === "string" ? p.judul : p.judul[lang as keyof typeof p.judul];
                 const isiText = typeof p.isi === "string" ? p.isi : p.isi[lang as keyof typeof p.isi];
                 return (
-                  <div key={p.id} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center"
-                         style={{ background: badge.bg }}>
-                      <Megaphone className="w-4 h-4" style={{ color: badge.text }} />
-                    </div>
+                  <div key={p.id} className="flex gap-4 rounded-3xl border border-emas/25 bg-white p-5">
+                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl" style={{ background: badge.bg }}>
+                      <Megaphone className="h-5 w-5" style={{ color: badge.text }} />
+                    </span>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded"
-                              style={{ background: badge.bg, color: badge.text }}>
-                          {badge.label[lang as keyof typeof badge.label]}
-                        </span>
-                        <span className="text-gray-400 text-xs">{p.tanggal}</span>
+                      <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold" style={{ background: badge.bg, color: badge.text }}>{badge.label[lang as keyof typeof badge.label]}</span>
+                        <span className="text-xs text-tinta-soft">{p.tanggal}</span>
                       </div>
-                      <h3 className="font-semibold text-gray-900 text-sm mb-1">{judulText}</h3>
-                      <p className="text-gray-500 text-sm leading-relaxed">{isiText}</p>
+                      <h3 className="mb-1 text-xl leading-snug text-tinta">{judulText}</h3>
+                      <p className="text-sm leading-relaxed text-tinta-soft">{isiText}</p>
                     </div>
                   </div>
                 );
@@ -144,121 +130,65 @@ export default function KoperasiPage() {
           </div>
         )}
 
-        {/* Filter dan Search */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-6">
-          <div className="flex flex-wrap gap-2 flex-1">
-            {KATEGORI_LIST.map(kat => (
-              <button key={kat.key}
-                      onClick={() => setActiveKat(kat.key)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all"
-                      style={{
-                        background: activeKat === kat.key ? "#0f5a43" : "white",
-                        color: activeKat === kat.key ? "white" : "#374151",
-                        border: activeKat === kat.key ? "1px solid #0f5a43" : "1px solid #e5e7eb",
-                        boxShadow: activeKat === kat.key ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
-                      }}>
-                <Tag className="w-3 h-3" />
-                {kat.label[lang as keyof typeof kat.label]}
-              </button>
-            ))}
+        {/* Filter dan pencarian */}
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="flex flex-1 flex-wrap gap-2">
+            {KATEGORI_LIST.map(kat => {
+              const on = activeKat === kat.key;
+              return (
+                <button key={kat.key} onClick={() => setActiveKat(kat.key)}
+                  className={`rounded-full border px-4 py-2 text-sm font-semibold transition-all ${on ? "border-zamrud bg-zamrud text-kertas shadow-md" : "border-emas/30 bg-white text-tinta-soft hover:border-emas hover:text-zamrud"}`}>
+                  {kat.label[lang as keyof typeof kat.label]}
+                </button>
+              );
+            })}
           </div>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <input type="text" value={search} onChange={e => setSearch(e.target.value)}
-                   placeholder={t(lang, "kop_search")}
-                   className="pl-9 pr-4 py-2 border border-gray-200 rounded-full text-sm outline-none focus:border-green-500 bg-white w-full sm:w-56 transition-colors" />
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-tinta-soft" />
+            <input type="text" value={search} onChange={e => setSearch(e.target.value)} placeholder={t(lang, "kop_search")}
+              className="w-full rounded-full border border-emas/30 bg-white py-2.5 pl-10 pr-4 text-sm text-tinta outline-none transition focus:border-zamrud sm:w-64" />
           </div>
         </div>
 
-        {/* Product Grid - Marketplace style */}
+        {/* Grid produk */}
         {produkFiltered.length === 0 ? (
-          <div className="text-center py-20 text-gray-400">
-            <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30" />
+          <div className="py-24 text-center text-tinta-soft">
+            <ShoppingBag className="mx-auto mb-3 h-10 w-10 opacity-30" />
             <p>{t(lang, "kop_empty")}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-1 md:gap-1">
-            {produkFiltered.map(prod => {
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {produkFiltered.map((prod, i) => {
               const nama = typeof prod.nama === "string" ? prod.nama : prod.nama[lang as keyof typeof prod.nama];
               const desc = typeof prod.deskripsi === "string" ? prod.deskripsi : prod.deskripsi[lang as keyof typeof prod.deskripsi];
               const katLabel = KATEGORI_LIST.find(k => k.key === prod.kategori)?.label[lang as keyof typeof KATEGORI_LIST[0]["label"]] ?? prod.kategori;
-
               return (
-                <div key={prod.id}
-                     className="bg-white rounded-sm overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all flex flex-col">
-                  
-                  {/* Gambar dengan rasio 4:5 (portrait) + badge stok */}
-                  <div 
-                    className="relative bg-gray-100 cursor-pointer aspect-[4/5]"
-                    onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}
-                  >
-                    {prod.gambarUrl ? (
-                      <img
-                        src={prod.gambarUrl}
-                        alt={nama}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-5xl bg-gradient-to-br from-green-50 to-gray-100">
-                        {prod.emoji}
-                      </div>
-                    )}
-                    
-                    {/* Badge stok di pojok kiri atas */}
-                    <div className="absolute top-2 left-2">
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                        prod.tersedia ? "bg-green-600 text-white" : "bg-gray-600 text-white"
-                      }`}>
+                <ScrollReveal key={prod.id} delay={(i % 4) * 0.05}>
+                  <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
+                    <button type="button" className="relative block aspect-[4/5] w-full overflow-hidden bg-pasir"
+                      onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}>
+                      {prod.gambarUrl ? (
+                        <img src={prod.gambarUrl} alt={nama} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      ) : (
+                        <span className="gelap relative flex h-full w-full items-center justify-center text-6xl" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>{prod.emoji}</span>
+                      )}
+                      <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.65rem] font-bold ${prod.tersedia ? "bg-zamrud text-kertas" : "bg-tinta-soft text-kertas"}`}>
                         {prod.tersedia ? t(lang, "kop_tersedia") : t(lang, "kop_stok_habis")}
                       </span>
+                    </button>
+                    <div className="flex flex-1 flex-col gap-1.5 p-4">
+                      <span className="self-start rounded-full bg-zamrud-soft px-2.5 py-0.5 text-[0.65rem] font-bold text-zamrud-dark">{katLabel}</span>
+                      <h3 className="line-clamp-2 min-h-[2.4rem] text-lg leading-tight text-tinta">{nama}</h3>
+                      <p className="line-clamp-2 text-xs leading-snug text-tinta-soft">{desc}</p>
+                      <div className="mt-1 text-lg font-bold text-zamrud">{prod.harga || <span className="text-xs font-normal italic text-tinta-soft">{t(lang, "kop_price")}: —</span>}</div>
+                      <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
+                        target="_blank" rel="noopener noreferrer"
+                        className={`mt-auto flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition-colors ${prod.tersedia ? "bg-zamrud text-kertas hover:bg-zamrud-dark" : "pointer-events-none bg-pasir text-tinta-soft"}`}>
+                        <MessageCircle className="h-3.5 w-3.5" />{t(lang, "kop_hubungi_beli")}
+                      </a>
                     </div>
                   </div>
-
-                  {/* Informasi produk (tanpa deskripsi) */}
-                  <div className="p-2 flex flex-col gap-1">
-                    {/* Kategori (hanya desktop) */}
-                    <span className="hidden sm:inline-block text-[10px] text-green-700 bg-green-50 px-1.5 py-0.5 rounded-full self-start">
-                      {katLabel}
-                    </span>
-                                      
-                    {/* Nama produk */}
-                    <h3 className="font-semibold text-gray-800 text-xs leading-tight line-clamp-2 min-h-[2rem]">
-                      {nama}
-                    </h3>
-                                      
-                    {/* ✨ DESKRIPSI dengan teks sangat kecil ✨ */}
-                    <p className="text-[10px] text-gray-400 leading-tight line-clamp-2 mt-0.5">
-                      {desc}
-                    </p>
-                                      
-                    {/* Harga */}
-                    {prod.harga ? (
-                      <div className="font-bold text-green-700 text-sm mt-0.5">
-                        {prod.harga}
-                      </div>
-                    ) : (
-                      <div className="text-gray-400 text-[10px] italic mt-0.5">
-                        {t(lang, "kop_price")}: —
-                      </div>
-                    )}
-                    
-                    {/* Tombol WhatsApp full width */}
-                    <a
-                      href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`flex items-center justify-center gap-1 text-[11px] font-semibold py-1.5 rounded-lg transition-colors mt-1 ${
-                        prod.tersedia
-                          ? "bg-green-600 text-white hover:bg-green-700"
-                          : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                      }`}
-                      style={{ pointerEvents: prod.tersedia ? "auto" : "none" }}
-                    >
-                      <ShoppingBag className="w-3 h-3" />
-                      {t(lang, "kop_hubungi_beli")}
-                    </a>
-                  </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -266,38 +196,27 @@ export default function KoperasiPage() {
         <CmsHint what={{id:"Produk dan pengumuman",en:"Products and announcements",ko:"상품과 공지"}} />
       </div>
 
-      {/* Modal popup gambar dan detail produk */}
       {selectedProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div className="relative max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
-            <img
-              src={selectedProduct.gambarUrl}
-              alt={selectedProduct.nama}
-              className="w-full max-h-[85vh] object-contain rounded-xl bg-white"
-            />
-            <button
-              onClick={() => setSelectedProduct(null)}
-              className="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white"
-            >
-              ✕
-            </button>
-            <div className="mt-4 text-white">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2 py-1 rounded bg-green-700 text-xs">
-                  {selectedProduct.katLabel}
-                </span>
-              </div>
-              <h2 className="text-2xl font-bold">{selectedProduct.nama}</h2>
-              <p className="text-gray-300 mt-2">{selectedProduct.desc}</p>
-              {selectedProduct.harga && (
-                <p className="text-green-400 text-xl font-bold mt-3">{selectedProduct.harga}</p>
-              )}
-            </div>
+        <Sheet onClose={() => setSelectedProduct(null)} label={selectedProduct.nama}>
+          {selectedProduct.gambarUrl ? (
+            <img src={selectedProduct.gambarUrl} alt={selectedProduct.nama} className="max-h-[55vh] w-full bg-pasir object-contain" />
+          ) : (
+            <div className="flex aspect-[16/10] items-center justify-center text-8xl" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>{selectedProduct.emoji}</div>
+          )}
+          <div className="space-y-3 px-6 pb-8 pt-6 sm:px-9">
+            <span className="inline-flex rounded-full bg-zamrud-soft px-3 py-1 text-xs font-bold text-zamrud-dark">{selectedProduct.katLabel}</span>
+            <h2 className="text-3xl leading-tight text-tinta">{selectedProduct.nama}</h2>
+            <div className="h-1 w-12 rounded-full bg-emas" />
+            <p className="leading-relaxed text-tinta-soft">{selectedProduct.desc}</p>
+            {selectedProduct.harga && <p className="text-2xl font-bold text-zamrud">{selectedProduct.harga}</p>}
+            {selectedProduct.tersedia && (
+              <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${selectedProduct.nama}`)}`}
+                target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-3 text-sm">
+                <MessageCircle className="h-4 w-4" />{t(lang, "kop_hubungi_beli")}
+              </a>
+            )}
           </div>
-      </div>
+        </Sheet>
       )}
     </div>
   );

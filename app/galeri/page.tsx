@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
-import { ArrowLeft, Image as ImageIcon } from "lucide-react";
-import Link from "next/link";
+import { Image as ImageIcon } from "lucide-react";
+import Sheet from "../../components/Sheet";
+import ScrollReveal from "../../components/ScrollReveal";
 import CmsHint from "../../components/CmsHint";
 import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
@@ -72,123 +73,73 @@ export default function GaleriPage() {
         />
 
 
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 md:py-16 lg:px-12">
         {categories.length > 0 && (
-          <div className="mb-8">
-            <p className="text-sm text-gray-500 mb-3 font-medium">{t(lang, "galeri_filter_label")}</p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setSelectedCat(null)}
-                className="px-4 py-2 rounded-full text-sm font-medium transition-all"
-                style={{
-                  background: !selectedCat ? "#0f5a43" : "white",
-                  color: !selectedCat ? "white" : "#374151",
-                  border: !selectedCat ? "1px solid #0f5a43" : "1px solid #e5e7eb",
-                  boxShadow: !selectedCat ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
-                }}
-              >
-                {t(lang, "galeri_filter_all")}
-              </button>
-              {categories.map(cat => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCat(cat)}
-                  className="px-4 py-2 rounded-full text-sm font-medium transition-all"
-                  style={{
-                    background: selectedCat === cat ? "#0f5a43" : "white",
-                    color: selectedCat === cat ? "white" : "#374151",
-                    border: selectedCat === cat ? "1px solid #0f5a43" : "1px solid #e5e7eb",
-                    boxShadow: selectedCat === cat ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
-                  }}
-                >
-                  {cat}
+          <div className="mb-10 flex flex-wrap gap-2">
+            {[null, ...categories].map(cat => {
+              const on = selectedCat === cat;
+              return (
+                <button key={cat ?? "__all"} onClick={() => setSelectedCat(cat)}
+                  className={`rounded-full border px-4 py-2 text-sm font-semibold transition-all ${on ? "border-zamrud bg-zamrud text-kertas shadow-md" : "border-emas/30 bg-white text-tinta-soft hover:border-emas hover:text-zamrud"}`}>
+                  {cat ?? t(lang, "galeri_filter_all")}
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
         )}
 
         {loading && (
-          <div className="text-center py-20 text-gray-400">
-            <ImageIcon className="w-12 h-12 mx-auto mb-3 opacity-30 animate-pulse" />
-            <p>{t(lang, "galeri_loading")}</p>
+          <div className="py-24 text-center text-tinta-soft">
+            <div className="mx-auto mb-4 h-11 w-11 animate-spin rounded-full border-[3px] border-zamrud border-t-transparent" />
+            <p className="text-sm">{t(lang, "galeri_loading")}</p>
           </div>
         )}
 
         {!loading && filtered.length === 0 && (
-          <div className="text-center py-20 text-gray-400">
-            <ImageIcon className="w-12 h-12 mx-auto mb-3 opacity-30" />
-            <p>{t(lang, "galeri_empty")}</p>
-          </div>
+          <div className="py-24 text-center text-tinta-soft"><ImageIcon className="mx-auto mb-3 h-10 w-10 opacity-30" /><p>{t(lang, "galeri_empty")}</p></div>
         )}
 
         {!loading && filtered.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {filtered.map(item => (
-              <div
-                key={item.id}
-                className="group relative overflow-hidden rounded-lg bg-gray-200 aspect-square cursor-pointer"
-                onClick={() => setSelectedImage(item)}
-              >
-                {item.imageUrl ? (
-                  <img
-                    src={item.imageUrl}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-300 to-gray-200">
-                    <ImageIcon className="w-12 h-12 text-gray-400" />
-                  </div>
-                )}
-
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-end p-4">
-                  <div className="text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                    <p className="font-semibold text-sm">{item.title}</p>
-                    <p className="text-xs text-green-300">{item.category}</p>
-                  </div>
-                </div>
-              </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            {filtered.map((item, i) => (
+              <ScrollReveal key={item.id} delay={(i % 4) * 0.05}>
+                <button type="button" onClick={() => setSelectedImage(item)}
+                  className="group relative block aspect-square w-full overflow-hidden rounded-3xl border border-emas/25 bg-pasir text-left">
+                  {item.imageUrl ? (
+                    <img src={item.imageUrl} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  ) : (
+                    <span className="gelap relative flex h-full w-full items-center justify-center" style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}>
+                      <span className="pola-emas absolute inset-0" aria-hidden />
+                      <ImageIcon className="relative h-10 w-10 text-emas-light/70" />
+                    </span>
+                  )}
+                  <span className="absolute inset-0 flex items-end bg-gradient-to-t from-zamrud-deep/85 via-transparent to-transparent p-4 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                    <span>
+                      <span className="block text-sm font-semibold text-kertas">{item.title}</span>
+                      <span className="block text-xs text-emas-light">{item.category}</span>
+                    </span>
+                  </span>
+                </button>
+              </ScrollReveal>
             ))}
           </div>
         )}
+        <CmsHint what={{id:"Foto galeri",en:"Gallery photos",ko:"갤러리 사진"}} />
       </div>
 
       {selectedImage && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-          <div
-            className="relative max-w-4xl w-full max-h-[90vh] flex flex-col"
-            onClick={e => e.stopPropagation()}
-          >
-            {selectedImage.imageUrl ? (
-              <img
-                src={selectedImage.imageUrl}
-                alt={selectedImage.title}
-                className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
-              />
-            ) : (
-              <div className="w-full h-80 flex items-center justify-center bg-gray-800 rounded-lg">
-                <ImageIcon className="w-16 h-16 text-gray-600" />
-              </div>
-            )}
-            <div className="mt-4 text-white">
-              <h2 className="text-xl font-bold">{selectedImage.title}</h2>
-              <p className="text-sm text-gray-300 mt-1">{selectedImage.category}</p>
-            </div>
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
-            >
-              ✕
-            </button>
+        <Sheet onClose={() => setSelectedImage(null)} label={selectedImage.title} wide>
+          {selectedImage.imageUrl ? (
+            <img src={selectedImage.imageUrl} alt={selectedImage.title} className="max-h-[70vh] w-full bg-zamrud-deep object-contain" />
+          ) : (
+            <div className="gelap flex aspect-[16/10] items-center justify-center" style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}><ImageIcon className="h-14 w-14 text-emas-light/70" /></div>
+          )}
+          <div className="px-6 pb-7 pt-5 sm:px-9">
+            <span className="inline-flex rounded-full bg-zamrud-soft px-3 py-1 text-xs font-bold text-zamrud-dark">{selectedImage.category}</span>
+            <h2 className="mt-3 text-2xl leading-tight text-tinta">{selectedImage.title}</h2>
           </div>
-        </div>
+        </Sheet>
       )}
-
-      <CmsHint what={{id:"Foto galeri",en:"Gallery photos",ko:"갤러리 사진"}} />
     </div>
   );
 }

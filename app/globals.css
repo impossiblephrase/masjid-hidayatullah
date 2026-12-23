@@ -192,9 +192,15 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .putar-pelan, .melayang, .denyut, .emas-teks, .animate-fade-up { animation: none !important; }
+  .putar-pelan, .melayang, .denyut, .emas-teks, .animate-fade-up, .sheet-in, .sheet-fade { animation: none !important; }
   .reveal, .reveal-left { opacity: 1; transform: none; transition: none; }
 }
 
 /* Anchor beranda tidak tertutup header */
 section[id] { scroll-margin-top: 4.5rem; }
+
+/* Popup bersama (bottom sheet di HP, dialog di desktop) */
+@keyframes sheet-in { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+.sheet-in { animation: sheet-in .34s cubic-bezier(.22,1,.36,1); }
+.sheet-fade { animation: sheet-fade .25s ease-out; }
