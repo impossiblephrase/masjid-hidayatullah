@@ -19,7 +19,7 @@ export default function PageHero({
         ? `linear-gradient(rgba(6,42,32,0.82), rgba(6,42,32,0.9)), url('${image}') center/cover`
         : "radial-gradient(120% 140% at 85% 0%, #12694e 0%, #0a3f2f 45%, #062a20 85%)" }}>
       <div className="pola-emas absolute inset-0 -z-10" aria-hidden />
-      <svg className="putar-pelan pointer-events-none absolute -right-40 -top-40 -z-10 w-[560px] max-w-none opacity-[0.22]"
+      <svg className="putar-pelan pointer-events-none absolute -right-36 top-[58%] -z-10 w-[560px] max-w-none -translate-y-1/2 opacity-[0.22]"
            viewBox="0 0 100 100" fill="none" stroke="#e6cf8a" strokeWidth="0.3" aria-hidden>
         <rect x="18" y="18" width="64" height="64" /><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" />
         <rect x="28" y="28" width="44" height="44" /><rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)" />
