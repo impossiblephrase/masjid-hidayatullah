@@ -8,7 +8,6 @@ import type { PengumumanMasjid } from "../../app/data";
 import type { MosqueInfo } from "../useMosqueInfo";
 import { h } from "./strings";
 import { fmtClock, type usePrayer } from "./usePrayer";
-import { Bintang } from "./Ornament";
 
 type Props = { beranda: any | null; mosque: MosqueInfo; pinned?: PengumumanMasjid; prayer: ReturnType<typeof usePrayer> };
 
@@ -73,7 +72,7 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
 
       {/* Merek + tanggal (navbar baru muncul setelah hero) */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 pt-6 lg:px-12">
-        <a href="/" className="flex items-center gap-3">
+        <a href="/" className="flex items-center gap-3" aria-label={mosque.name}>
           <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-12 w-12 object-contain" />
           <span className="leading-tight">
             <span className="block font-display text-xl text-kertas">{mosque.name}</span>
@@ -95,11 +94,7 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
       {/* Isi */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 pb-24 pt-4 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-28">
         <div className="lg:col-span-7">
-          <div className="mt-6 flex items-center gap-3 opacity-0 animate-fade-up" style={{ animationDelay: "0.15s", animationFillMode: "forwards" }}>
-            <Bintang size={12} className="text-emas" />
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-emas-light">{bt("heroEyebrow", "hero_eyebrow")}</span>
-          </div>
-          <h1 className="mt-5 text-[clamp(2.7rem,7.2vw,5.8rem)] leading-[0.95] opacity-0 animate-fade-up"
+          <h1 className="mt-6 text-[clamp(2.7rem,7.2vw,5.8rem)] leading-[0.95] opacity-0 animate-fade-up"
               style={{ animationDelay: "0.25s", animationFillMode: "forwards" }}>
             <span className="block text-kertas">{bt("heroJudul1", "hero_title1")}</span>
             <span className="emas-teks inline-block pb-2 pr-3 italic">{bt("heroJudul2", "hero_title2")}</span>

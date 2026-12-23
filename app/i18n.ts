@@ -16,7 +16,7 @@ export const TRANSLATIONS = {
     nav_cta:        "Hubungi Kami",
 
     // Hero
-    hero_eyebrow:   "Masjid Hidayatullah · Jangnim, Busan. Korea Selatan",
+    hero_eyebrow:   "Jangnim, Busan · Korea Selatan",
     hero_title1:    "Masjid",
     hero_title2:    "Hidayatullah",
     hero_desc:      "Pusat ibadah, pendidikan, dan kegiatan sosial masyarakat yang memberdayakan umat menuju kehidupan yang lebih baik.",
@@ -205,7 +205,7 @@ export const TRANSLATIONS = {
     nav_contact:    "Contact",
     nav_cta:        "Contact Us",
 
-    hero_eyebrow:   "Masjid Hidayatullah · Jangnim, Busan. South Korea",
+    hero_eyebrow:   "Jangnim, Busan · South Korea",
     hero_title1:    "Masjid",
     hero_title2:    "Hidayatullah",
     hero_desc:      "A center of worship, education, and social activities empowering the community toward a better life.",
@@ -384,7 +384,7 @@ export const TRANSLATIONS = {
     nav_contact:    "연락처",
     nav_cta:        "문의하기",
 
-    hero_eyebrow:   "부산 히다야툴라 이슬람센터 · 장림동, 부산.",
+    hero_eyebrow:   "장림동, 부산 · 대한민국",
     hero_title1:    "히다야툴라",
     hero_title2:    "이슬람센터",
     hero_desc:      "더 나은 삶을 향해 공동체를 힘있게 하는 예배, 교육, 사회 활동의 중심지입니다.",
