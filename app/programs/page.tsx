@@ -231,7 +231,6 @@ export default function ProgramsPage() {
           <Bintang className="putar-pelan pointer-events-none absolute -left-16 -top-16 text-emas/25" size={220} />
           <Bintang className="putar-pelan pointer-events-none absolute -bottom-20 -right-14 text-emas/25" size={260} />
           <div className="relative mx-auto max-w-2xl">
-            <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-zamrud text-emas-light shadow-lg"><Heart className="h-6 w-6" /></span>
             <h2 className="text-3xl md:text-4xl">{h(lang, "progJoinTitle")}</h2>
             <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-emas" />
             <p className="mt-4 text-tinta-soft">{h(lang, "progJoinDesc")}</p>
