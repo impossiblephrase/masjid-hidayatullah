@@ -2,6 +2,14 @@ import type { Lang } from "../../app/i18n";
 
 // Teks tambahan untuk komponen beranda baru (tiga bahasa).
 const S = {
+  since:       { id: "Berdiri sejak", en: "Serving since", ko: "설립" },
+  pillarsEyebrow: { id: "Tiga Pilar Kami", en: "Our Three Pillars", ko: "세 가지 기둥" },
+  pillar1T:    { id: "Ibadah", en: "Worship", ko: "예배" },
+  pillar1D:    { id: "Menegakkan sholat berjamaah dan menghidupkan masjid setiap hari.", en: "Keeping congregational prayer and the life of the mosque alive every day.", ko: "매일 합동 예배를 드리며 모스크를 살아있게 합니다." },
+  pillar2T:    { id: "Ilmu", en: "Knowledge", ko: "배움" },
+  pillar2D:    { id: "Majelis kajian dan pendidikan Al-Qur'an untuk semua usia.", en: "Study circles and Qur'an education for every age.", ko: "모든 연령을 위한 강의와 꾸란 교육." },
+  pillar3T:    { id: "Ukhuwah", en: "Brotherhood", ko: "형제애" },
+  pillar3D:    { id: "Mempererat persaudaraan dan saling peduli di perantauan.", en: "Strengthening brotherhood and caring for one another far from home.", ko: "타지에서 서로 아끼며 형제애를 다집니다." },
   bismillah:   { id: "Bismillahirrahmanirrahim", en: "In the name of God, the Most Gracious, the Most Merciful", ko: "자비로우시고 자애로우신 하나님의 이름으로" },
   nextPrayer:  { id: "Sholat berikutnya", en: "Next prayer", ko: "다음 예배" },
   countdown:   { id: "menuju adzan", en: "until adhan", ko: "아단까지" },

@@ -103,10 +103,41 @@ export default function Navbar() {
     </a>
   ));
 
+  // ── Beranda: pil-pil solid melayang di atas, muncul setelah hero ─────────
+  const solid = "bg-kertas shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10";
+  if (landing) {
+    return (
+      <header style={{ viewTransitionName: "site-header" }}
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ${pastHero ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-3 lg:px-6">
+          <a href="/" onClick={(e) => click(e, "/")} className={`pointer-events-auto flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-5 ${solid}`}>
+            <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-10 w-10 object-contain" />
+            <span className="hidden font-display text-lg font-semibold leading-tight text-zamrud-dark sm:block">Masjid Hidayatullah</span>
+          </a>
+          <nav className={`pointer-events-auto ml-auto hidden items-center gap-1 rounded-full p-1.5 lg:flex ${solid}`} aria-label="Menu">{items}{contact}</nav>
+          <div className="pointer-events-auto flex items-center gap-2">
+            <div className={`rounded-full ${solid}`}><LangSwitch lang={lang} setLang={setLang} /></div>
+            <button className={`rounded-full p-2.5 text-zamrud-dark lg:hidden ${solid}`} onClick={() => setOpen((o) => !o)}
+              aria-label={open ? h(lang, "close") : h(lang, "menu")} aria-expanded={open}>
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+        {open && pastHero && (
+          <nav className={`pointer-events-auto mx-4 mt-2 rounded-3xl p-2 lg:hidden ${solid}`} aria-label="Menu">
+            {mobileItems}
+            <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
+               className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
+          </nav>
+        )}
+      </header>
+    );
+  }
+
   // ── Halaman lain: header sticky dengan logo ──────────────────────────────
   return (
     <header style={{ viewTransitionName: "site-header" }}
-      className={`${landing ? "fixed inset-x-0" : "sticky"} top-0 z-50 bg-kertas transition-all duration-300 ${landing && !pastHero ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"} ${scrolled ? "shadow-[0_6px_20px_-12px_rgba(6,42,32,0.35)] ring-1 ring-zamrud/10" : ""}`}>
+      className={`sticky top-0 z-50 bg-kertas transition-all ${scrolled ? "shadow-[0_6px_20px_-12px_rgba(6,42,32,0.35)] ring-1 ring-zamrud/10" : ""}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3">
         <a href="/" onClick={(e) => click(e, "/")} className="flex items-center gap-2.5">
           <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-11 w-11 object-contain" />

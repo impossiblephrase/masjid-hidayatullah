@@ -48,7 +48,6 @@ export default function Footer() {
                 <span className="block text-xs tracking-widest text-emas-light/80">DKM HIDAYATULLAH</span>
               </span>
             </a>
-            <p className="font-arab mb-4 text-3xl leading-relaxed text-emas-light" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
             <p className="mb-6 max-w-sm text-sm leading-relaxed">{t(lang, "footer_tagline")}</p>
             <div className="flex gap-3">
               <a href={m.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"

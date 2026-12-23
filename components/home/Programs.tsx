@@ -30,7 +30,7 @@ export default function Programs({ items }: { items: any[] }) {
           {list.map((p, i) => (
             <ScrollReveal key={p.slug ?? p.id ?? i} delay={i * 0.07}>
               <div className="program-card group relative h-full cursor-pointer overflow-hidden" onClick={() => router.push("/programs")}>
-                <span className="absolute right-6 top-4 font-display text-6xl text-emas/20 transition-colors group-hover:text-emas/40">{String(i + 1).padStart(2, "0")}</span>
+                <span className="absolute right-6 top-4 font-display text-5xl font-semibold text-emas/75 transition-colors group-hover:text-emas">{String(i + 1).padStart(2, "0")}</span>
                 <div className="program-icon">{ICONS[p.icon] ?? <span className="text-2xl">🕌</span>}</div>
                 <h3 className="mb-3 font-display text-2xl text-tinta">{pick(p.title, lang)}</h3>
                 <p className="text-sm leading-relaxed text-tinta-soft">{pick(p.description, lang)}</p>

@@ -105,8 +105,16 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-kertas/80 opacity-0 animate-fade-up md:text-xl"
              style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>{bt("heroDeskripsi", "hero_desc")}</p>
           <div className="mt-9 flex flex-wrap items-center gap-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.55s", animationFillMode: "forwards" }}>
-            <a href="#jadwal" className="btn-gold px-8 py-4 text-base">{bt("tombol1", "hero_cta1")} <ArrowRight className="h-4 w-4" /></a>
-            <a href="#contact" className="btn-outline px-8 py-4 text-base">{bt("tombol2", "hero_cta2")}</a>
+            {(beranda?.tombol1Tampil ?? true) && (
+              <a href={beranda?.tombol1Href || "#jadwal"} className="btn-gold px-8 py-4 text-base"
+                 {...(/^https?:/.test(beranda?.tombol1Href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                {bt("tombol1", "hero_cta1")} <ArrowRight className="h-4 w-4" /></a>
+            )}
+            {(beranda?.tombol2Tampil ?? true) && (
+              <a href={beranda?.tombol2Href || "#contact"} className="btn-outline px-8 py-4 text-base"
+                 {...(/^https?:/.test(beranda?.tombol2Href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                {bt("tombol2", "hero_cta2")}</a>
+            )}
           </div>
         </div>
 

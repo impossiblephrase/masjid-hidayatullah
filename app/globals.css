@@ -195,3 +195,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   .putar-pelan, .melayang, .denyut, .emas-teks, .animate-fade-up { animation: none !important; }
   .reveal, .reveal-left { opacity: 1; transform: none; transition: none; }
 }
+
+/* Anchor beranda tidak tertutup header */
+section[id] { scroll-margin-top: 4.5rem; }
