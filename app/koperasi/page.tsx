@@ -165,7 +165,7 @@ export default function KoperasiPage() {
               return (
                 <ScrollReveal key={prod.id} delay={(i % 4) * 0.05}>
                   <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
-                    <button type="button" className="relative block aspect-[4/5] w-full overflow-hidden bg-pasir"
+                    <button type="button" className="relative block aspect-square w-full overflow-hidden bg-pasir"
                       onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}>
                       {prod.gambarUrl ? (
                         <img src={prod.gambarUrl} alt={nama} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -176,9 +176,9 @@ export default function KoperasiPage() {
                         {prod.tersedia ? t(lang, "kop_tersedia") : t(lang, "kop_stok_habis")}
                       </span>
                     </button>
-                    <div className="flex flex-1 flex-col gap-1.5 p-4">
+                    <div className="flex flex-1 flex-col gap-1 p-4">
                       <span className="self-start rounded-full bg-zamrud-soft px-2.5 py-0.5 text-[0.65rem] font-bold text-zamrud-dark">{katLabel}</span>
-                      <h3 className="line-clamp-2 min-h-[2.4rem] text-lg leading-tight text-tinta">{nama}</h3>
+                      <h3 className="line-clamp-2 text-lg leading-tight text-tinta">{nama}</h3>
                       <p className="line-clamp-2 text-xs leading-snug text-tinta-soft">{desc}</p>
                       <div className="mt-1 text-lg font-bold text-zamrud">{prod.harga || <span className="text-xs font-normal italic text-tinta-soft">{t(lang, "kop_price")}: —</span>}</div>
                       <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
