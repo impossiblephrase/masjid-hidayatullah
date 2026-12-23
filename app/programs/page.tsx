@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { BookOpen, Heart, Users, ShoppingBag, Zap, Clock, ArrowRight, X } from "lucide-react";
 import PageHero from "../../components/PageHero";
+import { Bintang } from "../../components/home/Ornament";
 import Sheet from "../../components/Sheet";
 import ScrollReveal from "../../components/ScrollReveal";
 import { useLang } from "../../components/LangContext";
@@ -225,13 +226,18 @@ export default function ProgramsPage() {
 
       {/* Ajakan bergabung */}
       <div className="px-5 pb-16 sm:px-6 md:pb-24 lg:px-12">
-      <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-emas/40 bg-white px-6 py-12 text-center text-tinta">
-        <div className="relative mx-auto max-w-2xl">
-          <h2 className="text-3xl md:text-4xl">{h(lang, "progJoinTitle")}</h2>
-          <p className="mt-3 text-tinta-soft">{h(lang, "progJoinDesc")}</p>
-          <a href="/#contact" className="btn-primary mt-7 px-8 py-4 text-base">{t(lang, "nav_cta")} <ArrowRight className="h-4 w-4" /></a>
-        </div>
-      </section>
+        <section className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] border border-emas/50 px-6 py-14 text-center text-tinta md:py-16"
+          style={{ background: "linear-gradient(135deg,#f6ecd0 0%,#fbf7ec 55%,#f0e2b9 100%)" }}>
+          <Bintang className="putar-pelan pointer-events-none absolute -left-16 -top-16 text-emas/25" size={220} />
+          <Bintang className="putar-pelan pointer-events-none absolute -bottom-20 -right-14 text-emas/25" size={260} />
+          <div className="relative mx-auto max-w-2xl">
+            <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-zamrud text-emas-light shadow-lg"><Heart className="h-6 w-6" /></span>
+            <h2 className="text-3xl md:text-4xl">{h(lang, "progJoinTitle")}</h2>
+            <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-emas" />
+            <p className="mt-4 text-tinta-soft">{h(lang, "progJoinDesc")}</p>
+            <a href="/#contact" className="btn-primary mt-7 px-8 py-4 text-base">{t(lang, "nav_cta")} <ArrowRight className="h-4 w-4" /></a>
+          </div>
+        </section>
       </div>
     </div>
   );
