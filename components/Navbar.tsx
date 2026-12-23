@@ -108,7 +108,7 @@ export default function Navbar() {
   // ── Beranda: pil-pil solid melayang di atas, muncul setelah hero ─────────
   const solid = "bg-kertas shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10";
   {
-    const shown = pastHero;
+    const shown = !landing || pastHero;
     return (
       <header style={{ viewTransitionName: "site-header" }}
         className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shown ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
