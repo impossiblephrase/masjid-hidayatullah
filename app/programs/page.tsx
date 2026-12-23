@@ -63,7 +63,7 @@ function Lightbox({ url, title, onClose }: { url: string; title: string; onClose
 }
 
 /** Panel gambar program: foto, atau bingkai lengkung zamrud berisi emoji. */
-function Media({ p, title, onZoom }: { p: ProgramItem; title: string; onZoom?: () => void }) {
+function Media({ p, title, onZoom, compact = false }: { p: ProgramItem; title: string; onZoom?: () => void; compact?: boolean }) {
   if (p.imageUrl) {
     return (
       <button type="button" onClick={onZoom} className="group relative block w-full cursor-zoom-in overflow-hidden">
@@ -73,7 +73,7 @@ function Media({ p, title, onZoom }: { p: ProgramItem; title: string; onZoom?: (
     );
   }
   return (
-    <div className="gelap relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden"
+    <div className={`gelap relative flex w-full items-center justify-center overflow-hidden ${compact ? "h-32 sm:h-44" : "aspect-[16/10]"}`}
          style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}>
       <div className="pola-emas absolute inset-0" aria-hidden />
       <span className="relative text-7xl drop-shadow-lg">{EMOJI[p.icon] ?? "🕌"}</span>
@@ -134,7 +134,7 @@ export default function ProgramsPage() {
 
       {active && (
         <Sheet onClose={close} label={pick(active.title, l)}>
-          <Media p={active} title={pick(active.title, l)} onZoom={() => active.imageUrl && setZoom({ url: active.imageUrl, title: pick(active.title, l) })} />
+          <Media compact p={active} title={pick(active.title, l)} onZoom={() => active.imageUrl && setZoom({ url: active.imageUrl, title: pick(active.title, l) })} />
           <div className="space-y-5 px-6 pb-8 pt-6 sm:px-9">
             <span className="inline-flex rounded-full bg-zamrud-soft px-3 py-1 text-xs font-semibold text-zamrud-dark">{h(lang, categoryKey(active.icon))}</span>
             <div>

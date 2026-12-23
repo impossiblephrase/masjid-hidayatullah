@@ -52,7 +52,7 @@ function DetailModal({ item, lang, onClose }: { item: AnnouncementWithImage; lan
   const l = lang as "id" | "en" | "ko";
   return (
     <Sheet onClose={onClose} label={judul}>
-      <Cover item={item} className="aspect-[16/9]" />
+      <Cover item={item} className={item.gambar ? "aspect-[16/9]" : "h-28 sm:h-40"} />
       <div className="space-y-4 px-6 pb-8 pt-6 sm:px-9">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: style.bg, color: style.text }}>{style.label[l]}</span>

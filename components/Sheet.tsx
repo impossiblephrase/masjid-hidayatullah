@@ -29,7 +29,7 @@ export default function Sheet({
           className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-kertas/90 text-zamrud-dark shadow-md ring-1 ring-zamrud/10 transition hover:bg-white">
           <X className="h-5 w-5" />
         </button>
-        <div className="overflow-y-auto overscroll-contain">{children}</div>
+        <div className="overflow-y-auto overscroll-contain pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
       </div>
     </div>
   );
