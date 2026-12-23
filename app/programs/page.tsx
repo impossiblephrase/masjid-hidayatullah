@@ -4,6 +4,7 @@ import {
   BookOpen, Heart, Users, ShoppingBag, Zap, X,
   Clock, Maximize2, ArrowRight, ChevronRight, Calendar
 } from "lucide-react";
+import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
 import { PROGRAMS } from "../data";
@@ -365,57 +366,9 @@ export default function ProgramsPage() {
         />
       )}
 
-      <div style={{ minHeight: "100vh", background: "white" }}>
+      <div style={{ minHeight: "100vh", background: "#fbf8f0" }}>
 
-        {/* ── HERO ──────────────────────────────────────────────────────────── */}
-        <div style={{
-          background: "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)",
-          padding: "128px 48px 0",
-          position: "relative", overflow: "hidden",
-        }}>
-          {/* Decorative orb */}
-          <div style={{
-            position: "absolute", top: -80, right: -80,
-            width: 420, height: 420, borderRadius: "50%",
-            background: "#0a3f2f", opacity: 0.3,
-            pointerEvents: "none",
-          }} />
-
-          <div style={{ maxWidth: 1120, margin: "0 auto", position: "relative" }}>
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: 10,
-              marginBottom: 20,
-            }}>
-              {/* <div style={{ width: 28, height: 1, background: "#e0c36e" }} />
-              <span style={{
-                fontSize: 10, fontWeight: 700,
-                letterSpacing: "0.18em", textTransform: "uppercase",
-                color: "#e6cf8a",
-              }}>
-                Masjid Hidayatullah · Jangnim, Busan
-              </span> */}
-            </div>
-
-            <h1 style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(36px, 5vw, 56px)",
-              fontWeight: 700, color: "white",
-              lineHeight: 1.1, margin: "0 0 16px",
-            }}>
-              {t(lang, "programs_title1")}{" "}
-              <em style={{ fontStyle: "italic", fontWeight: 400, color: "#e0c36e" }}>
-                {t(lang, "programs_title2")}
-              </em>
-            </h1>
-
-            <p style={{
-              fontSize: 16, color: "#dcebe2",
-              lineHeight: 1.7, maxWidth: 480, margin: "0 0 48px",
-            }}>
-              {t(lang, "programs_desc")}
-            </p>
-          </div>
-        </div>
+        <PageHero icon={<Zap className="h-5 w-5" />} title1={t(lang, "programs_title1")} title2={t(lang, "programs_title2")} desc={t(lang, "programs_desc")} />
 
         {/* ── CONTENT ───────────────────────────────────────────────────────── */}
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 48px 80px" }}>

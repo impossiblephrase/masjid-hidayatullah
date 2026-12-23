@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import PageHero from "../../../components/PageHero";
 import { useLang } from "../../../components/LangContext";
 
 type Loc = { id: string; en: string; ko: string };
@@ -77,19 +78,7 @@ export default function CustomPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header halaman */}
-      <div className="text-white py-36 px-6 relative overflow-hidden"
-           style={{ background: page.gambar
-             ? `linear-gradient(rgba(5,46,22,0.78), rgba(5,46,22,0.78)), url('${page.gambar}') center/cover`
-             : "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)" }}>
-        <div className="max-w-5xl mx-auto">
-          <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-green-300 hover:text-white text-sm mb-6 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> {UI.back[l]}
-          </button>
-          <h1 className="text-3xl md:text-5xl font-bold mb-3" style={{ fontFamily: "var(--font-display)" }}>{page.judul[l]}</h1>
-          {page.ringkasan[l] && <p className="text-green-200 text-lg max-w-2xl">{page.ringkasan[l]}</p>}
-        </div>
-      </div>
+      <PageHero title1={page.judul[l]} desc={page.ringkasan[l] || undefined} image={page.gambar} />
 
       {/* Teks pembuka */}
       {page.konten[l] && (

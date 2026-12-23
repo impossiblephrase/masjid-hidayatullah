@@ -53,11 +53,13 @@ export default function Navbar() {
   const landing = pathname === "/";
 
   useEffect(() => {
-    const on = () => { setScrolled(window.scrollY > 12); setPastHero(window.scrollY > window.innerHeight * 0.8); };
+    const on = () => { setScrolled(window.scrollY > 12); const hero = document.querySelector("[data-hero]"); setPastHero(hero ? hero.getBoundingClientRect().bottom < 72 : true); };
     on();
+    const t1 = setTimeout(on, 150);
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+    window.addEventListener("resize", on);
+    return () => { clearTimeout(t1); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, [pathname]);
 
   // Gulir ke anchor setelah pindah halaman (mis. /#jadwal dari halaman lain)
   useEffect(() => {
@@ -105,10 +107,11 @@ export default function Navbar() {
 
   // ── Beranda: pil-pil solid melayang di atas, muncul setelah hero ─────────
   const solid = "bg-kertas shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10";
-  if (landing) {
+  {
+    const shown = pastHero;
     return (
       <header style={{ viewTransitionName: "site-header" }}
-        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ${pastHero ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shown ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-3 lg:px-6">
           <a href="/" onClick={(e) => click(e, "/")} className={`pointer-events-auto flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-5 ${solid}`}>
             <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-10 w-10 object-contain" />
@@ -123,7 +126,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-        {open && pastHero && (
+        {open && shown && (
           <nav className={`pointer-events-auto mx-4 mt-2 rounded-3xl p-2 lg:hidden ${solid}`} aria-label="Menu">
             {mobileItems}
             <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
@@ -133,35 +136,4 @@ export default function Navbar() {
       </header>
     );
   }
-
-  // ── Halaman lain: header sticky dengan logo ──────────────────────────────
-  return (
-    <header style={{ viewTransitionName: "site-header" }}
-      className={`sticky top-0 z-50 bg-kertas transition-all ${scrolled ? "shadow-[0_6px_20px_-12px_rgba(6,42,32,0.35)] ring-1 ring-zamrud/10" : ""}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3">
-        <a href="/" onClick={(e) => click(e, "/")} className="flex items-center gap-2.5">
-          <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-11 w-11 object-contain" />
-          <span className="leading-tight">
-            <span className="block font-display text-xl font-semibold text-zamrud-dark">Masjid Hidayatullah</span>
-            <span className="block text-[0.72rem] tracking-wide text-tinta-soft">Jangnim, Busan</span>
-          </span>
-        </a>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Menu">{items}{contact}</nav>
-        <div className="flex items-center gap-2">
-          <LangSwitch lang={lang} setLang={setLang} />
-          <button className="rounded-full p-2 text-zamrud-dark lg:hidden" onClick={() => setOpen((o) => !o)}
-            aria-label={open ? h(lang, "close") : h(lang, "menu")} aria-expanded={open}>
-            {open ? <X /> : <Menu />}
-          </button>
-        </div>
-      </div>
-      {open && (
-        <nav className="border-t border-zamrud/15 bg-kertas px-5 pb-5 pt-2 lg:hidden" aria-label="Menu">
-          {mobileItems}
-          <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
-             className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
-        </nav>
-      )}
-    </header>
-  );
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
 import { Search, ShoppingBag, Phone, Clock, Tag, Megaphone, ChevronRight } from "lucide-react";
+import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
 import { PRODUK_LIST, PENGUMUMAN_LIST, KATEGORI_LIST, type KategoriKey } from "../data";
@@ -79,48 +80,30 @@ export default function KoperasiPage() {
   const pengumumanAktif = displayPengumuman.filter(p => p.aktif);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-kertas">
       {/* Header dengan gradasi hijau */}
-      <div className="text-white py-36 px-6"
-           style={{ background: "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                     style={{ background: "rgba(255,255,255,0.15)" }}>
-                  <ShoppingBag className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-green-300 text-xs font-semibold uppercase tracking-widest">
-                  Masjid Hidayatullah
-                </span>
-              </div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "var(--font-display)" }}>
-                {t(lang, "kop_section_title1")}{" "}
-                <em className="not-italic" style={{ color: "#e0c36e" }}>{t(lang, "kop_section_title2")}</em>
-              </h1>
-              <p className="text-green-200 text-sm max-w-md">{t(lang, "kop_page_desc")}</p>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm">
-              <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg">
-                <Clock className="w-4 h-4 text-green-300" />
+      <PageHero
+          icon={<ShoppingBag className="h-5 w-5" />}
+          title1={t(lang, "kop_section_title1")} title2={t(lang, "kop_section_title2")} desc={t(lang, "kop_page_desc")}
+          actions={<>
+              <div className="flex items-center gap-2 bg-kertas/10 border border-emas/25 px-4 py-2.5 rounded-2xl backdrop-blur">
+                <Clock className="w-4 h-4 text-emas-light" />
                 <div>
-                  <div className="text-green-200 text-xs">{t(lang, "koperasi_jam")}</div>
-                  <div className="text-white font-medium">{t(lang, "koperasi_jam_val")}</div>
+                  <div className="text-kertas/65 text-xs">{t(lang, "koperasi_jam")}</div>
+                  <div className="text-kertas font-medium">{t(lang, "koperasi_jam_val")}</div>
                 </div>
               </div>
               <a href={`tel:${MOSQUE.PHONE}`}
-                 className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-colors">
-                <Phone className="w-4 h-4 text-green-300" />
+                 className="flex items-center gap-2 bg-white/10 hover:bg-kertas/20 px-4 py-2 rounded-lg transition-colors">
+                <Phone className="w-4 h-4 text-emas-light" />
                 <div>
-                  <div className="text-green-200 text-xs">{t(lang, "contact_phone")}</div>
-                  <div className="text-white font-medium">{MOSQUE.PHONE}</div>
+                  <div className="text-kertas/65 text-xs">{t(lang, "contact_phone")}</div>
+                  <div className="text-kertas font-medium">{MOSQUE.PHONE}</div>
                 </div>
               </a>
-            </div>
-          </div>
-        </div>
-      </div>
+            </>}
+        />
+
 
       <div className="max-w-7xl mx-auto px-6 py-10">
         {/* Pengumuman */}

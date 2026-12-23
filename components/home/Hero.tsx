@@ -45,7 +45,7 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
   const hijri = prayer.hijri ? `${prayer.hijri.day} ${prayer.hijri.month} ${prayer.hijri.year} ${h(lang, "hijriSuffix")}` : "";
 
   return (
-    <section id="home" className="gelap relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-zamrud-deep text-kertas"
+    <section id="home" data-hero className="gelap relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-zamrud-deep text-kertas"
       style={{ background: "radial-gradient(120% 90% at 78% 18%, #12694e 0%, #0a3f2f 40%, #062a20 78%)" }}>
       <div className="pola-emas absolute inset-0 -z-10" aria-hidden />
       <svg className="putar-pelan pointer-events-none absolute -right-48 top-1/2 -z-10 w-[980px] max-w-none -translate-y-1/2 opacity-[0.2]"

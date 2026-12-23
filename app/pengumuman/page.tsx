@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
 import { X, Calendar, Image as ImageIcon, Megaphone } from "lucide-react";
+import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
 import { PENGUMUMAN_MASJID } from "../data";
@@ -240,7 +241,7 @@ export default function PengumumanPage() {
   }, [pengumuman]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-kertas">
       {/* Modal */}
       {activeItem && (
         <DetailModal
@@ -251,31 +252,11 @@ export default function PengumumanPage() {
       )}
 
       {/* Hero */}
-      <div className="text-white py-36 px-6"
-           style={{ background: "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                     style={{ background: "rgba(255,255,255,0.15)" }}>
-                  <Megaphone className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-green-300 text-xs font-semibold uppercase tracking-widest">
-                  Masjid Hidayatullah
-                </span>
-              </div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "var(--font-display)" }}>
-                {t(lang, "pengumuman_page_title1")}{" "}
-                <em className="not-italic" style={{ color: "#e0c36e" }}>
-                  {t(lang, "pengumuman_page_title2")}
-                </em>
-              </h1>
-              <p className="text-green-200 text-sm max-w-md">{t(lang, "pengumuman_page_desc")}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PageHero
+          icon={<Megaphone className="h-5 w-5" />}
+          title1={t(lang, "pengumuman_page_title1")} title2={t(lang, "pengumuman_page_title2")} desc={t(lang, "pengumuman_page_desc")}
+        />
+
 
       <div className="max-w-7xl mx-auto px-6 py-12">
         {/* Filter kategori */}
