@@ -165,27 +165,27 @@ export default function KoperasiPage() {
               return (
                 <ScrollReveal key={prod.id} delay={(i % 4) * 0.05} className="mb-2.5 break-inside-avoid sm:mb-3">
                   <div className="group flex flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
-                    <button type="button" className={`relative block w-full overflow-hidden bg-pasir ${["aspect-square","aspect-[4/5]","aspect-[5/6]","aspect-[6/5]","aspect-[4/5]","aspect-square"][i % 6]}`}
+                    <button type="button" className={`relative block w-full overflow-hidden bg-pasir ${["aspect-[4/5]","aspect-[3/4]","aspect-square","aspect-[4/5]","aspect-[5/6]","aspect-[3/4]"][i % 6]}`}
                       onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}>
                       {prod.gambarUrl ? (
                         <img src={prod.gambarUrl} alt={nama} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       ) : (
                         <span className="gelap relative flex h-full w-full items-center justify-center text-6xl" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>{prod.emoji}</span>
                       )}
-                      <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.65rem] font-bold ${prod.tersedia ? "bg-zamrud text-kertas" : "bg-tinta-soft text-kertas"}`}>
+                      <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.62rem] font-bold ${prod.tersedia ? "bg-zamrud text-kertas" : "bg-tinta-soft text-kertas"}`}>
                         {prod.tersedia ? t(lang, "kop_tersedia") : t(lang, "kop_stok_habis")}
                       </span>
                     </button>
-                    <div className="flex flex-1 flex-col gap-1 p-4">
-                      <span className="self-start rounded-full bg-zamrud-soft px-2.5 py-0.5 text-[0.65rem] font-bold text-zamrud-dark">{katLabel}</span>
-                      <h3 className="line-clamp-2 text-lg leading-tight text-tinta">{nama}</h3>
-                      <p className="line-clamp-2 text-xs leading-snug text-tinta-soft">{desc}</p>
-                      <div className="mt-1 text-lg font-bold text-zamrud">{prod.harga || <span className="text-xs font-normal italic text-tinta-soft">{t(lang, "kop_price")}: —</span>}</div>
-                      <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
-                        target="_blank" rel="noopener noreferrer"
-                        className={`mt-auto flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition-colors ${prod.tersedia ? "bg-zamrud text-kertas hover:bg-zamrud-dark" : "pointer-events-none bg-pasir text-tinta-soft"}`}>
-                        <MessageCircle className="h-3.5 w-3.5" />{t(lang, "kop_hubungi_beli")}
-                      </a>
+                    <div className="flex flex-col gap-0.5 px-3.5 pb-3.5 pt-3">
+                      <h3 className="line-clamp-2 font-sans text-[0.92rem] font-semibold leading-snug text-tinta">{nama}</h3>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-base font-bold text-zamrud">{prod.harga || <span className="text-xs font-normal italic text-tinta-soft">—</span>}</span>
+                        <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
+                          target="_blank" rel="noopener noreferrer" aria-label={t(lang, "kop_hubungi_beli")}
+                          className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors ${prod.tersedia ? "bg-zamrud text-kertas hover:bg-zamrud-dark" : "pointer-events-none bg-pasir text-tinta-soft"}`}>
+                          <MessageCircle className="h-4 w-4" />
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </ScrollReveal>
