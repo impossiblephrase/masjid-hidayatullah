@@ -65,6 +65,35 @@ export default function GaleriPage() {
     return Array.from(cats).sort();
   }, [gallery]);
 
+  const ASP_CLASS = ["aspect-[4/5]","aspect-square","aspect-[3/4]","aspect-[5/4]","aspect-square","aspect-[4/5]","aspect-[5/4]","aspect-[3/4]"];
+  const ASP_H = [1.25, 1, 1.33, 0.8, 1, 1.25, 0.8, 1.33];
+  const [cols, setCols] = useState(2);
+  useEffect(() => {
+    const on = () => setCols(window.innerWidth >= 1280 ? 4 : window.innerWidth >= 768 ? 3 : 2);
+    on(); window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  const renderItem = (item: GalleryItem, i: number) => (
+<ScrollReveal key={item.id} delay={(i % 4) * 0.05}>
+                <button type="button" onClick={() => setSelectedImage(item)}
+                  className={`group relative block ${ASP_CLASS[i % 8]} w-full overflow-hidden rounded-3xl border border-emas/25 bg-pasir text-left`}>
+                  {item.imageUrl ? (
+                    <img src={item.imageUrl} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>
+                      <ImageIcon className="h-9 w-9 text-zamrud/40" />
+                    </span>
+                  )}
+                  <span className="absolute inset-0 flex items-end bg-gradient-to-t from-zamrud-deep/85 via-transparent to-transparent p-4 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                    <span>
+                      <span className="block text-sm font-semibold text-kertas">{item.title}</span>
+                      <span className="block text-xs text-emas-light">{item.category}</span>
+                    </span>
+                  </span>
+                </button>
+              </ScrollReveal>
+  );
+
   return (
     <div className="min-h-screen bg-kertas">
       <PageHero
@@ -100,27 +129,21 @@ export default function GaleriPage() {
         )}
 
         {!loading && filtered.length > 0 && (
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-            {filtered.map((item, i) => (
-              <ScrollReveal key={item.id} delay={(i % 4) * 0.05}>
-                <button type="button" onClick={() => setSelectedImage(item)}
-                  className="group relative block aspect-square w-full overflow-hidden rounded-3xl border border-emas/25 bg-pasir text-left">
-                  {item.imageUrl ? (
-                    <img src={item.imageUrl} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>
-                      <ImageIcon className="h-9 w-9 text-zamrud/40" />
-                    </span>
-                  )}
-                  <span className="absolute inset-0 flex items-end bg-gradient-to-t from-zamrud-deep/85 via-transparent to-transparent p-4 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
-                    <span>
-                      <span className="block text-sm font-semibold text-kertas">{item.title}</span>
-                      <span className="block text-xs text-emas-light">{item.category}</span>
-                    </span>
-                  </span>
-                </button>
-              </ScrollReveal>
-            ))}
+          <div className="flex items-start gap-3 sm:gap-4">
+            {(() => {
+              const heights = Array(cols).fill(0);
+              const buckets: number[][] = Array.from({ length: cols }, () => []);
+              filtered.forEach((_, i) => {
+                const c = heights.indexOf(Math.min(...heights));
+                buckets[c].push(i);
+                heights[c] += ASP_H[i % 8];
+              });
+              return buckets.map((idxs, c) => (
+                <div key={c} className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-4">
+                  {idxs.map(i => renderItem(filtered[i], i))}
+                </div>
+              ));
+            })()}
           </div>
         )}
         <CmsHint what={{id:"Foto galeri",en:"Gallery photos",ko:"갤러리 사진"}} />
