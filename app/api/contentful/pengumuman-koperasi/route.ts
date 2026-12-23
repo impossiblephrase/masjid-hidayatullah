@@ -46,6 +46,19 @@ function scalar(field: unknown): unknown {
   return keys.length ? field[keys[0]] : undefined;
 }
 
+
+// Field "<nama>Korea" (teks biasa, tidak dilokalisasi). Dengan locale=* nilainya { "en-US": "..." }.
+function pickKorea(field: any): string {
+  if (!field) return "";
+  if (typeof field === "string") return field;
+  const v = Object.values(field)[0];
+  return typeof v === "string" ? v : "";
+}
+function withKorea(loc: any, korea: any) {
+  const ko = pickKorea(korea);
+  return { ...(loc ?? {}), ko: ko || loc?.ko || loc?.en || "" };
+}
+
 export async function GET() {
   if (!SPACE || !TOKEN) {
     return NextResponse.json([], { status: 200 });
@@ -72,8 +85,8 @@ export async function GET() {
         const tipe = scalar(fields.tipe);
         return {
           id: item.sys.id,
-          judul: localize(fields.judul),
-          isi: localize(fields.isi),
+          judul: withKorea(localize(fields.judul), fields.judulKorea),
+          isi: withKorea(localize(fields.isi), fields.isiKorea),
           tanggal: typeof tanggal === "string" ? tanggal.slice(0, 10) : tanggal,
           tipe: typeof tipe === "string" ? tipe : "info",
           aktif: scalar(fields.aktif) ?? true,

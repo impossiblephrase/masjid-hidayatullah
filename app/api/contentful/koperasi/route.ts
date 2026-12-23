@@ -11,6 +11,29 @@ function unwrap(field: any): any {
   return field;
 }
 
+
+// Field "<nama>Korea" (teks biasa, tidak dilokalisasi). Dengan locale=* nilainya { "en-US": "..." }.
+function pickKorea(field: any): string {
+  if (!field) return "";
+  if (typeof field === "string") return field;
+  const v = Object.values(field)[0];
+  return typeof v === "string" ? v : "";
+}
+function withKorea(loc: any, korea: any) {
+  const ko = pickKorea(korea);
+  return { ...(loc ?? {}), ko: ko || loc?.ko || loc?.en || "" };
+}
+
+function isLocaleMap(v: any) { return v && typeof v === "object" && !Array.isArray(v) && !("sys" in v); }
+function localize(field: any) {
+  if (!isLocaleMap(field)) { const t = field == null ? "" : String(field); return { id: t, en: t, ko: t }; }
+  const keys = Object.keys(field);
+  const by = (p: string) => { const k = keys.find((x) => x.toLowerCase().startsWith(p)); return k !== undefined ? field[k] : undefined; };
+  const first = keys.length ? field[keys[0]] : "";
+  return { id: String(by("id") ?? first ?? ""), en: String(by("en") ?? first ?? ""), ko: String(by("ko") ?? first ?? "") };
+}
+function scalar(field: any) { if (!isLocaleMap(field)) return field; const k = Object.keys(field); return k.length ? field[k[0]] : undefined; }
+
 export async function GET() {
   if (!SPACE || !TOKEN) {
     return NextResponse.json([], { status: 200 });
@@ -18,7 +41,7 @@ export async function GET() {
 
   try {
     const res = await fetch(
-      `${BASE}/entries?content_type=koperasi_product&order=fields.kategori&access_token=${TOKEN}`,
+      `${BASE}/entries?content_type=koperasi_product&order=fields.kategori&locale=*&access_token=${TOKEN}`,
       { next: { revalidate: 60 } }
     );
 
@@ -34,21 +57,21 @@ export async function GET() {
       const fields = item.fields;
       let gambarUrl: string | null = null;
 
-      if (fields.gambar?.sys?.id) {
-        const asset = assets.find((a: any) => a.sys.id === fields.gambar.sys.id);
-        if (asset?.fields?.file?.url) {
-          gambarUrl = `https:${asset.fields.file.url}`;
-        }
+      const gRef: any = scalar(fields.gambar);
+      if (gRef?.sys?.id) {
+        const asset = assets.find((a: any) => a.sys.id === gRef.sys.id);
+        const fUrl: any = scalar(asset?.fields?.file);
+        if (fUrl?.url) gambarUrl = `https:${fUrl.url}`;
       }
 
       return {
         id: item.sys.id,
-        nama: unwrap(fields.nama),
-        deskripsi: unwrap(fields.deskripsi),
-        harga: fields.harga ?? null,
-        kategori: fields.kategori ?? "layanan",
-        emoji: fields.emoji ?? "🛒",
-        tersedia: fields.tersedia ?? true,
+        nama: withKorea(localize(fields.nama), fields.namaKorea),
+        deskripsi: withKorea(localize(fields.deskripsi), fields.deskripsiKorea),
+        harga: scalar(fields.harga) ?? null,
+        kategori: scalar(fields.kategori) ?? "layanan",
+        emoji: scalar(fields.emoji) ?? "🛒",
+        tersedia: scalar(fields.tersedia) ?? true,
         gambarUrl,
       };
     });

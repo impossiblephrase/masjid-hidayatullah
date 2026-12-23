@@ -26,6 +26,13 @@ import { t } from "./i18n";
 import { MOSQUE, PROGRAMS, KOPERASI_PRODUCTS, KOPERASI_BENEFITS, GALLERY_ITEMS } from "./data";
 import { PENGUMUMAN_MASJID, type PengumumanMasjid } from "./data";
 
+type MosqueInfo = {
+  name: string; location: string; address: string;
+  phone: string; email: string; founded: string;
+  facebook: string; instagram: string;
+};
+type JumatInfo = { khatib: { id: string; en: string; ko: string }; catatan: { id: string; en: string; ko: string } };
+
 // ─────────────────────────────────────────────────────────────────────────────
 // FEATURE FLAGS — kontrol data mana yang tampil di homepage
 // `true`  = data dummy IKUT ditampilkan (dummy + CMS bersamaan)
@@ -84,6 +91,17 @@ export default function Home() {
   const [cmsKoperasi,    setCmsKoperasi]    = useState<any[] | null>(null);
   const [cmsGallery,     setCmsGallery]     = useState<any[] | null>(null);
   const [cmsPengumuman,  setCmsPengumuman]  = useState<PengumumanMasjid[] | null>(null);
+  const [cmsMosqueInfo,  setCmsMosqueInfo]  = useState<MosqueInfo | null>(null);
+  const [cmsJumat,       setCmsJumat]       = useState<JumatInfo | null>(null);
+
+  // Gunakan data CMS jika tersedia, fallback ke data.ts
+  const mosqueData: MosqueInfo = cmsMosqueInfo ?? {
+    name: MOSQUE.NAME, location: MOSQUE.LOCATION, address: MOSQUE.ADDRESS,
+    phone: MOSQUE.PHONE, email: MOSQUE.EMAIL, founded: MOSQUE.FOUNDED,
+    facebook: MOSQUE.FACEBOOK, instagram: MOSQUE.INSTAGRAM,
+  };
+  const jumatKhatib = cmsJumat?.khatib?.[lang as keyof typeof cmsJumat.khatib] ?? t(lang, "jadwal_khatib");
+  const jadwalNote  = cmsJumat?.catatan?.[lang as keyof typeof cmsJumat.catatan] ?? t(lang, "jadwal_note");
 
   // ── Merge dummy + CMS sesuai feature flags ───────────────────
   // Kalau flag = true  → dummy selalu ada, CMS ditambahkan di belakang jika ada
@@ -148,6 +166,20 @@ export default function Home() {
     fetch("/api/contentful/pengumuman")
       .then(r => r.json())
       .then(data => { if (data?.length > 0) setCmsPengumuman(data); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/contentful/mosque-info")
+      .then(r => r.json())
+      .then(data => { if (data) setCmsMosqueInfo(data); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/contentful/jumat")
+      .then(r => r.json())
+      .then(data => { if (data) setCmsJumat(data); })
       .catch(() => {});
   }, []);
 
@@ -280,7 +312,7 @@ export default function Home() {
                 <div className="p-6 flex flex-col justify-center text-white rounded-lg"
                      style={{ background: "#052e16" }}>
                   <div className="text-4xl" style={{ fontFamily: "var(--font-display)", color: "#4ade80" }}>
-                    {MOSQUE.FOUNDED}
+                    {mosqueData.founded}
                   </div>
                   <div className="text-green-300 text-sm mt-1">{t(lang, "about_founded")}</div>
                 </div>
@@ -293,7 +325,7 @@ export default function Home() {
                   <MapPin className="w-8 h-8 flex-shrink-0" style={{ color: "#15803d" }} />
                   <div>
                     <div className="font-semibold text-gray-900">{t(lang, "about_founded")}</div>
-                    <div className="text-gray-500 text-sm">{MOSQUE.FOUNDED} · {t(lang, "about_location")}</div>
+                    <div className="text-gray-500 text-sm">{mosqueData.founded} · {t(lang, "about_location")}</div>
                   </div>
                 </div>
               </div>
@@ -508,7 +540,7 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    <div className="text-green-300 text-sm mt-2">{t(lang, "jadwal_khatib")}</div>
+                    <div className="text-green-300 text-sm mt-2">{jumatKhatib}</div>
                   </div>
                   <div className="sm:ml-auto flex items-center gap-2 text-green-300 text-sm">
                     <Clock className="w-4 h-4" />
@@ -520,7 +552,7 @@ export default function Home() {
           </ScrollReveal>
 
           <ScrollReveal>
-            <p className="text-center text-green-400 text-sm mt-6">{t(lang, "jadwal_note")}</p>
+            <p className="text-center text-green-400 text-sm mt-6">{jadwalNote}</p>
           </ScrollReveal>
         </div>
       </section>
@@ -696,7 +728,7 @@ export default function Home() {
             <a href="#contact" className="btn-primary text-base px-8 py-4">
               {t(lang, "cta_btn1")} <ArrowRight className="w-4 h-4" />
             </a>
-            <a href={`tel:${MOSQUE.PHONE}`} className="btn-gold text-base px-8 py-4">
+            <a href={`tel:${mosqueData.phone}`} className="btn-gold text-base px-8 py-4">
               💰 {t(lang, "cta_btn2")}
             </a>
           </div>
@@ -718,9 +750,9 @@ export default function Home() {
               <p className="text-gray-500 text-lg leading-relaxed mb-8">{t(lang, "contact_desc")}</p>
               <div className="space-y-5">
                 {[
-                  { icon: <MapPin className="w-4 h-4" style={{ color: "#15803d" }} />, label: t(lang, "contact_address"), content: <span className="text-gray-500 text-sm">{MOSQUE.ADDRESS}</span> },
-                  { icon: <Phone className="w-4 h-4" style={{ color: "#15803d" }} />, label: t(lang, "contact_phone"), content: <a href={`tel:${MOSQUE.PHONE}`} className="text-gray-500 text-sm hover:text-green-700">{MOSQUE.PHONE}</a> },
-                  { icon: <Mail className="w-4 h-4" style={{ color: "#15803d" }} />, label: t(lang, "contact_email"), content: <a href={`mailto:${MOSQUE.EMAIL}`} className="text-gray-500 text-sm hover:text-green-700">{MOSQUE.EMAIL}</a> },
+                  { icon: <MapPin className="w-4 h-4" style={{ color: "#15803d" }} />, label: t(lang, "contact_address"), content: <span className="text-gray-500 text-sm">{mosqueData.address}</span> },
+                  { icon: <Phone className="w-4 h-4" style={{ color: "#15803d" }} />, label: t(lang, "contact_phone"), content: <a href={`tel:${mosqueData.phone}`} className="text-gray-500 text-sm hover:text-green-700">{mosqueData.phone}</a> },
+                  { icon: <Mail className="w-4 h-4" style={{ color: "#15803d" }} />, label: t(lang, "contact_email"), content: <a href={`mailto:${mosqueData.email}`} className="text-gray-500 text-sm hover:text-green-700">{mosqueData.email}</a> },
                 ].map(({ icon, label, content }) => (
                   <div key={label} className="flex items-start gap-4">
                     <div className="w-10 h-10 flex items-center justify-center flex-shrink-0 rounded-lg"
@@ -734,12 +766,12 @@ export default function Home() {
                   </div>
                 ))}
                 <div className="pt-4 flex gap-4">
-                  <a href={MOSQUE.FACEBOOK} target="_blank" rel="noopener noreferrer"
+                  <a href={mosqueData.facebook} target="_blank" rel="noopener noreferrer"
                      className="flex items-center gap-2 text-sm font-medium text-white px-4 py-2 rounded transition-colors"
                      style={{ background: "#1877f2" }}>
                     <FacebookIcon className="w-4 h-4" /> Facebook
                   </a>
-                  <a href={MOSQUE.INSTAGRAM} target="_blank" rel="noopener noreferrer"
+                  <a href={mosqueData.instagram} target="_blank" rel="noopener noreferrer"
                      className="flex items-center gap-2 text-sm font-medium text-white px-4 py-2 rounded transition-colors"
                      style={{ background: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" }}>
                     <InstagramIcon className="w-4 h-4" /> Instagram

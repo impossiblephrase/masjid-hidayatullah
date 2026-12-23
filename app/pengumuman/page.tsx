@@ -21,7 +21,7 @@ type AnnouncementWithImage = {
 
 const KATEGORI_STYLE: Record<string, { bg: string; text: string; icon: string; label: { id: string; en: string; ko: string } }> = {
   kajian:   { bg: "#dbeafe", text: "#1e40af", icon: "📖", label: { id: "Kajian",   en: "Study Circle", ko: "학습 모임" } },
-  sosial:   { bg: "#fce7f3", text: "#9d174d", icon: "❤️", label: { id: "Sosial",   en: "Social",       ko: "사회"     } },
+  sosial:   { bg: "#fce7f3", text: "#9d174d", icon: "", label: { id: "Sosial",   en: "Social",       ko: "사회"     } },
   kegiatan: { bg: "#fef9c3", text: "#a16207", icon: "📅", label: { id: "Kegiatan", en: "Events",       ko: "행사"     } },
   umum:     { bg: "#f3f4f6", text: "#374151", icon: "📢", label: { id: "Umum",     en: "General",      ko: "일반"     } },
 };
@@ -206,7 +206,12 @@ export default function PengumumanPage() {
         const res = await fetch("/api/contentful/pengumuman");
         if (res.ok) {
           const data = await res.json();
-          setPengumuman(data.length > 0 ? data : PENGUMUMAN_MASJID as AnnouncementWithImage[]);
+          const normalize = (list: AnnouncementWithImage[]) =>
+            list.map(p => {
+              const k = String(p.kategori ?? "").trim().toLowerCase();
+              return { ...p, kategori: (k in KATEGORI_STYLE ? k : "umum") as AnnouncementWithImage["kategori"] };
+            });
+          setPengumuman(normalize(data.length > 0 ? data : PENGUMUMAN_MASJID as AnnouncementWithImage[]));
         } else {
           setPengumuman(PENGUMUMAN_MASJID as AnnouncementWithImage[]);
         }
@@ -290,7 +295,7 @@ export default function PengumumanPage() {
                 {t(lang, "pengumuman_filter_all")}
               </button>
               {categories.map(kat => {
-                const s = KATEGORI_STYLE[kat];
+                const s = KATEGORI_STYLE[kat] ?? KATEGORI_STYLE.umum;
                 return (
                   <button
                     key={kat}

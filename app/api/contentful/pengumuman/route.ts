@@ -33,6 +33,19 @@ function unwrapLongText(field: any): any {
   };
 }
 
+
+// Field "<nama>Korea" (teks biasa, tidak dilokalisasi). Dengan locale=* nilainya { "en-US": "..." }.
+function pickKorea(field: any): string {
+  if (!field) return "";
+  if (typeof field === "string") return field;
+  const v = Object.values(field)[0];
+  return typeof v === "string" ? v : "";
+}
+function withKorea(loc: any, korea: any) {
+  const ko = pickKorea(korea);
+  return { ...(loc ?? {}), ko: ko || loc?.ko || loc?.en || "" };
+}
+
 export async function GET() {
   if (!SPACE || !TOKEN) {
     return NextResponse.json([], { status: 200 });
@@ -98,8 +111,8 @@ export async function GET() {
 
         return {
           id: item.sys.id,
-          judul: unwrap(judul),
-          isi: unwrap(isi),
+          judul: withKorea(unwrap(judul), fields.judulKorea ?? fields.JudulKorea),
+          isi: withKorea(unwrap(isi), fields.isiKorea ?? fields.IsiKorea),
           tanggal: getScalar(tanggal) || new Date().toISOString(),
           kategori: getScalar(kategori) ?? "umum",
           pinned: getScalar(pinned) ?? false,

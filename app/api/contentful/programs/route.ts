@@ -29,6 +29,19 @@ function extractLocale(field: any): { id: string; en: string; ko: string } {
   return { en: String(field), id: String(field), ko: String(field) };
 }
 
+
+// Field "<nama>Korea" (teks biasa, tidak dilokalisasi). Dengan locale=* nilainya { "en-US": "..." }.
+function pickKorea(field: any): string {
+  if (!field) return "";
+  if (typeof field === "string") return field;
+  const v = Object.values(field)[0];
+  return typeof v === "string" ? v : "";
+}
+function withKorea(loc: any, korea: any) {
+  const ko = pickKorea(korea);
+  return { ...(loc ?? {}), ko: ko || loc?.ko || loc?.en || "" };
+}
+
 export async function GET() {
   if (!SPACE || !TOKEN) return NextResponse.json([]);
 
@@ -69,11 +82,11 @@ export async function GET() {
         return {
           id:          item.sys.id,
           slug,
-          title:       extractLocale(f.title),
-          description: extractLocale(f.description),
+          title:       withKorea(extractLocale(f.title), f.titleKorea),
+          description: withKorea(extractLocale(f.description), f.descriptionKorea),
           icon,
           imageUrl,
-          schedule:    f.schedule ? extractLocale(f.schedule) : null,
+          schedule:    f.schedule ? withKorea(extractLocale(f.schedule), f.scheduleKorea) : null,
           aktif:       f.aktif?.["en-US"] ?? f.aktif ?? true,
         };
       });
