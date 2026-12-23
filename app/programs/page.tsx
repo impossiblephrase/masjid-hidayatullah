@@ -144,8 +144,17 @@ export default function ProgramsPage() {
             <p className="leading-relaxed text-tinta-soft">{pick(active.description, l)}</p>
             {active.schedule && <ScheduleBox text={pick(active.schedule, l)} lang={l} />}
             <div className="border-t border-emas/25 pt-5">
-              <p className="mb-3 text-sm text-tinta-soft">{h(lang, "progJoinQ")}</p>
-              <a href="/#contact" className="btn-primary px-6 py-3 text-sm">{h(lang, "progContact")} <ArrowRight className="h-4 w-4" /></a>
+              {active.icon === "mosque" ? (
+                <>
+                  <p className="mb-3 text-sm text-tinta-soft">{h(lang, "progOpenInvite")}</p>
+                  <a href="/#jadwal" className="btn-primary px-6 py-3 text-sm">{h(lang, "progSeeTimes")} <ArrowRight className="h-4 w-4" /></a>
+                </>
+              ) : (
+                <>
+                  <p className="mb-3 text-sm text-tinta-soft">{h(lang, "progJoinQ")}</p>
+                  <a href="/#contact" className="btn-primary px-6 py-3 text-sm">{h(lang, "progContact")} <ArrowRight className="h-4 w-4" /></a>
+                </>
+              )}
             </div>
           </div>
         </Sheet>

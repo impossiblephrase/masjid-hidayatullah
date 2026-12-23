@@ -8,6 +8,8 @@ const S = {
   progDetail:  { id: "Detail Program", en: "Program Details", ko: "프로그램 상세" },
   progSchedule:{ id: "Jadwal Kegiatan", en: "Schedule", ko: "일정" },
   progJoinQ:   { id: "Ingin tahu lebih lanjut atau bergabung dengan program ini?", en: "Want to know more or join this program?", ko: "이 프로그램에 대해 더 알고 싶거나 참여하고 싶으신가요?" },
+  progOpenInvite: { id: "Terbuka untuk semua, tidak perlu mendaftar. Datang saja ke masjid dan ikut berjamaah.", en: "Open to everyone, no registration needed. Just come to the mosque and join the prayer.", ko: "누구나 등록 없이 참여할 수 있습니다. 편하게 오셔서 함께 예배하세요." },
+  progSeeTimes:  { id: "Lihat Jadwal Sholat", en: "View Prayer Times", ko: "예배 시간 보기" },
   progContact: { id: "Hubungi Pengurus", en: "Contact the Board", ko: "운영진에게 문의" },
   progLoading: { id: "Memuat program...", en: "Loading programs...", ko: "프로그램을 불러오는 중..." },
   progEmpty:   { id: "Belum ada program tersedia.", en: "No programs available yet.", ko: "등록된 프로그램이 없습니다." },
