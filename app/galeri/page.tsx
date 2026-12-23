@@ -108,9 +108,8 @@ export default function GaleriPage() {
                   {item.imageUrl ? (
                     <img src={item.imageUrl} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
                   ) : (
-                    <span className="gelap relative flex h-full w-full items-center justify-center" style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}>
-                      <span className="pola-emas absolute inset-0" aria-hidden />
-                      <ImageIcon className="relative h-10 w-10 text-emas-light/70" />
+                    <span className="flex h-full w-full items-center justify-center" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>
+                      <ImageIcon className="h-9 w-9 text-zamrud/40" />
                     </span>
                   )}
                   <span className="absolute inset-0 flex items-end bg-gradient-to-t from-zamrud-deep/85 via-transparent to-transparent p-4 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
@@ -132,7 +131,7 @@ export default function GaleriPage() {
           {selectedImage.imageUrl ? (
             <img src={selectedImage.imageUrl} alt={selectedImage.title} className="max-h-[70vh] w-full bg-zamrud-deep object-contain" />
           ) : (
-            <div className="gelap flex aspect-[16/10] items-center justify-center" style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}><ImageIcon className="h-14 w-14 text-emas-light/70" /></div>
+            <div className="flex h-40 items-center justify-center" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}><ImageIcon className="h-12 w-12 text-zamrud/40" /></div>
           )}
           <div className="px-6 pb-7 pt-5 sm:px-9">
             <span className="inline-flex rounded-full bg-zamrud-soft px-3 py-1 text-xs font-bold text-zamrud-dark">{selectedImage.category}</span>

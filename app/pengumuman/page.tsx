@@ -36,13 +36,7 @@ const fmtDate = (d: string, lang: string) => {
 };
 
 function Cover({ item, className = "" }: { item: AnnouncementWithImage; className?: string }) {
-  if (item.gambar) return <img src={item.gambar} alt="" className={`w-full object-cover ${className}`} />;
-  return (
-    <div className={`gelap relative flex items-center justify-center overflow-hidden ${className}`} style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}>
-      <div className="pola-emas absolute inset-0" aria-hidden />
-      <Megaphone className="relative h-12 w-12 text-emas-light/80" />
-    </div>
-  );
+  return <img src={item.gambar} alt="" className={`w-full object-cover ${className}`} />;
 }
 
 function DetailModal({ item, lang, onClose }: { item: AnnouncementWithImage; lang: string; onClose: () => void }) {
@@ -52,8 +46,8 @@ function DetailModal({ item, lang, onClose }: { item: AnnouncementWithImage; lan
   const l = lang as "id" | "en" | "ko";
   return (
     <Sheet onClose={onClose} label={judul}>
-      <Cover item={item} className={item.gambar ? "aspect-[16/9]" : "h-28 sm:h-40"} />
-      <div className="space-y-4 px-6 pb-8 pt-6 sm:px-9">
+      {item.gambar && <Cover item={item} className="aspect-[16/9]" />}
+      <div className={`space-y-4 px-6 pb-8 sm:px-9 ${item.gambar ? "pt-6" : "pt-16"}`}>
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: style.bg, color: style.text }}>{style.label[l]}</span>
           {item.pinned && <span className="inline-flex items-center gap-1 rounded-full bg-emas-soft px-3 py-1 text-xs font-semibold text-emas"><Pin className="h-3 w-3" />{t(l, "pengumuman_pinned")}</span>}
@@ -161,12 +155,17 @@ export default function PengumumanPage() {
                 <ScrollReveal key={item.id} delay={(i % 3) * 0.07}>
                   <button type="button" onClick={() => setActiveItem(item)}
                     className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
-                    <div className="relative overflow-hidden">
-                      <Cover item={item} className="aspect-[16/10] transition-transform duration-500 group-hover:scale-105" />
-                      {item.pinned && <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emas px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-zamrud-deep"><Pin className="h-3 w-3" />{t(lang, "pengumuman_pinned")}</span>}
-                    </div>
+                    {item.gambar ? (
+                      <div className="relative overflow-hidden">
+                        <Cover item={item} className="aspect-[16/10] transition-transform duration-500 group-hover:scale-105" />
+                        {item.pinned && <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emas px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-zamrud-deep"><Pin className="h-3 w-3" />{t(lang, "pengumuman_pinned")}</span>}
+                      </div>
+                    ) : (
+                      <div className="h-1.5 w-full" style={{ background: style.text, opacity: 0.55 }} />
+                    )}
                     <div className="flex flex-1 flex-col p-6">
-                      <div className="mb-3 flex items-center justify-between gap-2">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        {!item.gambar && item.pinned && <span className="inline-flex items-center gap-1 text-[0.68rem] font-bold uppercase tracking-wider text-emas"><Pin className="h-3 w-3" />{t(lang, "pengumuman_pinned")}</span>}
                         <span className="rounded-full px-3 py-1 text-[0.7rem] font-bold" style={{ background: style.bg, color: style.text }}>{style.label[lang as "id" | "en" | "ko"]}</span>
                         <span className="text-xs text-tinta-soft">{fmtDate(item.tanggal, lang)}</span>
                       </div>

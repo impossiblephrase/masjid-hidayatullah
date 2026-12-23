@@ -73,10 +73,10 @@ function Media({ p, title, onZoom, compact = false }: { p: ProgramItem; title: s
     );
   }
   return (
-    <div className={`gelap relative flex w-full items-center justify-center overflow-hidden ${compact ? "h-32 sm:h-44" : "aspect-[16/10]"}`}
-         style={{ background: "linear-gradient(145deg,#0f5a43,#062a20)" }}>
-      <div className="pola-emas absolute inset-0" aria-hidden />
-      <span className="relative text-7xl drop-shadow-lg">{EMOJI[p.icon] ?? "🕌"}</span>
+    <div className={`relative flex w-full items-center justify-center overflow-hidden ${compact ? "h-28 sm:h-36" : "aspect-[16/10]"}`}
+         style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>
+      <span className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-emas/15" aria-hidden />
+      <span className={`relative drop-shadow-md ${compact ? "text-6xl" : "text-8xl"}`}>{EMOJI[p.icon] ?? "🕌"}</span>
     </div>
   );
 }
@@ -225,12 +225,11 @@ export default function ProgramsPage() {
 
       {/* Ajakan bergabung */}
       <div className="px-5 pb-16 sm:px-6 md:pb-24 lg:px-12">
-      <section className="gelap relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-14 text-center text-kertas" style={{ background: "linear-gradient(135deg,#0f5a43,#0a3f2f)" }}>
-        <div className="pola-emas absolute inset-0" aria-hidden />
+      <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-emas/40 bg-white px-6 py-12 text-center text-tinta">
         <div className="relative mx-auto max-w-2xl">
           <h2 className="text-3xl md:text-4xl">{h(lang, "progJoinTitle")}</h2>
-          <p className="mt-3 text-kertas/75">{h(lang, "progJoinDesc")}</p>
-          <a href="/#contact" className="btn-gold mt-7 px-8 py-4 text-base">{t(lang, "nav_cta")} <ArrowRight className="h-4 w-4" /></a>
+          <p className="mt-3 text-tinta-soft">{h(lang, "progJoinDesc")}</p>
+          <a href="/#contact" className="btn-primary mt-7 px-8 py-4 text-base">{t(lang, "nav_cta")} <ArrowRight className="h-4 w-4" /></a>
         </div>
       </section>
       </div>
