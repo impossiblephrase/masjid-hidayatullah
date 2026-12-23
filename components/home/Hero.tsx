@@ -88,11 +88,13 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
         )}
       </div>
 
+      {/* Bismillah: pembuka halaman, di tengah atas */}
+      <p className="font-arab relative z-10 mt-8 px-6 text-center text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.5] text-emas-light opacity-0 animate-fade-up md:mt-12" lang="ar"
+         style={{ animationDelay: "0.05s", animationFillMode: "forwards" }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+
       {/* Isi */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 pb-24 pt-8 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-28">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 pb-24 pt-4 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-28">
         <div className="lg:col-span-7">
-          <p className="font-arab opacity-0 animate-fade-up text-3xl text-emas-light md:text-4xl" lang="ar"
-             style={{ animationDelay: "0.05s", animationFillMode: "forwards" }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
           <div className="mt-6 flex items-center gap-3 opacity-0 animate-fade-up" style={{ animationDelay: "0.15s", animationFillMode: "forwards" }}>
             <Bintang size={12} className="text-emas" />
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-emas-light">{bt("heroEyebrow", "hero_eyebrow")}</span>
