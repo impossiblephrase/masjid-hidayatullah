@@ -157,15 +157,15 @@ export default function KoperasiPage() {
             <p>{t(lang, "kop_empty")}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
+          <div className="columns-2 gap-2.5 sm:gap-3 md:columns-3 lg:columns-4">
             {produkFiltered.map((prod, i) => {
               const nama = typeof prod.nama === "string" ? prod.nama : prod.nama[lang as keyof typeof prod.nama];
               const desc = typeof prod.deskripsi === "string" ? prod.deskripsi : prod.deskripsi[lang as keyof typeof prod.deskripsi];
               const katLabel = KATEGORI_LIST.find(k => k.key === prod.kategori)?.label[lang as keyof typeof KATEGORI_LIST[0]["label"]] ?? prod.kategori;
               return (
-                <ScrollReveal key={prod.id} delay={(i % 4) * 0.05}>
-                  <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
-                    <button type="button" className="relative block aspect-square w-full overflow-hidden bg-pasir"
+                <ScrollReveal key={prod.id} delay={(i % 4) * 0.05} className="mb-2.5 break-inside-avoid sm:mb-3">
+                  <div className="group flex flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
+                    <button type="button" className={`relative block w-full overflow-hidden bg-pasir ${["aspect-square","aspect-[4/5]","aspect-[5/6]","aspect-[6/5]","aspect-[4/5]","aspect-square"][i % 6]}`}
                       onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}>
                       {prod.gambarUrl ? (
                         <img src={prod.gambarUrl} alt={nama} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
