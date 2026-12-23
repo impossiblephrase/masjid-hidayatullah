@@ -112,7 +112,7 @@ export default function Navbar() {
   // ── Beranda: pil-pil solid melayang di atas, muncul setelah hero ─────────
   const shown = !landing || pastHero;
   const solid = glass
-    ? "bg-zamrud-deep/20 backdrop-blur-md ring-1 ring-kertas/25"
+    ? "bg-transparent ring-0 shadow-none"
     : "bg-kertas shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10";
   {
     return (
