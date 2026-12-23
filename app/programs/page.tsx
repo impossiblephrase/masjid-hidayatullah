@@ -224,7 +224,8 @@ export default function ProgramsPage() {
       </div>
 
       {/* Ajakan bergabung */}
-      <section className="gelap relative overflow-hidden px-6 py-16 text-center text-kertas" style={{ background: "linear-gradient(135deg,#062a20,#0a3f2f)" }}>
+      <div className="px-5 pb-16 sm:px-6 md:pb-24 lg:px-12">
+      <section className="gelap relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-14 text-center text-kertas" style={{ background: "linear-gradient(135deg,#0f5a43,#0a3f2f)" }}>
         <div className="pola-emas absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-2xl">
           <h2 className="text-3xl md:text-4xl">{h(lang, "progJoinTitle")}</h2>
@@ -232,6 +233,7 @@ export default function ProgramsPage() {
           <a href="/#contact" className="btn-gold mt-7 px-8 py-4 text-base">{t(lang, "nav_cta")} <ArrowRight className="h-4 w-4" /></a>
         </div>
       </section>
+      </div>
     </div>
   );
 }
