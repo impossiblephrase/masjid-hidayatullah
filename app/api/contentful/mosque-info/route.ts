@@ -29,7 +29,18 @@ export async function GET() {
     if (!entry) return NextResponse.json(null);
 
     const f = entry.fields ?? {};
+
+    // Hero image (Asset link) -> URL, dioptimalkan lewat parameter Contentful Images API
+    let heroImage: string | null = null;
+    const ref: any = scalar(f.heroImage);
+    if (ref?.sys?.id) {
+      const asset = (data.includes?.Asset ?? []).find((a: any) => a.sys.id === ref.sys.id);
+      const file: any = scalar(asset?.fields?.file);
+      if (file?.url) heroImage = `https:${file.url}?w=1920&q=80&fm=webp`;
+    }
+
     return NextResponse.json({
+      heroImage,
       name:      scalar(f.name)      ?? "Masjid Hidayatullah",
       location:  scalar(f.location)  ?? "Jangnim, Busan, Korea Selatan",
       address:   scalar(f.address)   ?? "328-16 Jangnim 1(il)-dong, Saha-gu, Busan, South Korea",

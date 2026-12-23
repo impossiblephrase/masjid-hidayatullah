@@ -112,3 +112,14 @@ Jalankan `scripts/add-korean-fields.mjs` untuk menambahkan field Korea ke model 
    ```
 3. Semua API route memakai `locale=*` — Contentful cukup punya locale `en-US` dan `id` (free tier maks 2)
 4. Data dummy di `app/data.ts` tetap aktif sebagai **fallback** saat Contentful kosong
+
+---
+
+## Model halaman & koperasi (dibuat oleh `scripts/create-koperasi-cms.mjs`)
+
+- **Kartu Koperasi** (`kartuKoperasi`): kartu di section Koperasi beranda. Field `aktif` = tampil/sembunyi, `urutan`, `emoji`, `halaman` (buka Halaman Kustom) atau `tautanLuar`.
+- **Bagian Halaman** (`bagianHalaman`): blok penyusun halaman. Jenis: `teks`, `kartu`, `gambar`, `ajakan`. Warna latar: terang / abu / hijau.
+- **Halaman Kustom** (`halamanKustom`): halaman baru di `/p/<slug>`, disusun dari daftar Bagian Halaman (urutan = urutan tampil).
+- **Info Koperasi** (`infoKoperasi`, satu entry): deskripsi, manfaat (satu per baris), jam operasional, teks ajakan bergabung.
+
+Semua entry yang dirujuk (bagian, kartu, halaman) harus berstatus **Published** agar tampil di website.

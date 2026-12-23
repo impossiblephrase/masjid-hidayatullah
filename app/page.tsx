@@ -29,7 +29,7 @@ import { PENGUMUMAN_MASJID, type PengumumanMasjid } from "./data";
 type MosqueInfo = {
   name: string; location: string; address: string;
   phone: string; email: string; founded: string;
-  facebook: string; instagram: string;
+  facebook: string; instagram: string; heroImage?: string | null;
 };
 type JumatInfo = { khatib: { id: string; en: string; ko: string }; catatan: { id: string; en: string; ko: string } };
 
@@ -93,6 +93,29 @@ export default function Home() {
   const [cmsPengumuman,  setCmsPengumuman]  = useState<PengumumanMasjid[] | null>(null);
   const [cmsMosqueInfo,  setCmsMosqueInfo]  = useState<MosqueInfo | null>(null);
   const [cmsJumat,       setCmsJumat]       = useState<JumatInfo | null>(null);
+  const [cmsAbout,       setCmsAbout]       = useState<any | null>(null);
+  // Teks Tentang Kami: dari Contentful jika ada, jika kosong pakai i18n.ts
+  const ab = (field: string, key: string): string =>
+    (cmsAbout?.[field]?.[lang as "id" | "en" | "ko"] as string) || t(lang, key as any);
+
+  // Section Koperasi: kartu, manfaat, jam & ajakan dari Contentful; fallback ke data.ts / i18n.ts
+  const [cmsKartu,   setCmsKartu]   = useState<{ total: number; items: any[] } | null>(null);
+  const [cmsKopInfo, setCmsKopInfo] = useState<any | null>(null);
+  const kopText = (field: string, key: string): string =>
+    (cmsKopInfo?.[field]?.[lang as "id" | "en" | "ko"] as string) || t(lang, key as any);
+  const KOP_CTA_DEFAULT = {
+    id: "Daftarkan diri Anda sebagai anggota koperasi Masjid Hidayatullah.",
+    en: "Register as a member of the Masjid Hidayatullah cooperative.",
+    ko: "히다야툴라 이슬람센터 협동조합의 회원으로 등록하세요.",
+  } as const;
+  const kartuList: any[] = cmsKartu && cmsKartu.total > 0
+    ? cmsKartu.items
+    : KOPERASI_PRODUCTS.map(p => ({ id: p.id, judul: p.name, deskripsi: p.desc, emoji: p.icon, href: null, external: false }));
+  const manfaatCms = ((cmsKopInfo?.manfaat?.[lang as "id" | "en" | "ko"] as string) ?? "")
+    .split("\n").map((x: string) => x.trim()).filter(Boolean);
+  const manfaatList: string[] = manfaatCms.length > 0
+    ? manfaatCms
+    : KOPERASI_BENEFITS.map(b => b.text[lang as keyof typeof b.text]);
 
   // Gunakan data CMS jika tersedia, fallback ke data.ts
   const mosqueData: MosqueInfo = cmsMosqueInfo ?? {
@@ -149,9 +172,13 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    fetch("/api/contentful/koperasi")
+    fetch("/api/contentful/kartu-koperasi")
       .then(r => r.json())
-      .then(data => { if (data?.length > 0) setCmsKoperasi(data); })
+      .then(data => { if (data && typeof data.total === "number") setCmsKartu(data); })
+      .catch(() => {});
+    fetch("/api/contentful/koperasi-info")
+      .then(r => r.json())
+      .then(data => { if (data) setCmsKopInfo(data); })
       .catch(() => {});
   }, []);
 
@@ -177,6 +204,13 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    fetch("/api/contentful/about")
+      .then(r => r.json())
+      .then(data => { if (data) setCmsAbout(data); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     fetch("/api/contentful/jumat")
       .then(r => r.json())
       .then(data => { if (data) setCmsJumat(data); })
@@ -196,7 +230,7 @@ export default function Home() {
       {/* ══ HERO ══════════════════════════════════════════════════════════════ */}
       <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0"
-             style={{ backgroundImage: "url('/crew.jpg')", backgroundSize: "cover",
+             style={{ backgroundImage: `url('${mosqueData.heroImage || "/crew.jpg"}')`, backgroundSize: "cover",
                       backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
         <div className="absolute inset-0" style={{ backgroundColor: "rgba(5,10,15,0.72)" }} />
 
@@ -277,25 +311,25 @@ export default function Home() {
               <span className="section-eyebrow">{t(lang, "about_eyebrow")}</span>
               <h2 className="text-4xl md:text-5xl text-gray-900 leading-tight mb-6"
                   style={{ fontFamily: "var(--font-display)" }}>
-                {t(lang, "about_title1")}<br />
-                <em className="not-italic" style={{ color: "#15803d" }}>{t(lang, "about_title2")}</em>
+                {ab("judul1", "about_title1")}<br />
+                <em className="not-italic" style={{ color: "#15803d" }}>{ab("judul2", "about_title2")}</em>
               </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-5">{t(lang, "about_desc1")}</p>
-              <p className="text-gray-500 leading-relaxed mb-8">{t(lang, "about_desc2")}</p>
+              <p className="text-gray-600 text-lg leading-relaxed mb-5">{ab("deskripsi1", "about_desc1")}</p>
+              <p className="text-gray-500 leading-relaxed mb-8">{ab("deskripsi2", "about_desc2")}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-5 rounded-lg" style={{ background: "#f0fdf4", borderLeft: "4px solid #15803d" }}>
                   <div className="flex items-center gap-2 mb-2">
                     <Star className="w-4 h-4" style={{ color: "#15803d" }} />
                     <span className="font-semibold text-sm" style={{ color: "#166534" }}>{t(lang, "about_vision_title")}</span>
                   </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">{t(lang, "about_vision")}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{ab("visi", "about_vision")}</p>
                 </div>
                 <div className="p-5 bg-gray-50 rounded-lg" style={{ borderLeft: "4px solid #d1d5db" }}>
                   <div className="flex items-center gap-2 mb-2">
                     <Heart className="w-4 h-4 text-gray-500" />
                     <span className="font-semibold text-gray-700 text-sm">{t(lang, "about_mission_title")}</span>
                   </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">{t(lang, "about_mission")}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{ab("misi", "about_mission")}</p>
                 </div>
               </div>
             </ScrollReveal>
@@ -306,7 +340,7 @@ export default function Home() {
                      style={{ background: "linear-gradient(135deg, #166534, #15803d)" }}>
                   <div className="text-3xl mb-3">🕌</div>
                   <p className="text-xl leading-snug" style={{ fontFamily: "var(--font-display)" }}>
-                    &ldquo;{t(lang, "about_quote")}&rdquo;
+                    &ldquo;{ab("kutipan", "about_quote")}&rdquo;
                   </p>
                 </div>
                 <div className="p-6 flex flex-col justify-center text-white rounded-lg"
@@ -318,7 +352,7 @@ export default function Home() {
                 </div>
                 <div className="p-6 flex flex-col justify-center text-white rounded-lg"
                      style={{ background: "#14532d" }}>
-                  <div className="text-4xl" style={{ fontFamily: "var(--font-display)" }}>500+</div>
+                  <div className="text-4xl" style={{ fontFamily: "var(--font-display)" }}>{cmsAbout?.jamaahAktif || "500+"}</div>
                   <div className="text-sm mt-1" style={{ color: "#86efac" }}>{t(lang, "stat_jamaah")}</div>
                 </div>
                 <div className="col-span-2 bg-green-50 p-6 flex items-center gap-4 rounded-lg border border-green-100">
@@ -571,7 +605,7 @@ export default function Home() {
                   <em className="not-italic" style={{ color: "#15803d" }}>{t(lang, "koperasi_title2")}</em>
                 </h2>
                 <p className="text-gray-500 mt-4 max-w-2xl text-lg leading-relaxed">
-                  {t(lang, "koperasi_desc")}
+                  {kopText("deskripsi", "koperasi_desc")}
                 </p>
               </div>
             </div>
@@ -586,23 +620,19 @@ export default function Home() {
                 </h3>
               </ScrollReveal>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {displayKoperasi.map((prod: any, i) => (
-                  <ScrollReveal key={prod.id ?? i} delay={i * 0.06}>
+                {kartuList.map((k: any, i) => (
+                  <ScrollReveal key={k.id ?? i} delay={i * 0.06}>
                     <div
                       className="kop-card cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                      onClick={() => router.push("/koperasi")}
+                      onClick={() => {
+                        if (!k.href) router.push("/koperasi");
+                        else if (k.external) window.open(k.href, "_blank", "noopener,noreferrer");
+                        else router.push(k.href);
+                      }}
                     >
-                      <div className="text-3xl mb-3">{prod.icon ?? "🛒"}</div>
-                      <h4 className="font-semibold text-gray-900 mb-1">
-                        {typeof prod.name === "string"
-                          ? prod.name
-                          : prod.name?.[lang as keyof typeof prod.name]}
-                      </h4>
-                      <p className="text-gray-500 text-sm leading-relaxed">
-                        {typeof prod.desc === "string"
-                          ? prod.desc
-                          : prod.desc?.[lang as keyof typeof prod.desc]}
-                      </p>
+                      <div className="text-3xl mb-3">{k.emoji ?? "🛒"}</div>
+                      <h4 className="font-semibold text-gray-900 mb-1">{k.judul?.[lang as "id" | "en" | "ko"]}</h4>
+                      <p className="text-gray-500 text-sm leading-relaxed">{k.deskripsi?.[lang as "id" | "en" | "ko"]}</p>
                     </div>
                   </ScrollReveal>
                 ))}
@@ -623,10 +653,10 @@ export default function Home() {
                     {t(lang, "koperasi_benefit")}
                   </h3>
                   <ul className="space-y-3">
-                    {KOPERASI_BENEFITS.map(b => (
-                      <li key={b.id} className="flex items-start gap-2 text-sm text-green-800">
+                    {manfaatList.map((txt, bi) => (
+                      <li key={bi} className="flex items-start gap-2 text-sm text-green-800">
                         <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-green-600" />
-                        {b.text[lang as keyof typeof b.text]}
+                        {txt}
                       </li>
                     ))}
                   </ul>
@@ -639,8 +669,8 @@ export default function Home() {
                     <Clock className="w-5 h-5 text-green-700" />
                     {t(lang, "koperasi_jam")}
                   </h3>
-                  <p className="text-gray-700 text-sm mb-1">{t(lang, "koperasi_jam_val")}</p>
-                  <p className="text-gray-500 text-sm">{t(lang, "koperasi_jam_val2")}</p>
+                  <p className="text-gray-700 text-sm mb-1">{kopText("jamBuka1", "koperasi_jam_val")}</p>
+                  <p className="text-gray-500 text-sm">{kopText("jamBuka2", "koperasi_jam_val2")}</p>
                 </div>
               </ScrollReveal>
 
@@ -648,7 +678,7 @@ export default function Home() {
                 <div className="rounded-xl p-6 text-white"
                      style={{ background: "linear-gradient(135deg, #15803d, #16a34a)" }}>
                   <h3 className="text-lg font-semibold mb-3">{t(lang, "koperasi_cta")}</h3>
-                  <p className="text-green-100 text-sm mb-4">Daftarkan diri Anda sebagai anggota koperasi Masjid Hidayatullah.</p>
+                  <p className="text-green-100 text-sm mb-4">{cmsKopInfo?.ctaDeskripsi?.[lang as "id" | "en" | "ko"] || KOP_CTA_DEFAULT[lang as "id" | "en" | "ko"]}</p>
                   <a href="#contact" className="inline-flex items-center gap-2 bg-white text-green-800 px-4 py-2 rounded text-sm font-semibold hover:bg-green-50 transition-colors">
                     {t(lang, "koperasi_hubungi")} <ArrowRight className="w-4 h-4" />
                   </a>
