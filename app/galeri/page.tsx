@@ -65,7 +65,7 @@ export default function GaleriPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="text-white py-36 px-6"
-           style={{ background: "linear-gradient(135deg, #052e16 0%, #15803d 100%)" }}>
+           style={{ background: "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
@@ -79,7 +79,7 @@ export default function GaleriPage() {
                 </span>
               </div>
               <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "var(--font-display)" }}>
-                {t(lang, "galeri_page_title1")} <em className="not-italic" style={{ color: "#4ade80" }}>{t(lang, "galeri_page_title2")}</em>
+                {t(lang, "galeri_page_title1")} <em className="not-italic" style={{ color: "#e0c36e" }}>{t(lang, "galeri_page_title2")}</em>
               </h1>
               <p className="text-green-200 text-sm max-w-md">{t(lang, "galeri_page_desc")}</p>
             </div>
@@ -96,9 +96,9 @@ export default function GaleriPage() {
                 onClick={() => setSelectedCat(null)}
                 className="px-4 py-2 rounded-full text-sm font-medium transition-all"
                 style={{
-                  background: !selectedCat ? "#15803d" : "white",
+                  background: !selectedCat ? "#0f5a43" : "white",
                   color: !selectedCat ? "white" : "#374151",
-                  border: !selectedCat ? "1px solid #15803d" : "1px solid #e5e7eb",
+                  border: !selectedCat ? "1px solid #0f5a43" : "1px solid #e5e7eb",
                   boxShadow: !selectedCat ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
                 }}
               >
@@ -110,9 +110,9 @@ export default function GaleriPage() {
                   onClick={() => setSelectedCat(cat)}
                   className="px-4 py-2 rounded-full text-sm font-medium transition-all"
                   style={{
-                    background: selectedCat === cat ? "#15803d" : "white",
+                    background: selectedCat === cat ? "#0f5a43" : "white",
                     color: selectedCat === cat ? "white" : "#374151",
-                    border: selectedCat === cat ? "1px solid #15803d" : "1px solid #e5e7eb",
+                    border: selectedCat === cat ? "1px solid #0f5a43" : "1px solid #e5e7eb",
                     boxShadow: selectedCat === cat ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
                   }}
                 >

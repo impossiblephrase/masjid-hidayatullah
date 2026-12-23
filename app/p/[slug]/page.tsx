@@ -27,8 +27,8 @@ const MD = {
   p:  (p: any) => <p className="leading-relaxed mb-4" {...p} />,
   ul: (p: any) => <ul className="list-disc pl-6 mb-4 space-y-1" {...p} />,
   ol: (p: any) => <ol className="list-decimal pl-6 mb-4 space-y-1" {...p} />,
-  a:  (p: any) => <a className="underline" style={{ color: "#15803d" }} target="_blank" rel="noopener noreferrer" {...p} />,
-  blockquote: (p: any) => <blockquote className="border-l-4 pl-4 italic my-4" style={{ borderColor: "#15803d" }} {...p} />,
+  a:  (p: any) => <a className="underline" style={{ color: "#0f5a43" }} target="_blank" rel="noopener noreferrer" {...p} />,
+  blockquote: (p: any) => <blockquote className="border-l-4 pl-4 italic my-4" style={{ borderColor: "#0f5a43" }} {...p} />,
   img: ({ src, alt }: any) => <img src={src} alt={alt ?? ""} className="w-full rounded-xl my-4 object-cover" />,
 };
 const Md = ({ text }: { text: string }) => (
@@ -38,7 +38,7 @@ const Md = ({ text }: { text: string }) => (
 const BG: Record<string, { bg: string; fg: string; sub: string }> = {
   terang: { bg: "#ffffff", fg: "#111827", sub: "#4b5563" },
   abu:    { bg: "#f9fafb", fg: "#111827", sub: "#4b5563" },
-  hijau:  { bg: "linear-gradient(135deg, #052e16, #166534)", fg: "#ffffff", sub: "#bbf7d0" },
+  hijau:  { bg: "linear-gradient(135deg, #062a20, #0a3f2f)", fg: "#ffffff", sub: "#dcebe2" },
 };
 
 export default function CustomPage() {
@@ -81,7 +81,7 @@ export default function CustomPage() {
       <div className="text-white py-36 px-6 relative overflow-hidden"
            style={{ background: page.gambar
              ? `linear-gradient(rgba(5,46,22,0.78), rgba(5,46,22,0.78)), url('${page.gambar}') center/cover`
-             : "linear-gradient(135deg, #052e16 0%, #15803d 100%)" }}>
+             : "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)" }}>
         <div className="max-w-5xl mx-auto">
           <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-green-300 hover:text-white text-sm mb-6 transition-colors">
             <ArrowLeft className="w-4 h-4" /> {UI.back[l]}

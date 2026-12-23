@@ -1,260 +1,166 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLang } from "./LangContext";
 import { t } from "../app/i18n";
-import type { Lang } from "../app/i18n";
+import type { Lang, TKey } from "../app/i18n";
+import { h } from "./home/strings";
 
-const LANGS: { code: Lang; label: string }[] = [
-  { code: "id", label: "ID" },
-  { code: "en", label: "EN" },
-  { code: "ko", label: "한국어" },
+const LANGS: { code: Lang; short: string; name: string }[] = [
+  { code: "id", short: "ID", name: "Bahasa Indonesia" },
+  { code: "en", short: "EN", name: "English" },
+  { code: "ko", short: "KO", name: "한국어" },
 ];
 
-// Nav links: href = page path, anchor = section id on home page (if any)
-const links: { href: string; anchor?: string; key: keyof typeof import("../app/i18n").TRANSLATIONS.id }[] = [
-  { href: "/",           anchor: "about",   key: "nav_about"      },
-  { href: "/programs",                      key: "nav_services"   },
-  { href: "/pengumuman",                    key: "nav_pengumuman" },
-  { href: "/",           anchor: "jadwal",  key: "nav_jadwal"     },
-  { href: "/koperasi",                      key: "nav_koperasi"   },
-  { href: "/galeri",                        key: "nav_gallery"    },
+// href = halaman; anchor = id section di beranda (jika ada)
+const links: { href: string; anchor?: string; key: TKey }[] = [
+  { href: "/",           anchor: "about",  key: "nav_about"      },
+  { href: "/programs",                     key: "nav_services"   },
+  { href: "/pengumuman",                   key: "nav_pengumuman" },
+  { href: "/",           anchor: "jadwal", key: "nav_jadwal"     },
+  { href: "/koperasi",                     key: "nav_koperasi"   },
+  { href: "/galeri",                       key: "nav_gallery"    },
 ];
+
+const pill = (on: boolean) =>
+  `rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors ${
+    on ? "bg-zamrud text-kertas" : "text-tinta hover:bg-zamrud-soft"
+  }`;
+const emasBtn = "rounded-full bg-emas px-4 py-2 text-[0.92rem] font-semibold text-zamrud-deep transition-colors hover:bg-emas-light";
+
+// Bilah beranda redup sampai disorot kursor atau difokus (hanya di perangkat dengan hover).
+const dim =
+  "bg-kertas/85 shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10 backdrop-blur-md transition-[opacity,background-color,box-shadow] duration-300 " +
+  "[@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:bg-kertas/35 [@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:opacity-60 [@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:shadow-none";
+
+function LangSwitch({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  return (
+    <div role="group" aria-label="Language" className="inline-flex items-center rounded-full bg-kertas p-0.5 text-[0.78rem] font-bold ring-1 ring-zamrud/15">
+      {LANGS.map((l) => (
+        <button key={l.code} type="button" title={l.name} aria-current={lang === l.code ? "true" : undefined}
+          onClick={() => setLang(l.code)}
+          className={`rounded-full px-2.5 py-1.5 transition-colors ${lang === l.code ? "bg-zamrud text-kertas" : "text-tinta-soft hover:bg-zamrud-soft"}`}>
+          {l.short}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [langOpen, setLangOpen]     = useState(false);
-  const { lang, setLang }           = useLang();
-  const router                      = useRouter();
-  const pathname                    = usePathname();
+  const { lang, setLang } = useLang();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const landing = pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
   }, []);
 
-  // Scroll to anchor after navigation (handles cross-page anchor links)
+  // Gulir ke anchor setelah pindah halaman (mis. /#jadwal dari halaman lain)
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash) return;
     const id = hash.replace("#", "");
-    const tryScroll = (attempts = 0) => {
-      const target = document.getElementById(id);
-      if (target) {
-        const top = target.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top, behavior: "smooth" });
-      } else if (attempts < 10) {
-        setTimeout(() => tryScroll(attempts + 1), 100);
-      }
+    const tryScroll = (n = 0) => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+      else if (n < 10) setTimeout(() => tryScroll(n + 1), 100);
     };
     tryScroll();
   }, [pathname]);
 
-  const handleClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-    anchor?: string
-  ) => {
-    e.preventDefault();
-    setMobileOpen(false);
-
-    if (anchor) {
-      if (pathname === "/") {
-        // Already on home — scroll directly
-        const target = document.getElementById(anchor);
-        if (target) {
-          const top = target.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top, behavior: "smooth" });
-        }
-      } else {
-        // Navigate to home then scroll via hash
-        router.push(`/#${anchor}`);
-      }
-    } else {
-      router.push(href);
-    }
-  };
-
-  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    setMobileOpen(false);
+  const goAnchor = (anchor: string) => {
     if (pathname === "/") {
-      const target = document.getElementById("contact");
-      if (target) {
-        const top = target.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top, behavior: "smooth" });
-      }
-    } else {
-      router.push("/#contact");
-    }
+      const el = document.getElementById(anchor);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+    } else router.push(`/#${anchor}`);
   };
+  const click = (e: React.MouseEvent, href: string, anchor?: string) => {
+    e.preventDefault();
+    setOpen(false);
+    if (anchor) goAnchor(anchor);
+    else if (pathname === href) window.scrollTo({ top: 0, behavior: "smooth" });
+    else router.push(href);
+  };
+  const hrefOf = (href: string, anchor?: string) => (anchor ? `/#${anchor}` : href);
+  const isOn = (href: string, anchor?: string) => !anchor && (pathname === href || pathname.startsWith(href + "/"));
 
-  const getHref = (href: string, anchor?: string) =>
-    anchor ? (href === "/" ? `/#${anchor}` : href) : href;
+  const contact = (
+    <a href="/#contact" className={emasBtn} onClick={(e) => click(e, "/", "contact")}>{t(lang, "nav_cta")}</a>
+  );
+  const items = links.map(({ href, anchor, key }) => (
+    <a key={key} href={hrefOf(href, anchor)} className={pill(isOn(href, anchor))} onClick={(e) => click(e, href, anchor)}>
+      {t(lang, key)}
+    </a>
+  ));
+  const mobileItems = links.map(({ href, anchor, key }) => (
+    <a key={key} href={hrefOf(href, anchor)} onClick={(e) => click(e, href, anchor)}
+       className={`block rounded-xl px-4 py-3 text-lg font-medium ${isOn(href, anchor) ? "bg-zamrud text-kertas" : "text-tinta"}`}>
+      {t(lang, key)}
+    </a>
+  ));
 
-  return (
-    <nav className={`navbar${scrolled ? " scrolled" : ""}`}>
-      <div className="w-full px-4 lg:px-10 flex items-center justify-between">
-        {/* Logo */}
-        <a href="/" className="flex items-center gap-3">
-          <div className="w-15 h-15 flex items-center justify-center flex-shrink-0 rounded-full">
-            <img
-              src="/mosque_logo.png"
-              alt="Logo Masjid Hidayatullah"
-              className="w-15 h-15 flex-shrink-0 object-contain"
-            />
-          </div>
-          <div className="leading-tight">
-            <div
-              className={`font-semibold text-sm tracking-wide transition-colors duration-300${
-                scrolled ? " text-green-800" : " text-white"
-              }`}
-            >
-              Masjid Hidayatullah
-            </div>
-            <div
-              className={`text-xs transition-colors duration-300${
-                scrolled ? " text-green-600" : " text-white/60"
-              }`}
-            >
-              Jangnim, Busan
-            </div>
-          </div>
-        </a>
-
-        {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-6">
-          {links.map(({ href, anchor, key }) => (
-            <a
-              key={key}
-              href={getHref(href, anchor)}
-              className="nav-link"
-              onClick={(e) => handleClick(e, href, anchor)}
-            >
-              {t(lang, key)}
-            </a>
-          ))}
-
-          {/* Language switcher */}
-          <div className="relative">
-            <button
-              className={`flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded transition-all${
-                scrolled
-                  ? " text-green-700 hover:bg-green-50"
-                  : " text-white/80 hover:text-white"
-              }`}
-              onClick={() => setLangOpen((v) => !v)}
-            >
-              <Globe className="w-4 h-4" />
-              {lang.toUpperCase()}
-            </button>
-            {langOpen && (
-              <div className="absolute right-0 top-full mt-1 bg-white border border-gray-100 shadow-lg rounded py-1 z-50 min-w-[90px]">
-                {LANGS.map(({ code, label }) => (
-                  <button
-                    key={code}
-                    className={`w-full text-left px-4 py-2 text-sm hover:bg-green-50 transition-colors${
-                      lang === code
-                        ? " text-green-700 font-semibold"
-                        : " text-gray-700"
-                    }`}
-                    onClick={() => {
-                      setLang(code);
-                      setLangOpen(false);
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <a
-            href="/#contact"
-            className="px-5 py-2.5 text-white text-sm font-semibold transition-colors duration-200 rounded"
-            style={{ background: "#15803d" }}
-            onClick={handleContactClick}
-          >
-            {t(lang, "nav_cta")}
-          </a>
+  // ── Beranda: bilah pil melayang di tengah bawah ─────────────────────────
+  if (landing) {
+    return (
+      <header style={{ viewTransitionName: "site-header" }}
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-4 lg:pb-7">
+        {open && (
+          <nav className="pointer-events-auto mb-2 w-full max-w-sm rounded-3xl bg-kertas p-2 shadow-xl ring-1 ring-zamrud/10 lg:hidden" aria-label="Menu">
+            {mobileItems}
+            <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
+               className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
+          </nav>
+        )}
+        <div className={`pointer-events-auto flex max-w-full items-center gap-1 rounded-full p-1.5 ${dim}`}>
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Menu">{items}{contact}</nav>
+          <span className="mx-1 hidden h-6 w-px bg-zamrud/20 lg:block" aria-hidden />
+          <LangSwitch lang={lang} setLang={setLang} />
+          <button className="flex items-center gap-2 rounded-full px-3 py-2 font-medium text-zamrud-dark lg:hidden"
+            onClick={() => setOpen((o) => !o)} aria-label={open ? h(lang, "close") : h(lang, "menu")} aria-expanded={open}>
+            {open ? <X size={20} /> : <Menu size={20} />}
+            <span className="text-[0.95rem]">{h(lang, "menu")}</span>
+          </button>
         </div>
+      </header>
+    );
+  }
 
-        {/* Mobile: lang + hamburger */}
-        <div className="lg:hidden flex items-center gap-2">
-          <div className="relative">
-            <button
-              className={`flex items-center gap-1 text-sm px-2 py-1 rounded${
-                scrolled ? " text-green-700" : " text-white"
-              }`}
-              onClick={() => setLangOpen((v) => !v)}
-            >
-              <Globe className="w-4 h-4" />
-              {lang.toUpperCase()}
-            </button>
-            {langOpen && (
-              <div className="absolute right-0 top-full mt-1 bg-white border border-gray-100 shadow-lg rounded py-1 z-50 min-w-[80px]">
-                {LANGS.map(({ code, label }) => (
-                  <button
-                    key={code}
-                    className={`w-full text-left px-3 py-2 text-sm hover:bg-green-50${
-                      lang === code
-                        ? " text-green-700 font-semibold"
-                        : " text-gray-700"
-                    }`}
-                    onClick={() => {
-                      setLang(code);
-                      setLangOpen(false);
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          <button
-            className="p-2"
-            style={{ color: scrolled ? "#15803d" : "white" }}
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+  // ── Halaman lain: header sticky dengan logo ──────────────────────────────
+  return (
+    <header style={{ viewTransitionName: "site-header" }}
+      className={`sticky top-0 z-50 bg-kertas/90 backdrop-blur-md transition-all ${scrolled ? "shadow-[0_6px_20px_-12px_rgba(6,42,32,0.35)] ring-1 ring-zamrud/10" : ""}`}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3">
+        <a href="/" onClick={(e) => click(e, "/")} className="flex items-center gap-2.5">
+          <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-11 w-11 object-contain" />
+          <span className="leading-tight">
+            <span className="block font-display text-xl font-semibold text-zamrud-dark">Masjid Hidayatullah</span>
+            <span className="block text-[0.72rem] tracking-wide text-tinta-soft">Jangnim, Busan</span>
+          </span>
+        </a>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Menu">{items}{contact}</nav>
+        <div className="flex items-center gap-2">
+          <LangSwitch lang={lang} setLang={setLang} />
+          <button className="rounded-full p-2 text-zamrud-dark lg:hidden" onClick={() => setOpen((o) => !o)}
+            aria-label={open ? h(lang, "close") : h(lang, "menu")} aria-expanded={open}>
+            {open ? <X /> : <Menu />}
           </button>
         </div>
       </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="lg:hidden mt-4 pb-4 border-t border-white/20">
-          <div className="flex flex-col gap-1 pt-4 px-6">
-            {links.map(({ href, anchor, key }) => (
-              <a
-                key={key}
-                href={getHref(href, anchor)}
-                className="nav-link py-2.5 border-b border-white/10 last:border-0"
-                onClick={(e) => handleClick(e, href, anchor)}
-              >
-                {t(lang, key)}
-              </a>
-            ))}
-
-            {/* Hubungi Kami button — mobile only */}
-            <a
-              href="/#contact"
-              className="mt-3 px-5 py-2.5 text-center text-white text-sm font-semibold rounded transition-colors duration-200"
-              style={{ background: "#15803d" }}
-              onClick={handleContactClick}
-            >
-              {t(lang, "nav_cta")}
-            </a>
-          </div>
-        </div>
+      {open && (
+        <nav className="border-t border-zamrud/15 bg-kertas px-5 pb-5 pt-2 lg:hidden" aria-label="Menu">
+          {mobileItems}
+          <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
+             className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }

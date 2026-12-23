@@ -40,7 +40,9 @@ const VALUES = {
   kutipan:    { id: "Masjid yang makmur, umat yang berdaya.", en: "A prosperous mosque, an empowered community.", ko: "번영하는 모스크, 역량있는 공동체." },
 };
 
-const ct = await call("PUT", "/content_types/aboutSection", { name: "Tentang Kami", displayField: "judul1", fields });
+let curVer = {};
+try { const cur = await call("GET", "/content_types/aboutSection"); curVer = { "X-Contentful-Version": String(cur.sys.version) }; } catch {}
+const ct = await call("PUT", "/content_types/aboutSection", { name: "Tentang Kami", displayField: "judul1", fields }, curVer);
 await call("PUT", "/content_types/aboutSection/published", null, { "X-Contentful-Version": String(ct.sys.version) });
 const ei = await call("GET", "/content_types/aboutSection/editor_interface");
 const controls = ei.controls ?? [];
@@ -58,6 +60,7 @@ for (const [k, v] of Object.entries(VALUES)) {
   ef[k] = { [LOCALE_EN]: v.en, [LOCALE_ID]: v.id };
   ef[`${k}Korea`] = { [LOCALE_EN]: v.ko };
 }
+if ((await call("GET", "/entries?content_type=aboutSection&limit=1")).total > 0) { console.log("entry sudah ada, dilewati"); process.exit(0); }
 const e = await call("POST", "/entries", { fields: ef }, { "X-Contentful-Content-Type": "aboutSection" });
 await call("PUT", `/entries/${e.sys.id}/published`, null, { "X-Contentful-Version": String(e.sys.version) });
 console.log("entry OK: aboutSection");

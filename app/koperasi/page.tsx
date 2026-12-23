@@ -82,7 +82,7 @@ export default function KoperasiPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Header dengan gradasi hijau */}
       <div className="text-white py-36 px-6"
-           style={{ background: "linear-gradient(135deg, #052e16 0%, #15803d 100%)" }}>
+           style={{ background: "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
@@ -97,7 +97,7 @@ export default function KoperasiPage() {
               </div>
               <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "var(--font-display)" }}>
                 {t(lang, "kop_section_title1")}{" "}
-                <em className="not-italic" style={{ color: "#4ade80" }}>{t(lang, "kop_section_title2")}</em>
+                <em className="not-italic" style={{ color: "#e0c36e" }}>{t(lang, "kop_section_title2")}</em>
               </h1>
               <p className="text-green-200 text-sm max-w-md">{t(lang, "kop_page_desc")}</p>
             </div>
@@ -127,7 +127,7 @@ export default function KoperasiPage() {
         {pengumumanAktif.length > 0 && (
           <div className="mb-10">
             <div className="flex items-center gap-2 mb-4">
-              <Megaphone className="w-5 h-5" style={{ color: "#15803d" }} />
+              <Megaphone className="w-5 h-5" style={{ color: "#0f5a43" }} />
               <h2 className="font-semibold text-gray-900">{t(lang, "kop_promo_title")}</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -168,9 +168,9 @@ export default function KoperasiPage() {
                       onClick={() => setActiveKat(kat.key)}
                       className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all"
                       style={{
-                        background: activeKat === kat.key ? "#15803d" : "white",
+                        background: activeKat === kat.key ? "#0f5a43" : "white",
                         color: activeKat === kat.key ? "white" : "#374151",
-                        border: activeKat === kat.key ? "1px solid #15803d" : "1px solid #e5e7eb",
+                        border: activeKat === kat.key ? "1px solid #0f5a43" : "1px solid #e5e7eb",
                         boxShadow: activeKat === kat.key ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
                       }}>
                 <Tag className="w-3 h-3" />

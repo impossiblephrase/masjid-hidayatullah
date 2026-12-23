@@ -98,7 +98,7 @@ function DetailModal({
           </div>
         ) : (
           <div className="h-32 flex items-center justify-center rounded-t-2xl"
-               style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}>
+               style={{ background: "linear-gradient(135deg, #eef6f1, #dcebe2)" }}>
             <span className="text-5xl">{style.icon}</span>
           </div>
         )}
@@ -161,7 +161,7 @@ function DetailModal({
           <button
             onClick={onClose}
             className="mt-12 w-full py-4 rounded-2xl text-white font-bold text-base transition-all hover:brightness-110 shadow-lg shadow-green-900/10"
-            style={{ background: "linear-gradient(135deg, #15803d, #16a34a)" }}
+            style={{ background: "linear-gradient(135deg, #0f5a43, #1b7456)" }}
           >
             {({ id: "Tutup Pengumuman", en: "Close Announcement", ko: "닫기" } as Record<string,string>)[lang] ?? "Tutup"}
           </button>
@@ -252,7 +252,7 @@ export default function PengumumanPage() {
 
       {/* Hero */}
       <div className="text-white py-36 px-6"
-           style={{ background: "linear-gradient(135deg, #052e16 0%, #15803d 100%)" }}>
+           style={{ background: "linear-gradient(135deg, #062a20 0%, #0f5a43 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
@@ -267,7 +267,7 @@ export default function PengumumanPage() {
               </div>
               <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "var(--font-display)" }}>
                 {t(lang, "pengumuman_page_title1")}{" "}
-                <em className="not-italic" style={{ color: "#4ade80" }}>
+                <em className="not-italic" style={{ color: "#e0c36e" }}>
                   {t(lang, "pengumuman_page_title2")}
                 </em>
               </h1>
@@ -286,9 +286,9 @@ export default function PengumumanPage() {
                 onClick={() => setSelectedKat(null)}
                 className="px-4 py-2 rounded-full text-sm font-medium transition-all"
                 style={{
-                  background: !selectedKat ? "#15803d" : "white",
+                  background: !selectedKat ? "#0f5a43" : "white",
                   color:      !selectedKat ? "white" : "#374151",
-                  border:     !selectedKat ? "1px solid #15803d" : "1px solid #e5e7eb",
+                  border:     !selectedKat ? "1px solid #0f5a43" : "1px solid #e5e7eb",
                   boxShadow:  !selectedKat ? "0 2px 8px rgba(21,128,61,0.3)" : undefined,
                 }}
               >
@@ -402,7 +402,7 @@ export default function PengumumanPage() {
                     <button
                       onClick={() => setActiveItem(item)}
                       className="inline-flex items-center gap-1 font-semibold text-sm transition-colors self-start"
-                      style={{ color: "#15803d" }}
+                      style={{ color: "#0f5a43" }}
                     >
                       {t(lang, "pengumuman_read_more")} →
                     </button>
