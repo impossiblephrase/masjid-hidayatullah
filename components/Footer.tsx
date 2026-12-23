@@ -1,5 +1,4 @@
 "use client";
-import { usePathname } from "next/navigation";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useLang } from "./LangContext";
 import { useMosqueInfo } from "./useMosqueInfo";
@@ -29,10 +28,9 @@ export default function Footer() {
   const { lang } = useLang();
   const m = useMosqueInfo();
   const year = new Date().getFullYear();
-  const landing = usePathname() === "/";
 
   return (
-    <footer className={`relative overflow-hidden bg-zamrud-deep text-kertas/70 ${landing ? "pb-20 lg:pb-24" : ""}`}>
+    <footer className={`relative overflow-hidden bg-zamrud-deep text-kertas/70`}>
       <div className="pola-emas absolute inset-0 opacity-70" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-10 lg:px-12">
         <div className="mb-14 flex items-center gap-4 text-emas" aria-hidden>

@@ -29,11 +29,6 @@ const pill = (on: boolean) =>
   }`;
 const emasBtn = "rounded-full bg-emas px-4 py-2 text-[0.92rem] font-semibold text-zamrud-deep transition-colors hover:bg-emas-light";
 
-// Bilah beranda redup sampai disorot kursor atau difokus (hanya di perangkat dengan hover).
-const dim =
-  "bg-kertas/85 shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10 backdrop-blur-md transition-[opacity,background-color,box-shadow] duration-300 " +
-  "[@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:bg-kertas/35 [@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:opacity-60 [@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:shadow-none";
-
 function LangSwitch({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   return (
     <div role="group" aria-label="Language" className="inline-flex items-center rounded-full bg-kertas p-0.5 text-[0.78rem] font-bold ring-1 ring-zamrud/15">
@@ -54,10 +49,11 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const landing = pathname === "/";
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
+    const on = () => { setScrolled(window.scrollY > 12); setPastHero(window.scrollY > window.innerHeight * 0.8); };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -70,7 +66,7 @@ export default function Navbar() {
     const id = hash.replace("#", "");
     const tryScroll = (n = 0) => {
       const el = document.getElementById(id);
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (pathname === "/" ? 80 : 24), behavior: "smooth" });
       else if (n < 10) setTimeout(() => tryScroll(n + 1), 100);
     };
     tryScroll();
@@ -79,7 +75,7 @@ export default function Navbar() {
   const goAnchor = (anchor: string) => {
     if (pathname === "/") {
       const el = document.getElementById(anchor);
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (pathname === "/" ? 80 : 24), behavior: "smooth" });
     } else router.push(`/#${anchor}`);
   };
   const click = (e: React.MouseEvent, href: string, anchor?: string) => {
@@ -107,36 +103,10 @@ export default function Navbar() {
     </a>
   ));
 
-  // ── Beranda: bilah pil melayang di tengah bawah ─────────────────────────
-  if (landing) {
-    return (
-      <header style={{ viewTransitionName: "site-header" }}
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-4 lg:pb-7">
-        {open && (
-          <nav className="pointer-events-auto mb-2 w-full max-w-sm rounded-3xl bg-kertas p-2 shadow-xl ring-1 ring-zamrud/10 lg:hidden" aria-label="Menu">
-            {mobileItems}
-            <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
-               className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
-          </nav>
-        )}
-        <div className={`pointer-events-auto flex max-w-full items-center gap-1 rounded-full p-1.5 ${dim}`}>
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Menu">{items}{contact}</nav>
-          <span className="mx-1 hidden h-6 w-px bg-zamrud/20 lg:block" aria-hidden />
-          <LangSwitch lang={lang} setLang={setLang} />
-          <button className="flex items-center gap-2 rounded-full px-3 py-2 font-medium text-zamrud-dark lg:hidden"
-            onClick={() => setOpen((o) => !o)} aria-label={open ? h(lang, "close") : h(lang, "menu")} aria-expanded={open}>
-            {open ? <X size={20} /> : <Menu size={20} />}
-            <span className="text-[0.95rem]">{h(lang, "menu")}</span>
-          </button>
-        </div>
-      </header>
-    );
-  }
-
   // ── Halaman lain: header sticky dengan logo ──────────────────────────────
   return (
     <header style={{ viewTransitionName: "site-header" }}
-      className={`sticky top-0 z-50 bg-kertas/90 backdrop-blur-md transition-all ${scrolled ? "shadow-[0_6px_20px_-12px_rgba(6,42,32,0.35)] ring-1 ring-zamrud/10" : ""}`}>
+      className={`${landing ? "fixed inset-x-0" : "sticky"} top-0 z-50 bg-kertas transition-all duration-300 ${landing && !pastHero ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"} ${scrolled ? "shadow-[0_6px_20px_-12px_rgba(6,42,32,0.35)] ring-1 ring-zamrud/10" : ""}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3">
         <a href="/" onClick={(e) => click(e, "/")} className="flex items-center gap-2.5">
           <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-11 w-11 object-contain" />

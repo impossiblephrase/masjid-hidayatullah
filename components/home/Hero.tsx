@@ -71,7 +71,7 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
         </div>
       )}
 
-      {/* Merek + tanggal */}
+      {/* Merek + tanggal (navbar baru muncul setelah hero) */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 pt-6 lg:px-12">
         <a href="/" className="flex items-center gap-3">
           <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-12 w-12 object-contain" />
@@ -89,7 +89,7 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
       </div>
 
       {/* Isi */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 pb-36 pt-10 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-40">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 pb-24 pt-8 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-28">
         <div className="lg:col-span-7">
           <p className="font-arab opacity-0 animate-fade-up text-3xl text-emas-light md:text-4xl" lang="ar"
              style={{ animationDelay: "0.05s", animationFillMode: "forwards" }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
@@ -97,10 +97,10 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
             <Bintang size={12} className="text-emas" />
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-emas-light">{bt("heroEyebrow", "hero_eyebrow")}</span>
           </div>
-          <h1 className="mt-5 text-[clamp(3.4rem,9vw,7.2rem)] leading-[0.95] opacity-0 animate-fade-up"
+          <h1 className="mt-5 text-[clamp(2.7rem,7.2vw,5.8rem)] leading-[0.95] opacity-0 animate-fade-up"
               style={{ animationDelay: "0.25s", animationFillMode: "forwards" }}>
             <span className="block text-kertas">{bt("heroJudul1", "hero_title1")}</span>
-            <span className="emas-teks block pb-2 italic">{bt("heroJudul2", "hero_title2")}</span>
+            <span className="emas-teks inline-block pb-2 pr-3 italic">{bt("heroJudul2", "hero_title2")}</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-kertas/80 opacity-0 animate-fade-up md:text-xl"
              style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>{bt("heroDeskripsi", "hero_desc")}</p>
