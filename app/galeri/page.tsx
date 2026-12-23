@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { ArrowLeft, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
+import CmsHint from "../../components/CmsHint";
 import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
@@ -187,11 +188,7 @@ export default function GaleriPage() {
         </div>
       )}
 
-      <div className="mt-16 max-w-7xl mx-auto px-6 p-6 rounded-xl border border-dashed border-green-200 bg-green-50 text-center">
-        <p className="text-green-700 text-sm">
-          💡 {t(lang, "galeri_contentful_note")} <a href="https://contentful.com" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-green-900">Contentful CMS</a>. {t(lang, "galeri_contentful_guide")} <code className="bg-green-100 px-1 rounded text-xs">lib/contentful.ts</code>.
-        </p>
-      </div>
+      <CmsHint what={{id:"Foto galeri",en:"Gallery photos",ko:"갤러리 사진"}} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
 import { X, Calendar, Image as ImageIcon, Megaphone } from "lucide-react";
+import CmsHint from "../../components/CmsHint";
 import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
@@ -394,18 +395,7 @@ export default function PengumumanPage() {
           </div>
         )}
 
-        {/* Contentful note */}
-        <div className="mt-16 p-6 rounded-xl border border-dashed border-green-200 bg-green-50 text-center">
-          <p className="text-green-700 text-sm">
-            💡 {t(lang, "pengumuman_contentful_note")}{" "}
-            <a href="https://contentful.com" target="_blank" rel="noopener noreferrer"
-               className="font-semibold underline hover:text-green-900">
-              Contentful CMS
-            </a>.{" "}
-            {t(lang, "pengumuman_contentful_guide")}{" "}
-            <code className="bg-green-100 px-1 rounded text-xs">lib/contentful.ts</code>.
-          </p>
-        </div>
+      <CmsHint what={{id:"Pengumuman",en:"Announcements",ko:"공지사항"}} />
       </div>
     </div>
   );

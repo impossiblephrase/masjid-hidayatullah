@@ -23,19 +23,22 @@ const links: { href: string; anchor?: string; key: TKey }[] = [
   { href: "/galeri",                       key: "nav_gallery"    },
 ];
 
-const pill = (on: boolean) =>
-  `rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors ${
-    on ? "bg-zamrud text-kertas" : "text-tinta hover:bg-zamrud-soft"
+const pill = (on: boolean, glass: boolean) =>
+  `rounded-full px-3 py-1.5 text-[0.85rem] font-medium transition-colors ${
+    glass ? (on ? "bg-kertas text-zamrud-dark" : "text-kertas hover:bg-kertas/15")
+          : (on ? "bg-zamrud text-kertas" : "text-tinta hover:bg-zamrud-soft")
   }`;
-const emasBtn = "rounded-full bg-emas px-4 py-2 text-[0.92rem] font-semibold text-zamrud-deep transition-colors hover:bg-emas-light";
+const emasBtn = "rounded-full bg-emas px-3.5 py-1.5 text-[0.85rem] font-semibold text-zamrud-deep transition-colors hover:bg-emas-light";
 
-function LangSwitch({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+function LangSwitch({ lang, setLang, glass }: { lang: Lang; setLang: (l: Lang) => void; glass: boolean }) {
   return (
-    <div role="group" aria-label="Language" className="inline-flex items-center rounded-full bg-kertas p-0.5 text-[0.78rem] font-bold ring-1 ring-zamrud/15">
+    <div role="group" aria-label="Language" className="inline-flex items-center rounded-full p-0.5 text-[0.72rem] font-bold">
       {LANGS.map((l) => (
         <button key={l.code} type="button" title={l.name} aria-current={lang === l.code ? "true" : undefined}
           onClick={() => setLang(l.code)}
-          className={`rounded-full px-2.5 py-1.5 transition-colors ${lang === l.code ? "bg-zamrud text-kertas" : "text-tinta-soft hover:bg-zamrud-soft"}`}>
+          className={`rounded-full px-2 py-1 transition-colors ${glass
+            ? (lang === l.code ? "bg-kertas text-zamrud-dark" : "text-kertas hover:bg-kertas/15")
+            : (lang === l.code ? "bg-zamrud text-kertas" : "text-tinta-soft hover:bg-zamrud-soft")}`}>
           {l.short}
         </button>
       ))}
@@ -93,8 +96,9 @@ export default function Navbar() {
   const contact = (
     <a href="/#contact" className={emasBtn} onClick={(e) => click(e, "/", "contact")}>{t(lang, "nav_cta")}</a>
   );
+  const glass = !landing && !pastHero;
   const items = links.map(({ href, anchor, key }) => (
-    <a key={key} href={hrefOf(href, anchor)} className={pill(isOn(href, anchor))} onClick={(e) => click(e, href, anchor)}>
+    <a key={key} href={hrefOf(href, anchor)} className={pill(isOn(href, anchor), glass)} onClick={(e) => click(e, href, anchor)}>
       {t(lang, key)}
     </a>
   ));
@@ -106,28 +110,30 @@ export default function Navbar() {
   ));
 
   // ── Beranda: pil-pil solid melayang di atas, muncul setelah hero ─────────
-  const solid = "bg-kertas shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10";
+  const shown = !landing || pastHero;
+  const solid = glass
+    ? "bg-zamrud-deep/20 backdrop-blur-md ring-1 ring-kertas/25"
+    : "bg-kertas shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10";
   {
-    const shown = !landing || pastHero;
     return (
       <header style={{ viewTransitionName: "site-header" }}
         className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shown ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-3 lg:px-6">
-          <a href="/" onClick={(e) => click(e, "/")} className={`pointer-events-auto flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-5 ${solid}`}>
-            <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-10 w-10 object-contain" />
-            <span className="hidden font-display text-lg font-semibold leading-tight text-zamrud-dark sm:block">Masjid Hidayatullah</span>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-2.5 lg:px-6">
+          <a href="/" onClick={(e) => click(e, "/")} className={`pointer-events-auto flex items-center gap-2 rounded-full py-1 pl-1.5 pr-4 transition-colors duration-300 ${solid}`}>
+            <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-8 w-8 object-contain" />
+            <span className={`hidden font-display text-base font-semibold leading-tight transition-colors sm:block ${glass ? "text-kertas" : "text-zamrud-dark"}`}>Masjid Hidayatullah</span>
           </a>
-          <nav className={`pointer-events-auto ml-auto hidden items-center gap-1 rounded-full p-1.5 lg:flex ${solid}`} aria-label="Menu">{items}{contact}</nav>
+          <nav className={`pointer-events-auto ml-auto hidden items-center gap-0.5 rounded-full p-1 transition-colors duration-300 lg:flex ${solid}`} aria-label="Menu">{items}{contact}</nav>
           <div className="pointer-events-auto flex items-center gap-2">
-            <div className={`rounded-full ${solid}`}><LangSwitch lang={lang} setLang={setLang} /></div>
-            <button className={`rounded-full p-2.5 text-zamrud-dark lg:hidden ${solid}`} onClick={() => setOpen((o) => !o)}
+            <div className={`rounded-full transition-colors duration-300 ${solid}`}><LangSwitch lang={lang} setLang={setLang} glass={glass} /></div>
+            <button className={`rounded-full p-2 transition-colors lg:hidden ${glass ? "text-kertas" : "text-zamrud-dark"} ${solid}`} onClick={() => setOpen((o) => !o)}
               aria-label={open ? h(lang, "close") : h(lang, "menu")} aria-expanded={open}>
-              {open ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
         {open && shown && (
-          <nav className={`pointer-events-auto mx-4 mt-2 rounded-3xl p-2 lg:hidden ${solid}`} aria-label="Menu">
+          <nav className={`pointer-events-auto mx-4 mt-2 rounded-3xl bg-kertas p-2 shadow-xl ring-1 ring-zamrud/10 lg:hidden`} aria-label="Menu">
             {mobileItems}
             <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
                className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>

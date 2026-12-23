@@ -1,6 +1,7 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
 import { Search, ShoppingBag, Phone, Clock, Tag, Megaphone, ChevronRight } from "lucide-react";
+import CmsHint from "../../components/CmsHint";
 import PageHero from "../../components/PageHero";
 import { useLang } from "../../components/LangContext";
 import { t } from "../i18n";
@@ -262,15 +263,7 @@ export default function KoperasiPage() {
             })}
           </div>
         )}
-
-        {/* Catatan CMS */}
-        <div className="mt-16 p-6 rounded-xl border border-dashed border-green-200 bg-green-50 text-center">
-          <p className="text-green-700 text-sm">
-            💡 Konten produk dan pengumuman dapat dikelola melalui{" "}
-            <a href="https://contentful.com" target="_blank" rel="noopener noreferrer"
-               className="font-semibold underline hover:text-green-900">Contentful CMS</a>.
-          </p>
-        </div>
+        <CmsHint what={{id:"Produk dan pengumuman",en:"Products and announcements",ko:"상품과 공지"}} />
       </div>
 
       {/* Modal popup gambar dan detail produk */}
@@ -304,7 +297,7 @@ export default function KoperasiPage() {
               )}
             </div>
           </div>
-        </div>
+      </div>
       )}
     </div>
   );

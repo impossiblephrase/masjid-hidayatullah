@@ -26,7 +26,7 @@ export default function PageHero({
         <circle cx="50" cy="50" r="12" />
       </svg>
 
-      <div className="mx-auto max-w-7xl px-6 pb-14 pt-28 md:pb-20 md:pt-32 lg:px-12">
+      <div className="mx-auto max-w-7xl px-6 pb-14 pt-24 md:pb-20 md:pt-28 lg:px-12">
         <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-kertas/60">
           <a href="/" className="transition hover:text-emas-light">{HOME[lang as "id" | "en" | "ko"]}</a>
           <ChevronRight className="h-3 w-3 text-emas" />

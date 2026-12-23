@@ -4,7 +4,7 @@ import { MOSQUE } from "../app/data";
 
 export type MosqueInfo = {
   name: string; location: string; address: string; phone: string; email: string;
-  founded: string; facebook: string; instagram: string; heroImage?: string | null;
+  founded: string; facebook: string; instagram: string; heroImage?: string | null; showCmsHints?: boolean;
 };
 
 const FALLBACK: MosqueInfo = {

@@ -41,6 +41,7 @@ export async function GET() {
 
     return NextResponse.json({
       heroImage,
+      showCmsHints: scalar(f.showCmsHints) !== false,
       name:      scalar(f.name)      ?? "Masjid Hidayatullah",
       location:  scalar(f.location)  ?? "Jangnim, Busan, Korea Selatan",
       address:   scalar(f.address)   ?? "328-16 Jangnim 1(il)-dong, Saha-gu, Busan, South Korea",
