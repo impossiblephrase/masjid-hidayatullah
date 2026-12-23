@@ -69,7 +69,48 @@ export default function KoperasiPage() {
     });
   }, [activeKat, search, lang, displayProduk]);
 
+  const [cols, setCols] = useState(2);
+  useEffect(() => {
+    const on = () => setCols(window.innerWidth >= 1024 ? 4 : window.innerWidth >= 768 ? 3 : 2);
+    on(); window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+
   const pengumumanAktif = displayPengumuman.filter(p => p.aktif);
+
+  const renderCard = (prod: any, i: number) => {
+              const nama = typeof prod.nama === "string" ? prod.nama : prod.nama[lang as keyof typeof prod.nama];
+              const desc = typeof prod.deskripsi === "string" ? prod.deskripsi : prod.deskripsi[lang as keyof typeof prod.deskripsi];
+              const katLabel = KATEGORI_LIST.find(k => k.key === prod.kategori)?.label[lang as keyof typeof KATEGORI_LIST[0]["label"]] ?? prod.kategori;
+              return (
+                <ScrollReveal key={prod.id} delay={(i % 4) * 0.05} >
+                  <div className="group flex flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
+                    <button type="button" className={`relative block w-full overflow-hidden bg-pasir ${["aspect-[4/5]","aspect-[3/4]","aspect-square","aspect-[4/5]","aspect-[5/6]","aspect-[3/4]"][i % 6]}`}
+                      onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}>
+                      {prod.gambarUrl ? (
+                        <img src={prod.gambarUrl} alt={nama} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      ) : (
+                        <span className="gelap relative flex h-full w-full items-center justify-center text-6xl" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>{prod.emoji}</span>
+                      )}
+                      <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.62rem] font-bold ${prod.tersedia ? "bg-zamrud text-kertas" : "bg-tinta-soft text-kertas"}`}>
+                        {prod.tersedia ? t(lang, "kop_tersedia") : t(lang, "kop_stok_habis")}
+                      </span>
+                    </button>
+                    <div className="flex flex-col gap-0.5 px-3.5 pb-3.5 pt-3">
+                      <h3 className="line-clamp-2 font-sans text-[0.92rem] font-semibold leading-snug text-tinta">{nama}</h3>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-base font-bold text-zamrud">{prod.harga || <span className="text-xs font-normal italic text-tinta-soft">—</span>}</span>
+                        <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
+                          target="_blank" rel="noopener noreferrer" aria-label={t(lang, "kop_hubungi_beli")}
+                          className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors ${prod.tersedia ? "bg-zamrud text-kertas hover:bg-zamrud-dark" : "pointer-events-none bg-pasir text-tinta-soft"}`}>
+                          <MessageCircle className="h-4 w-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              );
+  };
 
   return (
     <div className="min-h-screen bg-kertas">
@@ -157,40 +198,22 @@ export default function KoperasiPage() {
             <p>{t(lang, "kop_empty")}</p>
           </div>
         ) : (
-          <div className="columns-2 gap-2.5 sm:gap-3 md:columns-3 lg:columns-4">
-            {produkFiltered.map((prod, i) => {
-              const nama = typeof prod.nama === "string" ? prod.nama : prod.nama[lang as keyof typeof prod.nama];
-              const desc = typeof prod.deskripsi === "string" ? prod.deskripsi : prod.deskripsi[lang as keyof typeof prod.deskripsi];
-              const katLabel = KATEGORI_LIST.find(k => k.key === prod.kategori)?.label[lang as keyof typeof KATEGORI_LIST[0]["label"]] ?? prod.kategori;
-              return (
-                <ScrollReveal key={prod.id} delay={(i % 4) * 0.05} className="mb-2.5 break-inside-avoid sm:mb-3">
-                  <div className="group flex flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
-                    <button type="button" className={`relative block w-full overflow-hidden bg-pasir ${["aspect-[4/5]","aspect-[3/4]","aspect-square","aspect-[4/5]","aspect-[5/6]","aspect-[3/4]"][i % 6]}`}
-                      onClick={() => setSelectedProduct({ ...prod, nama, desc, katLabel })}>
-                      {prod.gambarUrl ? (
-                        <img src={prod.gambarUrl} alt={nama} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                      ) : (
-                        <span className="gelap relative flex h-full w-full items-center justify-center text-6xl" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>{prod.emoji}</span>
-                      )}
-                      <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.62rem] font-bold ${prod.tersedia ? "bg-zamrud text-kertas" : "bg-tinta-soft text-kertas"}`}>
-                        {prod.tersedia ? t(lang, "kop_tersedia") : t(lang, "kop_stok_habis")}
-                      </span>
-                    </button>
-                    <div className="flex flex-col gap-0.5 px-3.5 pb-3.5 pt-3">
-                      <h3 className="line-clamp-2 font-sans text-[0.92rem] font-semibold leading-snug text-tinta">{nama}</h3>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-base font-bold text-zamrud">{prod.harga || <span className="text-xs font-normal italic text-tinta-soft">—</span>}</span>
-                        <a href={`https://wa.me/${MOSQUE.PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(`Halo, saya ingin menanyakan produk: ${nama}`)}`}
-                          target="_blank" rel="noopener noreferrer" aria-label={t(lang, "kop_hubungi_beli")}
-                          className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors ${prod.tersedia ? "bg-zamrud text-kertas hover:bg-zamrud-dark" : "pointer-events-none bg-pasir text-tinta-soft"}`}>
-                          <MessageCircle className="h-4 w-4" />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              );
-            })}
+          <div className="flex items-start gap-2.5 sm:gap-3">
+            {(() => {
+              const ASPECT = [1.25, 1.33, 1, 1.25, 1.2, 1.33];
+              const heights = Array(cols).fill(0);
+              const buckets: number[][] = Array.from({ length: cols }, () => []);
+              produkFiltered.forEach((_, i) => {
+                const c = heights.indexOf(Math.min(...heights));
+                buckets[c].push(i);
+                heights[c] += ASPECT[i % 6] + 0.45;
+              });
+              return buckets.map((idxs, c) => (
+                <div key={c} className="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-3">
+                  {idxs.map(i => renderCard(produkFiltered[i], i))}
+                </div>
+              ));
+            })()}
           </div>
         )}
         <CmsHint what={{id:"Produk dan pengumuman",en:"Products and announcements",ko:"상품과 공지"}} />
