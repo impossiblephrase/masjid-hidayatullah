@@ -20,7 +20,7 @@ export default function About({ about, mosque }: { about: any | null; mosque: Mo
   const year = mosque.founded.replace(/\D/g, "") || mosque.founded;
 
   return (
-    <section id="about" className="relative overflow-hidden bg-kertas py-24 md:py-32">
+    <section id="about" className="relative overflow-hidden bg-kertas py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <ScrollReveal direction="left" className="lg:col-span-7">

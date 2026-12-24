@@ -18,7 +18,7 @@ export default function Programs({ items }: { items: any[] }) {
   const list = items.slice(0, 6);
 
   return (
-    <section id="services" className="bg-kertas py-24 md:py-32">
+    <section id="services" className="bg-kertas py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <ScrollReveal className="mb-14 max-w-2xl">
           <span className="section-eyebrow">{t(lang, "programs_eyebrow")}</span>

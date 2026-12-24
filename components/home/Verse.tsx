@@ -25,7 +25,7 @@ export default function VerseSection({ verses }: { verses: Verse[] }) {
   const l = lang as "id" | "en" | "ko";
 
   return (
-    <section className="pola-zamrud relative overflow-hidden bg-pasir py-24 md:py-32">
+    <section className="pola-zamrud relative overflow-hidden bg-pasir py-16 md:py-32">
       <div className="mx-auto max-w-4xl px-6 text-center">
         <ScrollReveal>
           <span className="section-eyebrow justify-center">{h(lang, "verseLabel")}</span>

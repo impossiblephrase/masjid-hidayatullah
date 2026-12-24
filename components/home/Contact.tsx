@@ -35,7 +35,7 @@ export default function Contact({ mosque }: { mosque: MosqueInfo }) {
   const btn = "inline-flex items-center gap-2 rounded-full border border-zamrud/25 px-4 py-2 text-sm font-medium text-zamrud-dark transition hover:border-zamrud hover:bg-zamrud hover:text-kertas";
 
   return (
-    <section id="contact" className="bg-kertas py-24 md:py-32">
+    <section id="contact" className="bg-kertas py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="grid gap-16 lg:grid-cols-2">
           <ScrollReveal direction="left">

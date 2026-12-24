@@ -24,7 +24,7 @@ export default function Announcements({ items }: { items: PengumumanMasjid[] }) 
   const fmt = (d: string) => { const x = new Date(d); return isNaN(+x) ? d : x.toLocaleDateString(LOCALE[l], { day: "numeric", month: "long", year: "numeric" }); };
 
   return (
-    <section id="pengumuman" className="bg-pasir py-24 md:py-32">
+    <section id="pengumuman" className="bg-pasir py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <ScrollReveal className="mb-14">
           <span className="section-eyebrow">{t(lang, "pengumuman_eyebrow")}</span>

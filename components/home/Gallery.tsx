@@ -12,7 +12,7 @@ export default function Gallery({ items }: { items: GalleryTile[] }) {
   const list = items.slice(0, 9);
 
   return (
-    <section id="gallery" className="overflow-hidden bg-kertas py-24 md:py-32">
+    <section id="gallery" className="overflow-hidden bg-kertas py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <ScrollReveal className="mb-14">
           <span className="section-eyebrow">{t(lang, "gallery_eyebrow")}</span>

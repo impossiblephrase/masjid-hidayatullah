@@ -28,7 +28,7 @@ export default function Koperasi({ kartu, info, benefitsFallback }: { kartu: any
   };
 
   return (
-    <section id="koperasi" className="overflow-hidden bg-pasir py-24 md:py-32">
+    <section id="koperasi" className="overflow-hidden bg-pasir py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <ScrollReveal className="mb-14 max-w-2xl">
           <span className="section-eyebrow">{t(lang, "koperasi_eyebrow")}</span>

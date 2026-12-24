@@ -26,7 +26,7 @@ export default function Giving({ rekening }: { rekening: Rekening[] }) {
   const has = rekening.length > 0;
 
   return (
-    <section id="infaq" className="gelap relative overflow-hidden py-24 text-kertas md:py-32"
+    <section id="infaq" className="gelap relative overflow-hidden py-16 text-kertas md:py-32"
       style={{ background: "linear-gradient(135deg,#062a20 0%,#0a3f2f 100%)" }}>
       <div className="pola-emas absolute inset-0" aria-hidden />
       <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-emas to-emas-light" aria-hidden />

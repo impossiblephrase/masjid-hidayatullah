@@ -17,7 +17,7 @@ export default function Prayer({ prayer, jumat }: { prayer: ReturnType<typeof us
   const hijriTxt = hijri ? `${hijri.day} ${hijri.month} ${hijri.year} ${h(lang, "hijriSuffix")}` : "";
 
   return (
-    <section id="jadwal" className="gelap relative overflow-hidden py-24 text-kertas md:py-32"
+    <section id="jadwal" className="gelap relative overflow-hidden py-16 text-kertas md:py-32"
       style={{ background: "linear-gradient(165deg,#062a20 0%,#0a3f2f 55%,#0f5a43 100%)" }}>
       <div className="pola-emas absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
