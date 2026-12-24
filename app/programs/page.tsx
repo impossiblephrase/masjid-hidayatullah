@@ -1,12 +1,12 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { BookOpen, Heart, Users, ShoppingBag, Zap, Clock, ArrowRight, X } from "lucide-react";
+import { Zap, Clock, ArrowRight, X } from "lucide-react";
 import PageHero from "../../components/PageHero";
 import { Bintang } from "../../components/home/Ornament";
 import Sheet from "../../components/Sheet";
 import ScrollReveal from "../../components/ScrollReveal";
 import { useLang } from "../../components/LangContext";
-import { h, type HKey } from "../../components/home/strings";
+import { h } from "../../components/home/strings";
 import { t } from "../i18n";
 import { PROGRAMS } from "../data";
 
@@ -26,22 +26,6 @@ type ProgramItem = {
 const EMOJI: Record<string, string> = {
   mosque: "🕌", book: "📖", school: "📚", heart: "🤲", youth: "👥", store: "🛍️", zap: "⚡",
 };
-
-const ICON_NODE: Record<string, React.ReactNode> = {
-  mosque: <span className="text-2xl">🕌</span>,
-  school: <span className="text-2xl">📖</span>,
-  book:   <BookOpen className="h-6 w-6" />,
-  heart:  <Heart className="h-6 w-6" />,
-  youth:  <Users className="h-6 w-6" />,
-  store:  <ShoppingBag className="h-6 w-6" />,
-  zap:    <Zap className="h-6 w-6" />,
-};
-
-const CATEGORY: Record<string, HKey> = {
-  book: "catEducation", school: "catEducation", heart: "catSocial",
-  store: "catEconomy", youth: "catCommunity",
-};
-const categoryKey = (icon: string): HKey => CATEGORY[icon] ?? "catWorship";
 
 const pick = (o: LangObj | null, lang: string) =>
   o ? ((o[lang as keyof LangObj] as string) || o.en || o.id || "") : "";
@@ -137,7 +121,6 @@ export default function ProgramsPage() {
         <Sheet onClose={close} label={pick(active.title, l)}>
           <Media compact p={active} title={pick(active.title, l)} onZoom={() => active.imageUrl && setZoom({ url: active.imageUrl, title: pick(active.title, l) })} />
           <div className="space-y-5 px-6 pb-8 pt-6 sm:px-9">
-            <span className="inline-flex rounded-full bg-zamrud-soft px-3 py-1 text-xs font-semibold text-zamrud-dark">{h(lang, categoryKey(active.icon))}</span>
             <div>
               <h2 className="text-3xl leading-tight text-tinta">{pick(active.title, l)}</h2>
               <div className="mt-3 h-1 w-12 rounded-full bg-emas" />
@@ -145,17 +128,11 @@ export default function ProgramsPage() {
             <p className="leading-relaxed text-tinta-soft">{pick(active.description, l)}</p>
             {active.schedule && <ScheduleBox text={pick(active.schedule, l)} lang={l} />}
             <div className="border-t border-emas/25 pt-5">
-              {active.icon === "mosque" ? (
-                <>
-                  <p className="mb-3 text-sm text-tinta-soft">{h(lang, "progOpenInvite")}</p>
-                  <a href="/#jadwal" className="btn-primary px-6 py-3 text-sm">{h(lang, "progSeeTimes")} <ArrowRight className="h-4 w-4" /></a>
-                </>
-              ) : (
-                <>
-                  <p className="mb-3 text-sm text-tinta-soft">{h(lang, "progJoinQ")}</p>
-                  <a href="/#contact" className="btn-primary px-6 py-3 text-sm">{h(lang, "progContact")} <ArrowRight className="h-4 w-4" /></a>
-                </>
-              )}
+              <p className="text-sm leading-relaxed text-tinta-soft">{h(lang, "progOpenInvite")}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {active.icon === "mosque" && <a href="/#jadwal" className="btn-primary px-6 py-3 text-sm">{h(lang, "progSeeTimes")} <ArrowRight className="h-4 w-4" /></a>}
+                <a href="/#contact" className="text-sm font-medium text-zamrud underline-offset-4 hover:underline">{h(lang, "progAsk")}</a>
+              </div>
             </div>
           </div>
         </Sheet>
@@ -172,71 +149,34 @@ export default function ProgramsPage() {
         ) : programs.length === 0 ? (
           <div className="py-24 text-center text-tinta-soft"><Zap className="mx-auto mb-3 h-10 w-10 opacity-30" /><p>{h(lang, "progEmpty")}</p></div>
         ) : (
-          <>
-            {/* Program utama */}
-            {featured && (
-              <ScrollReveal>
-                <button type="button" onClick={() => setActive(featured)}
-                  className="group grid w-full overflow-hidden rounded-[2rem] border border-emas/30 bg-white text-left shadow-[0_20px_50px_-30px_rgba(15,90,67,0.45)] transition hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(15,90,67,0.55)] md:grid-cols-2">
-                  <div className="relative">
-                    <Media p={featured} title={pick(featured.title, l)} />
-                    <span className="absolute left-4 top-4 rounded-full bg-emas px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-zamrud-deep">{h(lang, "progMain")}</span>
-                  </div>
-                  <div className="flex flex-col justify-center gap-4 p-7 sm:p-10">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zamrud-soft text-zamrud">{ICON_NODE[featured.icon] ?? ICON_NODE.mosque}</span>
-                    <h2 className="text-3xl leading-tight text-tinta md:text-4xl">{pick(featured.title, l)}</h2>
-                    <div className="h-1 w-12 rounded-full bg-emas" />
-                    <p className="leading-relaxed text-tinta-soft">{pick(featured.description, l)}</p>
-                    {featured.schedule && <ScheduleBox text={pick(featured.schedule, l)} lang={l} />}
-                    <span className="mt-1 inline-flex items-center gap-2 font-semibold text-zamrud transition-all group-hover:gap-3">{h(lang, "readMore")} <ArrowRight className="h-4 w-4" /></span>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {programs.map((p, i) => (
+              <ScrollReveal key={p.id} delay={(i % 3) * 0.07}>
+                <button type="button" onClick={() => setActive(p)}
+                  className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
+                  {p.imageUrl ? (
+                    <img src={p.imageUrl} alt={pick(p.title, l)} className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  ) : null}
+                  <div className="flex flex-1 flex-col p-6">
+                    {!p.imageUrl && <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-zamrud-soft text-2xl">{EMOJI[p.icon] ?? "🕌"}</span>}
+                    <h3 className="mb-2 text-2xl leading-snug text-tinta">{pick(p.title, l)}</h3>
+                    <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-tinta-soft">{pick(p.description, l)}</p>
+                    {p.schedule && <p className="mt-4 flex items-center gap-2 border-t border-emas/20 pt-4 text-sm font-semibold text-emas"><Clock className="h-4 w-4 flex-shrink-0" />{pick(p.schedule, l)}</p>}
                   </div>
                 </button>
               </ScrollReveal>
-            )}
-
-            {/* Program lainnya */}
-            {rest.length > 0 && (
-              <>
-                <div className="mb-7 mt-16 flex items-center gap-4">
-                  <span className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em] text-emas">{h(lang, "progOthers")}</span>
-                  <span className="h-px flex-1 bg-emas/30" />
-                  <span className="text-xs text-tinta-soft">{rest.length} {h(lang, "progUnit")}</span>
-                </div>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {rest.map((p, i) => (
-                    <ScrollReveal key={p.id} delay={(i % 3) * 0.07}>
-                      <button type="button" onClick={() => setActive(p)}
-                        className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
-                        <span className="absolute right-5 top-3 font-display text-5xl font-semibold text-emas/70 transition-colors group-hover:text-emas">{String(i + 2).padStart(2, "0")}</span>
-                        <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-zamrud-soft text-zamrud">{ICON_NODE[p.icon] ?? ICON_NODE.mosque}</span>
-                        <span className="mb-3 inline-flex self-start rounded-full bg-pasir px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-zamrud-dark">{h(lang, categoryKey(p.icon))}</span>
-                        <h3 className="mb-2 text-2xl leading-snug text-tinta">{pick(p.title, l)}</h3>
-                        <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-tinta-soft">{pick(p.description, l)}</p>
-                        {p.schedule && <p className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-emas"><Clock className="h-3.5 w-3.5" />{pick(p.schedule, l)}</p>}
-                        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-zamrud transition-all group-hover:gap-2.5">{h(lang, "readMore")} <ArrowRight className="h-4 w-4" /></span>
-                      </button>
-                    </ScrollReveal>
-                  ))}
-                </div>
-              </>
-            )}
-          </>
+            ))}
+          </div>
         )}
       </div>
 
-      {/* Ajakan bergabung */}
-      <div className="px-5 pb-16 sm:px-6 md:pb-24 lg:px-12">
-        <section className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] border border-emas/50 px-6 py-14 text-center text-tinta md:py-16"
-          style={{ background: "linear-gradient(135deg,#f6ecd0 0%,#fbf7ec 55%,#f0e2b9 100%)" }}>
-          <Bintang className="putar-pelan pointer-events-none absolute -left-16 -top-16 text-emas/25" size={220} />
-          <Bintang className="putar-pelan pointer-events-none absolute -bottom-20 -right-14 text-emas/25" size={260} />
-          <div className="relative mx-auto max-w-2xl">
-            <h2 className="text-3xl md:text-4xl">{h(lang, "progJoinTitle")}</h2>
-            <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-emas" />
-            <p className="mt-4 text-tinta-soft">{h(lang, "progJoinDesc")}</p>
-            <a href="/#contact" className="btn-primary mt-7 px-8 py-4 text-base">{t(lang, "nav_cta")} <ArrowRight className="h-4 w-4" /></a>
-          </div>
-        </section>
+      {/* Penutup */}
+      <div className="px-6 pb-16 md:pb-24">
+        <div className="mx-auto max-w-xl text-center">
+          <Bintang size={20} className="mx-auto mb-4 text-emas" />
+          <h2 className="text-2xl md:text-3xl">{h(lang, "progJoinTitle")}</h2>
+          <p className="mt-3 leading-relaxed text-tinta-soft">{h(lang, "progJoinDesc")}</p>
+        </div>
       </div>
     </div>
   );
