@@ -39,10 +39,10 @@ export default function PageHero({
               {icon ?? <Bintang size={18} />}
               <span className="h-px w-12 bg-emas/60" aria-hidden />
             </div>
-            <h1 className="text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.02]">
+            <h1 className="text-[clamp(2rem,6vw,4.4rem)] leading-[1.02]">
               {title1}{title2 && <> <span className="emas-teks italic">{title2}</span></>}
             </h1>
-            {desc && <p className="mt-5 max-w-xl text-lg leading-relaxed text-kertas/75">{desc}</p>}
+            {desc && <p className="mt-5 max-w-xl text-base leading-relaxed md:text-lg text-kertas/75">{desc}</p>}
           </div>
           {actions && <div className="flex flex-wrap gap-3 text-sm">{actions}</div>}
         </div>

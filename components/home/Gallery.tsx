@@ -14,7 +14,7 @@ export default function Gallery({ items }: { items: GalleryTile[] }) {
   return (
     <section id="gallery" className="overflow-hidden bg-kertas py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <ScrollReveal className="mb-14">
+        <ScrollReveal className="mb-9 md:mb-14">
           <span className="section-eyebrow">{t(lang, "gallery_eyebrow")}</span>
           <h2 className="judul-bagian">{t(lang, "gallery_title1")} <em>{t(lang, "gallery_title2")}</em></h2>
         </ScrollReveal>
@@ -36,7 +36,7 @@ export default function Gallery({ items }: { items: GalleryTile[] }) {
           ))}
         </div>
 
-        <a href="/galeri" className="mt-12 inline-flex items-center gap-2 font-semibold text-zamrud transition hover:gap-3 hover:text-zamrud-dark">
+        <a href="/galeri" className="mt-9 md:mt-12 inline-flex items-center gap-2 font-semibold text-zamrud transition hover:gap-3 hover:text-zamrud-dark">
           {t(lang, "gallery_lihat_semua")} <ArrowRight className="h-5 w-5" />
         </a>
       </div>

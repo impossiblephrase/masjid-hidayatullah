@@ -26,7 +26,7 @@ export default function Announcements({ items }: { items: PengumumanMasjid[] }) 
   return (
     <section id="pengumuman" className="bg-pasir py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <ScrollReveal className="mb-14">
+        <ScrollReveal className="mb-9 md:mb-14">
           <span className="section-eyebrow">{t(lang, "pengumuman_eyebrow")}</span>
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <h2 className="judul-bagian">{t(lang, "pengumuman_title1")} <em>{t(lang, "pengumuman_title2")}</em></h2>
@@ -41,7 +41,7 @@ export default function Announcements({ items }: { items: PengumumanMasjid[] }) 
             return (
               <ScrollReveal key={p.id} delay={i * 0.07} className={feat ? "md:col-span-2" : ""}>
                 <a href="/pengumuman"
-                   className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-8 ${
+                   className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-8 ${
                      feat ? "bg-zamrud-dark text-kertas md:min-h-[19rem]" : "border border-gray-100 bg-white"}`}>
                   {feat && <div className="pola-emas absolute inset-0 opacity-70" aria-hidden />}
                   <div className="relative mb-5 flex items-center justify-between gap-3">
@@ -69,7 +69,7 @@ export default function Announcements({ items }: { items: PengumumanMasjid[] }) 
           })}
         </div>
 
-        <div className="mt-12 text-right">
+        <div className="mt-9 md:mt-12 text-right">
           <a href="/pengumuman" className="inline-flex items-center gap-2 font-semibold text-zamrud transition hover:gap-3 hover:text-zamrud-dark">
             {t(lang, "pengumuman_lihat_semua")} <ArrowRight className="h-5 w-5" />
           </a>

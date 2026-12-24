@@ -41,7 +41,7 @@ export default function Contact({ mosque }: { mosque: MosqueInfo }) {
           <ScrollReveal direction="left">
             <span className="section-eyebrow">{t(lang, "contact_eyebrow")}</span>
             <h2 className="judul-bagian mb-6">{t(lang, "contact_title1")} <em>{t(lang, "contact_title2")}</em></h2>
-            <p className="mb-9 max-w-lg text-lg leading-relaxed text-tinta-soft">{t(lang, "contact_desc")}</p>
+            <p className="mb-9 max-w-lg text-base leading-relaxed md:text-lg text-tinta-soft">{t(lang, "contact_desc")}</p>
 
             <div className="space-y-5">
               {rows.map((r) => (
@@ -66,7 +66,7 @@ export default function Contact({ mosque }: { mosque: MosqueInfo }) {
           </ScrollReveal>
 
           <ScrollReveal>
-            <form onSubmit={submit} className="space-y-5 rounded-[2rem] border border-gray-100 bg-white p-7 shadow-[0_20px_50px_-30px_rgba(15,90,67,0.4)] md:p-9">
+            <form onSubmit={submit} className="space-y-5 rounded-[2rem] border border-gray-100 bg-white p-5 shadow-[0_20px_50px_-30px_rgba(15,90,67,0.4)] md:p-9">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-tinta">{t(lang, "contact_name")}</label>
                 <input name="name" required className="form-input" placeholder={t(lang, "contact_placeholder_name")} />
@@ -85,7 +85,7 @@ export default function Contact({ mosque }: { mosque: MosqueInfo }) {
                 <label className="mb-1.5 block text-sm font-medium text-tinta">{t(lang, "contact_msg")}</label>
                 <textarea name="msg" required rows={5} className="form-input" placeholder={t(lang, "contact_placeholder_msg")} />
               </div>
-              <button type="submit" className="btn-primary w-full py-4 text-base">{h(lang, "sendMail")} <ArrowRight className="h-4 w-4" /></button>
+              <button type="submit" className="btn-primary w-full py-3 text-[0.95rem] md:py-4 md:text-base">{h(lang, "sendMail")} <ArrowRight className="h-4 w-4" /></button>
             </form>
           </ScrollReveal>
         </div>

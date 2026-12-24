@@ -21,7 +21,7 @@ export default function Prayer({ prayer, jumat }: { prayer: ReturnType<typeof us
       style={{ background: "linear-gradient(165deg,#062a20 0%,#0a3f2f 55%,#0f5a43 100%)" }}>
       <div className="pola-emas absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
-        <ScrollReveal className="mb-14 text-center">
+        <ScrollReveal className="mb-9 md:mb-14 text-center">
           <span className="section-eyebrow justify-center">{t(lang, "jadwal_eyebrow")}</span>
           <h2 className="judul-bagian">{t(lang, "jadwal_title1")} <em>{t(lang, "jadwal_title2")}</em></h2>
           {readable && (
@@ -38,7 +38,7 @@ export default function Prayer({ prayer, jumat }: { prayer: ReturnType<typeof us
             const isNow = current === p.key && !isNext;
             return (
               <ScrollReveal key={p.key} delay={i * 0.07} className={i === 4 ? "col-span-2 sm:col-span-1" : ""}>
-                <div className={`relative h-full rounded-3xl border p-6 text-center transition-all duration-300 hover:-translate-y-1 ${
+                <div className={`relative h-full rounded-3xl border p-4 text-center md:p-6 transition-all duration-300 hover:-translate-y-1 ${
                   isNext ? "border-emas bg-emas/15 shadow-[0_0_40px_-8px_rgba(201,162,74,0.55)]" : "border-emas/20 bg-kertas/[0.05] hover:bg-kertas/10"}`}>
                   {(isNext || isNow) && (
                     <span className={`absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider ${

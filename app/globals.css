@@ -204,3 +204,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 @keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
 .sheet-in { animation: sheet-in .34s cubic-bezier(.22,1,.36,1); }
 .sheet-fade { animation: sheet-fade .25s ease-out; }
+
+/* Skala lebih ringkas di HP */
+@media (max-width: 639px) {
+  .program-card { padding: 1.4rem; }
+  .program-icon { margin-bottom: 1rem; }
+}

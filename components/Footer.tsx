@@ -33,13 +33,13 @@ export default function Footer() {
     <footer className={`relative overflow-hidden bg-zamrud-deep text-kertas/70`}>
       <div className="pola-emas absolute inset-0 opacity-70" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-10 lg:px-12">
-        <div className="mb-14 flex items-center gap-4 text-emas" aria-hidden>
+        <div className="mb-9 md:mb-14 flex items-center gap-4 text-emas" aria-hidden>
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-emas/50" />
           <Bintang size={18} />
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-emas/50" />
         </div>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-9 md:gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <a href="/" className="mb-5 flex items-center gap-3">
               <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-14 w-14 object-contain" />

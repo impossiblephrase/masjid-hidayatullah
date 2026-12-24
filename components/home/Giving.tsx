@@ -37,19 +37,19 @@ export default function Giving({ rekening }: { rekening: Rekening[] }) {
           <h2 className="judul-bagian">
             {has ? h(lang, "givingTitle1") : t(lang, "cta_title1")} <em>{has ? h(lang, "givingTitle2") : t(lang, "cta_title2")}</em>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-kertas/75">{has ? h(lang, "givingDesc") : t(lang, "cta_desc")}</p>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed md:text-lg text-kertas/75">{has ? h(lang, "givingDesc") : t(lang, "cta_desc")}</p>
           {!has && (
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <a href="#contact" className="btn-gold px-8 py-4 text-base">{t(lang, "cta_btn1")} <ArrowRight className="h-4 w-4" /></a>
+              <a href="#contact" className="btn-gold px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base">{t(lang, "cta_btn1")} <ArrowRight className="h-4 w-4" /></a>
             </div>
           )}
         </ScrollReveal>
 
         {has && (
-          <div className="mt-12 grid gap-5 text-left md:grid-cols-2">
+          <div className="mt-9 md:mt-12 grid gap-5 text-left md:grid-cols-2">
             {rekening.map((r, i) => (
               <ScrollReveal key={r.id} delay={i * 0.08}>
-                <div className="h-full rounded-3xl border border-emas/30 bg-kertas/[0.06] p-7 backdrop-blur">
+                <div className="h-full rounded-3xl border border-emas/30 bg-kertas/[0.06] p-5 backdrop-blur md:p-7">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="text-xs font-bold uppercase tracking-[0.2em] text-emas-light">{r.bank}</div>

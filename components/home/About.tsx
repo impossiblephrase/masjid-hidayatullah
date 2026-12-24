@@ -28,7 +28,7 @@ export default function About({ about, mosque }: { about: any | null; mosque: Mo
             <h2 className="judul-bagian mb-7">
               {ab("judul1", "about_title1")}<br /><em>{ab("judul2", "about_title2")}</em>
             </h2>
-            <p className="mb-5 max-w-2xl text-lg leading-relaxed text-tinta-soft first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-zamrud">
+            <p className="mb-5 max-w-2xl text-base leading-relaxed md:text-lg text-tinta-soft first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-zamrud">
               {ab("deskripsi1", "about_desc1")}
             </p>
             <p className="max-w-2xl leading-relaxed text-tinta-soft/90">{ab("deskripsi2", "about_desc2")}</p>
@@ -57,9 +57,9 @@ export default function About({ about, mosque }: { about: any | null; mosque: Mo
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {PILLARS.map((p, i) => (
             <ScrollReveal key={p.t} delay={i * 0.08}>
-              <div className="group relative h-full overflow-hidden rounded-[1.75rem] border border-emas/30 bg-pasir/60 p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:bg-white hover:shadow-lg">
+              <div className="group relative h-full overflow-hidden rounded-[1.75rem] border border-emas/30 bg-pasir/60 p-6 text-center md:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:bg-white hover:shadow-lg">
                 <div className="font-arab text-5xl leading-[1.5] text-zamrud transition-colors group-hover:text-emas" lang="ar">{p.arab}</div>
-                <h3 className="mt-1 font-display text-2xl text-tinta">{h(lang, p.t)}</h3>
+                <h3 className="mt-1 font-display text-xl md:text-2xl text-tinta">{h(lang, p.t)}</h3>
                 <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-tinta-soft">{h(lang, p.d)}</p>
               </div>
             </ScrollReveal>

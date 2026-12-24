@@ -88,13 +88,13 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
       </div>
 
       {/* Bismillah: pembuka halaman, di tengah atas */}
-      <p className="font-arab relative z-10 mt-8 px-6 text-center text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.5] text-emas-light opacity-0 animate-fade-up md:mt-12" lang="ar"
+      <p className="font-arab relative z-10 mt-8 px-6 text-center text-[clamp(2rem,6vw,4.4rem)] leading-[1.5] text-emas-light opacity-0 animate-fade-up md:mt-12" lang="ar"
          style={{ animationDelay: "0.05s", animationFillMode: "forwards" }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
 
       {/* Isi */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 pb-24 pt-4 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-28">
         <div className="lg:col-span-7">
-          <h1 className="mt-6 text-[clamp(2.7rem,7.2vw,5.8rem)] leading-[0.95] opacity-0 animate-fade-up"
+          <h1 className="mt-6 text-[clamp(2.4rem,7.2vw,5.8rem)] leading-[0.95] opacity-0 animate-fade-up"
               style={{ animationDelay: "0.25s", animationFillMode: "forwards" }}>
             <span className="block text-kertas">{bt("heroJudul1", "hero_title1")}</span>
             <span className="emas-teks inline-block pb-2 pr-3 italic">{bt("heroJudul2", "hero_title2")}</span>
@@ -103,16 +103,16 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
             <span className="h-px w-10 bg-emas/70" aria-hidden />
             <p className="font-arab text-[clamp(1.35rem,3vw,1.9rem)] leading-[1.6] text-emas-light" lang="ar">مسجد هداية الله</p>
           </div>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-kertas/80 opacity-0 animate-fade-up md:text-xl"
+          <p className="mt-4 max-w-xl text-base leading-relaxed md:text-lg text-kertas/80 opacity-0 animate-fade-up md:text-xl"
              style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>{bt("heroDeskripsi", "hero_desc")}</p>
           <div className="mt-9 flex flex-wrap items-center gap-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.55s", animationFillMode: "forwards" }}>
             {(beranda?.tombol1Tampil ?? true) && (
-              <a href={beranda?.tombol1Href || "#jadwal"} className="btn-gold px-8 py-4 text-base"
+              <a href={beranda?.tombol1Href || "#jadwal"} className="btn-gold px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base"
                  {...(/^https?:/.test(beranda?.tombol1Href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {bt("tombol1", "hero_cta1")} <ArrowRight className="h-4 w-4" /></a>
             )}
             {(beranda?.tombol2Tampil ?? true) && (
-              <a href={beranda?.tombol2Href || "#contact"} className="btn-outline px-8 py-4 text-base"
+              <a href={beranda?.tombol2Href || "#contact"} className="btn-outline px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base"
                  {...(/^https?:/.test(beranda?.tombol2Href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {bt("tombol2", "hero_cta2")}</a>
             )}
