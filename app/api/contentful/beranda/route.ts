@@ -18,7 +18,7 @@ export async function GET() {
     if (!e) return NextResponse.json(null);
     const f = e.fields ?? {};
     const out: Record<string, any> = {};
-    for (const k of ["heroEyebrow", "heroJudul1", "heroJudul2", "heroDeskripsi", "tombol1", "tombol2", "ajakanMakmur"]) {
+    for (const k of ["heroEyebrow", "heroJudul1", "heroJudul2", "heroDeskripsi", "tombol1", "tombol2", "ajakanMakmur", "programPenutupJudul", "programPenutupIsi"]) {
       const v = L(f, k);
       out[k] = { id: txt(v.id), en: txt(v.en), ko: txt(v.ko) };
     }

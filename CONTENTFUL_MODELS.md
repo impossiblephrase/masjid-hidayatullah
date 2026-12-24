@@ -44,6 +44,9 @@ Jalankan `scripts/add-korean-fields.mjs` untuk menambahkan field Korea ke model 
 | `icon`        | Icon        | Short text | ❌ (mosque/book/school/heart/youth/store) |
 | `image`       | Gambar      | Media      | ❌            |
 | `aktif`       | Aktif       | Boolean    | ❌            |
+| `catatan`     | Catatan di popup (opsional) | Long text | ✅ (+ `catatanKorea`) |
+
+(`catatan` & teks penutup halaman Program `berandaTeks.programPenutupJudul/Isi` ditambahkan oleh `scripts/add-program-fields.mjs`. Kosong = teks bawaan.)
 
 ---
 

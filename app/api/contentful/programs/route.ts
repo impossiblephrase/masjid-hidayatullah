@@ -87,6 +87,7 @@ export async function GET() {
           icon,
           imageUrl,
           schedule:    f.schedule ? withKorea(extractLocale(f.schedule), f.scheduleKorea) : null,
+          catatan:     f.catatan ? withKorea(extractLocale(f.catatan), f.catatanKorea) : null,
           aktif:       f.aktif?.["en-US"] ?? f.aktif ?? true,
         };
       });

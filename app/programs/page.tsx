@@ -20,6 +20,7 @@ type ProgramItem = {
   icon: string;
   imageUrl: string | null;
   schedule: LangObj | null;
+  catatan?: LangObj | null;
   aktif: boolean;
 };
 
@@ -92,6 +93,7 @@ export default function ProgramsPage() {
   const [programs, setPrograms] = useState<ProgramItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [active, setActive] = useState<ProgramItem | null>(null);
+  const [penutup, setPenutup] = useState<any>(null);
   const [zoom, setZoom] = useState<{ url: string; title: string } | null>(null);
 
   // Program dari Contentful didahulukan; bila kurang dari 3, dilengkapi data bawaan.
@@ -108,6 +110,8 @@ export default function ProgramsPage() {
       .catch(() => setPrograms(STATIC_PROGRAMS))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => { fetch("/api/contentful/beranda").then((r) => r.json()).then((d) => d && setPenutup(d)).catch(() => {}); }, []);
 
   const close = useCallback(() => setActive(null), []);
   const featured = programs[0] ?? null;
@@ -128,7 +132,7 @@ export default function ProgramsPage() {
             <p className="leading-relaxed text-tinta-soft">{pick(active.description, l)}</p>
             {active.schedule && <ScheduleBox text={pick(active.schedule, l)} lang={l} />}
             <div className="border-t border-emas/25 pt-5">
-              <p className="text-sm leading-relaxed text-tinta-soft">{h(lang, "progOpenInvite")}</p>
+              <p className="text-sm leading-relaxed text-tinta-soft">{(active.catatan && pick(active.catatan, l)) || h(lang, "progOpenInvite")}</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
                 {active.icon === "mosque" && <a href="/#jadwal" className="btn-primary px-6 py-3 text-sm">{h(lang, "progSeeTimes")} <ArrowRight className="h-4 w-4" /></a>}
                 <a href="/#contact" className="text-sm font-medium text-zamrud underline-offset-4 hover:underline">{h(lang, "progAsk")}</a>
@@ -174,8 +178,8 @@ export default function ProgramsPage() {
       <div className="px-6 pb-16 md:pb-24">
         <div className="mx-auto max-w-xl text-center">
           <Bintang size={20} className="mx-auto mb-4 text-emas" />
-          <h2 className="text-2xl md:text-3xl">{h(lang, "progJoinTitle")}</h2>
-          <p className="mt-3 leading-relaxed text-tinta-soft">{h(lang, "progJoinDesc")}</p>
+          <h2 className="text-2xl md:text-3xl">{penutup?.programPenutupJudul?.[l] || h(lang, "progJoinTitle")}</h2>
+          <p className="mt-3 leading-relaxed text-tinta-soft">{penutup?.programPenutupIsi?.[l] || h(lang, "progJoinDesc")}</p>
         </div>
       </div>
     </div>
