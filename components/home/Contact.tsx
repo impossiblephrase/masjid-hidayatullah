@@ -19,13 +19,7 @@ export default function Contact({ mosque }: { mosque: MosqueInfo }) {
   const { lang } = useLang();
   const q = encodeURIComponent(mosque.address);
 
-  // Formulir membuka aplikasi email dengan pesan terisi (tanpa server).
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const body = `${f.get("msg")}\n\n— ${f.get("name")}\n${f.get("email")}${f.get("phone") ? `\n${f.get("phone")}` : ""}`;
-    window.location.href = `mailto:${mosque.email}?subject=${encodeURIComponent(`${mosque.name} — ${f.get("name")}`)}&body=${encodeURIComponent(body)}`;
-  };
+  const wa = `https://wa.me/${mosque.phone.replace(/\D/g, "")}?text=${encodeURIComponent(h(lang, "ctWAMsg"))}`;
 
   const rows = [
     { icon: <MapPin className="h-4 w-4" />, label: t(lang, "contact_address"), node: <span>{mosque.address}</span> },
@@ -40,8 +34,8 @@ export default function Contact({ mosque }: { mosque: MosqueInfo }) {
         <div className="grid gap-16 lg:grid-cols-2">
           <ScrollReveal direction="left">
             <span className="section-eyebrow">{t(lang, "contact_eyebrow")}</span>
-            <h2 className="judul-bagian mb-6">{t(lang, "contact_title1")} <em>{t(lang, "contact_title2")}</em></h2>
-            <p className="mb-9 max-w-lg text-base leading-relaxed md:text-lg text-tinta-soft">{t(lang, "contact_desc")}</p>
+            <h2 className="judul-bagian mb-6">{h(lang, "ctTitle1")} <em>{h(lang, "ctTitle2")}</em></h2>
+            <p className="mb-9 max-w-lg text-base leading-relaxed md:text-lg text-tinta-soft">{h(lang, "ctDesc")}</p>
 
             <div className="space-y-5">
               {rows.map((r) => (
@@ -66,27 +60,15 @@ export default function Contact({ mosque }: { mosque: MosqueInfo }) {
           </ScrollReveal>
 
           <ScrollReveal>
-            <form onSubmit={submit} className="space-y-5 rounded-[2rem] border border-gray-100 bg-white p-5 shadow-[0_20px_50px_-30px_rgba(15,90,67,0.4)] md:p-9">
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-tinta">{t(lang, "contact_name")}</label>
-                <input name="name" required className="form-input" placeholder={t(lang, "contact_placeholder_name")} />
+            <div className="relative overflow-hidden rounded-[2rem] border border-emas/40 bg-white p-7 text-center shadow-[0_20px_50px_-30px_rgba(15,90,67,0.4)] md:p-12">
+              <div className="pola-zamrud pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+              <div className="relative">
+                <p className="font-arab text-[clamp(2rem,6vw,3rem)] leading-[1.7] text-zamrud-dark" lang="ar" dir="rtl">السلام عليكم</p>
+                <p className="mx-auto mt-3 max-w-xs text-base leading-relaxed text-tinta-soft">{h(lang, "ctCardText")}</p>
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-7 w-full py-3 text-[0.95rem] md:py-4 md:text-base">{h(lang, "ctWA")} <ArrowRight className="h-4 w-4" /></a>
+                <a href={`mailto:${mosque.email}`} className="mt-5 inline-block text-sm font-medium text-zamrud underline-offset-4 hover:underline">{h(lang, "ctMail")}</a>
               </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-tinta">{t(lang, "contact_email")}</label>
-                  <input name="email" type="email" required className="form-input" placeholder={t(lang, "contact_placeholder_email")} />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-tinta">{t(lang, "contact_phone")}</label>
-                  <input name="phone" type="tel" className="form-input" placeholder="+82 10 xxxx xxxx" />
-                </div>
-              </div>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-tinta">{t(lang, "contact_msg")}</label>
-                <textarea name="msg" required rows={5} className="form-input" placeholder={t(lang, "contact_placeholder_msg")} />
-              </div>
-              <button type="submit" className="btn-primary w-full py-3 text-[0.95rem] md:py-4 md:text-base">{h(lang, "sendMail")} <ArrowRight className="h-4 w-4" /></button>
-            </form>
+            </div>
           </ScrollReveal>
         </div>
       </div>

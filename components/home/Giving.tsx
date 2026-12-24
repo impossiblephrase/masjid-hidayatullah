@@ -5,7 +5,7 @@ import ScrollReveal from "../ScrollReveal";
 import { useLang } from "../LangContext";
 import { t } from "../../app/i18n";
 import { h } from "./strings";
-import { Bintang } from "./Ornament";
+import { Bintang, Pembatas } from "./Ornament";
 import type { Rekening } from "./useHomeData";
 
 function Copyable({ text }: { text: string }) {
@@ -24,6 +24,33 @@ export default function Giving({ rekening }: { rekening: Rekening[] }) {
   const { lang } = useLang();
   const l = lang as "id" | "en" | "ko";
   const has = rekening.length > 0;
+
+  if (!has) {
+    return (
+      <section id="infaq" className="pola-zamrud relative overflow-hidden bg-pasir py-16 md:py-28">
+        <div className="mx-auto max-w-2xl px-6">
+          <ScrollReveal>
+            <div className="relative rounded-t-[11rem] rounded-b-[2rem] border-2 border-emas/70 bg-kertas px-6 pb-10 pt-16 text-center shadow-[0_20px_60px_-30px_rgba(10,63,47,0.45)] md:px-12 md:pb-12 md:pt-20">
+              <div className="pointer-events-none absolute inset-x-3 inset-y-3 rounded-t-[10rem] rounded-b-[1.5rem] border border-emas/30" aria-hidden />
+              <div className="relative">
+                <Bintang size={22} className="mx-auto mb-4 text-emas" />
+                <span className="section-eyebrow justify-center">{h(lang, "makmurEyebrow")}</span>
+                <p className="font-arab mx-auto mt-4 text-[clamp(1.35rem,3.6vw,2rem)] leading-[1.9] text-zamrud-dark" lang="ar" dir="rtl">إِنَّمَا يَعۡمُرُ مَسَٰجِدَ ٱللَّهِ مَنۡ ءَامَنَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِ وَأَقَامَ ٱلصَّلَوٰةَ وَءَاتَى ٱلزَّكَوٰةَ وَلَمۡ يَخۡشَ إِلَّا ٱللَّهَۖ فَعَسَىٰٓ أُوْلَٰٓئِكَ أَن يَكُونُواْ مِنَ ٱلۡمُهۡتَدِينَ</p>
+                <Pembatas className="mx-auto my-6 max-w-[14rem]" />
+                <p className="font-display text-base italic leading-relaxed text-tinta md:text-lg">“{h(lang, "makmurAyat")}”</p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-emas">{h(lang, "makmurSumber")}</p>
+                <p className="mx-auto mt-8 max-w-md text-base leading-relaxed text-tinta-soft">{h(lang, "makmurAjak")}</p>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <a href="#jadwal" className="btn-primary px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base">{h(lang, "makmurBtn2")} <ArrowRight className="h-4 w-4" /></a>
+                  <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-full border border-zamrud/30 px-7 py-3 text-[0.95rem] font-semibold text-zamrud-dark transition hover:border-zamrud hover:bg-zamrud hover:text-kertas md:px-8 md:py-4 md:text-base">{t(lang, "cta_btn1")}</a>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="infaq" className="gelap relative overflow-hidden py-16 text-kertas md:py-32"
