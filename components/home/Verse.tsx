@@ -10,12 +10,17 @@ import type { Verse } from "./useHomeData";
 export default function VerseSection({ verses }: { verses: Verse[] }) {
   const { lang } = useLang();
   const [idx, setIdx] = useState(0);
+  const [harian, setHarian] = useState<Verse | null>(null);
   useEffect(() => {
     const now = new Date();
     const day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86400000);
     setIdx(day % Math.max(verses.length, 1));
+    // 365 kutipan bawaan (+ tambahan dari Contentful) dilayani dari server; satu per hari
+    fetch(`/api/ayat-harian?d=${day}`).then((r) => (r.ok ? r.json() : null))
+      .then((d) => d?.arab && setHarian({ id: "harian", arab: d.arab, terjemah: d.terjemah, sumber: d.sumber }))
+      .catch(() => {});
   }, [verses.length]);
-  const v = verses[idx] ?? verses[0];
+  const v = harian ?? verses[idx] ?? verses[0];
   if (!v) return null;
   const l = lang as "id" | "en" | "ko";
 
@@ -24,9 +29,9 @@ export default function VerseSection({ verses }: { verses: Verse[] }) {
       <div className="mx-auto max-w-4xl px-6 text-center">
         <ScrollReveal>
           <span className="section-eyebrow justify-center">{h(lang, "verseLabel")}</span>
-          <p className="font-arab mx-auto mt-4 text-[clamp(2.2rem,6vw,4.2rem)] leading-[1.7] text-zamrud-dark" lang="ar" dir="rtl">{v.arab}</p>
+          <p className={`font-arab mx-auto mt-4 leading-[1.8] text-zamrud-dark ${v.arab.length > 220 ? "text-[clamp(1.4rem,3.4vw,2.1rem)]" : v.arab.length > 110 ? "text-[clamp(1.7rem,4.2vw,2.8rem)]" : "text-[clamp(2.2rem,6vw,4.2rem)]"}`} lang="ar" dir="rtl">{v.arab}</p>
           <Pembatas className="mx-auto my-8 max-w-xs" />
-          <blockquote className="font-display text-2xl italic leading-snug text-tinta md:text-4xl">“{v.terjemah[l]}”</blockquote>
+          <blockquote className={`font-display italic leading-snug text-tinta ${v.terjemah[l].length > 220 ? "text-lg md:text-2xl" : v.terjemah[l].length > 110 ? "text-xl md:text-3xl" : "text-2xl md:text-4xl"}`}>“{v.terjemah[l]}”</blockquote>
           <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-emas">{v.sumber[l]}</p>
         </ScrollReveal>
       </div>
