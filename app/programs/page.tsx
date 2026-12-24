@@ -1,9 +1,8 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { Zap, Clock, ArrowRight, X } from "lucide-react";
 import PageHero from "../../components/PageHero";
 import { Bintang } from "../../components/home/Ornament";
-import Sheet from "../../components/Sheet";
 import ScrollReveal from "../../components/ScrollReveal";
 import { useLang } from "../../components/LangContext";
 import { h } from "../../components/home/strings";
@@ -48,25 +47,6 @@ function Lightbox({ url, title, onClose }: { url: string; title: string; onClose
   );
 }
 
-/** Panel gambar program: foto, atau bingkai lengkung zamrud berisi emoji. */
-function Media({ p, title, onZoom, compact = false }: { p: ProgramItem; title: string; onZoom?: () => void; compact?: boolean }) {
-  if (p.imageUrl) {
-    return (
-      <button type="button" onClick={onZoom} className="group relative block w-full cursor-zoom-in overflow-hidden">
-        <img src={p.imageUrl} alt={title} className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zamrud-deep/50 to-transparent" />
-      </button>
-    );
-  }
-  return (
-    <div className={`relative flex w-full items-center justify-center overflow-hidden ${compact ? "h-28 sm:h-36" : "aspect-[16/10]"}`}
-         style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>
-      <span className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-emas/15" aria-hidden />
-      <span className={`relative drop-shadow-md ${compact ? "text-6xl" : "text-8xl"}`}>{EMOJI[p.icon] ?? "🕌"}</span>
-    </div>
-  );
-}
-
 function ScheduleBox({ text, lang }: { text: string; lang: "id" | "en" | "ko" }) {
   return (
     <div className="flex items-start gap-3 rounded-2xl border border-emas/30 bg-emas-soft/40 px-4 py-3.5">
@@ -92,7 +72,6 @@ export default function ProgramsPage() {
   const l = lang as "id" | "en" | "ko";
   const [programs, setPrograms] = useState<ProgramItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [active, setActive] = useState<ProgramItem | null>(null);
   const [penutup, setPenutup] = useState<any>(null);
   const [zoom, setZoom] = useState<{ url: string; title: string } | null>(null);
 
@@ -113,34 +92,12 @@ export default function ProgramsPage() {
 
   useEffect(() => { fetch("/api/contentful/beranda").then((r) => r.json()).then((d) => d && setPenutup(d)).catch(() => {}); }, []);
 
-  const close = useCallback(() => setActive(null), []);
   const featured = programs[0] ?? null;
   const rest = programs.slice(1);
 
   return (
     <div className="min-h-screen bg-kertas">
       {zoom && <Lightbox url={zoom.url} title={zoom.title} onClose={() => setZoom(null)} />}
-
-      {active && (
-        <Sheet onClose={close} label={pick(active.title, l)}>
-          <Media compact p={active} title={pick(active.title, l)} onZoom={() => active.imageUrl && setZoom({ url: active.imageUrl, title: pick(active.title, l) })} />
-          <div className="space-y-5 px-6 pb-8 pt-6 sm:px-9">
-            <div>
-              <h2 className="text-3xl leading-tight text-tinta">{pick(active.title, l)}</h2>
-              <div className="mt-3 h-1 w-12 rounded-full bg-emas" />
-            </div>
-            <p className="leading-relaxed text-tinta-soft">{pick(active.description, l)}</p>
-            {active.schedule && <ScheduleBox text={pick(active.schedule, l)} lang={l} />}
-            <div className="border-t border-emas/25 pt-5">
-              <p className="text-sm leading-relaxed text-tinta-soft">{(active.catatan && pick(active.catatan, l)) || h(lang, "progOpenInvite")}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-                {active.icon === "mosque" && <a href="/#jadwal" className="btn-primary px-6 py-3 text-sm">{h(lang, "progSeeTimes")} <ArrowRight className="h-4 w-4" /></a>}
-                <a href="/#contact" className="text-sm font-medium text-zamrud underline-offset-4 hover:underline">{h(lang, "progAsk")}</a>
-              </div>
-            </div>
-          </div>
-        </Sheet>
-      )}
 
       <PageHero icon={<Zap className="h-5 w-5" />} title1={t(lang, "programs_title1")} title2={t(lang, "programs_title2")} desc={t(lang, "programs_desc")} />
 
@@ -153,23 +110,37 @@ export default function ProgramsPage() {
         ) : programs.length === 0 ? (
           <div className="py-24 text-center text-tinta-soft"><Zap className="mx-auto mb-3 h-10 w-10 opacity-30" /><p>{h(lang, "progEmpty")}</p></div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {programs.map((p, i) => (
-              <ScrollReveal key={p.id} delay={(i % 3) * 0.07}>
-                <button type="button" onClick={() => setActive(p)}
-                  className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-emas/25 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-emas hover:shadow-xl">
-                  {p.imageUrl ? (
-                    <img src={p.imageUrl} alt={pick(p.title, l)} className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  ) : null}
-                  <div className="flex flex-1 flex-col p-6">
-                    {!p.imageUrl && <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-zamrud-soft text-2xl">{EMOJI[p.icon] ?? "🕌"}</span>}
-                    <h3 className="mb-2 text-2xl leading-snug text-tinta">{pick(p.title, l)}</h3>
-                    <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-tinta-soft">{pick(p.description, l)}</p>
-                    {p.schedule && <p className="mt-4 flex items-center gap-2 border-t border-emas/20 pt-4 text-sm font-semibold text-emas"><Clock className="h-4 w-4 flex-shrink-0" />{pick(p.schedule, l)}</p>}
-                  </div>
-                </button>
-              </ScrollReveal>
-            ))}
+          <div className="space-y-16 md:space-y-24">
+            {programs.map((p, i) => {
+              const title = pick(p.title, l);
+              const flip = i % 2 === 1;
+              return (
+                <ScrollReveal key={p.id}>
+                  <article id={p.slug} className="grid scroll-mt-28 items-center gap-7 md:grid-cols-2 md:gap-14">
+                    <div className={flip ? "md:order-2" : ""}>
+                      {p.imageUrl ? (
+                        <button type="button" onClick={() => setZoom({ url: p.imageUrl!, title })} className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[2rem] border border-emas/30 shadow-[0_20px_50px_-30px_rgba(15,90,67,0.45)]">
+                          <img src={p.imageUrl} alt={title} className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                        </button>
+                      ) : (
+                        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[2rem] border border-emas/30" style={{ background: "linear-gradient(145deg,#dcebe2,#f4efe1)" }}>
+                          <span className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-emas/15" aria-hidden />
+                          <span className="relative text-7xl drop-shadow-md md:text-8xl">{EMOJI[p.icon] ?? "🕌"}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className={flip ? "md:order-1" : ""}>
+                      <h2 className="text-3xl leading-tight text-tinta md:text-4xl">{title}</h2>
+                      <div className="mt-3 h-1 w-12 rounded-full bg-emas" />
+                      <p className="mt-5 leading-relaxed text-tinta-soft">{pick(p.description, l)}</p>
+                      {p.schedule && <div className="mt-5"><ScheduleBox text={pick(p.schedule, l)} lang={l} /></div>}
+                      <p className="mt-5 text-sm leading-relaxed text-tinta-soft">{(p.catatan && pick(p.catatan, l)) || h(lang, "progOpenInvite")}</p>
+                      {p.icon === "mosque" && <a href="/#jadwal" className="btn-primary mt-5 px-6 py-3 text-sm">{h(lang, "progSeeTimes")} <ArrowRight className="h-4 w-4" /></a>}
+                    </div>
+                  </article>
+                </ScrollReveal>
+              );
+            })}
           </div>
         )}
       </div>
