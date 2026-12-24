@@ -42,7 +42,7 @@ export default function Giving({ rekening, ajakan }: { rekening: Rekening[]; aja
                 <p className="mx-auto mt-8 max-w-md text-base leading-relaxed text-tinta-soft">{ajakan?.[l] || ajakan?.en || h(lang, "makmurAjak")}</p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <a href="#jadwal" className="btn-primary px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base">{h(lang, "makmurBtn2")} <ArrowRight className="h-4 w-4" /></a>
-                  <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-full border border-zamrud/30 px-7 py-3 text-[0.95rem] font-semibold text-zamrud-dark transition hover:border-zamrud hover:bg-zamrud hover:text-kertas md:px-8 md:py-4 md:text-base">{t(lang, "cta_btn1")}</a>
+                  <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-full border border-zamrud/30 px-7 py-3 text-[0.95rem] font-semibold text-zamrud-dark transition hover:border-zamrud hover:bg-zamrud hover:text-kertas md:px-8 md:py-4 md:text-base">{h(lang, "makmurBtn3")}</a>
                 </div>
               </div>
             </div>
