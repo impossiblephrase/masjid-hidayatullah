@@ -13,7 +13,7 @@ export const TRANSLATIONS = {
     nav_pengumuman:  "Pengumuman",
     nav_gallery:    "Galeri",
     nav_contact:    "Kontak",
-    nav_cta:        "Hubungi Kami",
+    nav_cta:        "Sapa Kami",
 
     // Hero
     hero_eyebrow:   "Jangnim, Busan · Korea Selatan",
@@ -98,7 +98,7 @@ export const TRANSLATIONS = {
     gallery_title2:  "Kebersamaan",
 
     // Contact
-    contact_eyebrow: "Hubungi Kami",
+    contact_eyebrow: "Kontak & Lokasi",
     contact_title1:  "Silakan",
     contact_title2:  "Hubungi Kami",
     contact_desc:    "Untuk informasi jadwal kegiatan, program, atau bergabung bersama jamaah Masjid Hidayatullah.",
@@ -115,7 +115,7 @@ export const TRANSLATIONS = {
 
     // Footer
     footer_tagline:  "Pusat ibadah dan kegiatan Islam di Jangnim, Busan. Korea Selatan.",
-    footer_links:    "Hubungi Kami",
+    footer_links:    "Kontak & Lokasi",
     footer_program:  "Program Masjid",
     footer_copy:     "Masjid Hidayatullah. Hak cipta dilindungi.",
     footer_social:   "Ikuti Kami",
@@ -203,7 +203,7 @@ export const TRANSLATIONS = {
     nav_pengumuman:  "Announcements",
     nav_gallery:    "Gallery",
     nav_contact:    "Contact",
-    nav_cta:        "Contact Us",
+    nav_cta:        "Say Hello",
 
     hero_eyebrow:   "Jangnim, Busan · South Korea",
     hero_title1:    "Masjid",
@@ -280,7 +280,7 @@ export const TRANSLATIONS = {
     gallery_title1:  "Moments of",
     gallery_title2:  "Togetherness",
 
-    contact_eyebrow: "Contact Us",
+    contact_eyebrow: "Contact & Location",
     contact_title1:  "Get in",
     contact_title2:  "Touch",
     contact_desc:    "For information on schedules, programs, or to join the Masjid Hidayatullah congregation.",
@@ -295,7 +295,7 @@ export const TRANSLATIONS = {
     contact_placeholder_msg:   "Write your message...",
 
     footer_tagline:  "Center of Islamic worship and activities in Jangnim, Busan. South Korea.",
-    footer_links:    "Contact Us",
+    footer_links:    "Contact & Location",
     footer_program:  "Mosque Programs",
     footer_copy:     "Masjid Hidayatullah. All rights reserved.",
     footer_social:   "Follow Us",
@@ -382,7 +382,7 @@ export const TRANSLATIONS = {
     nav_pengumuman:  "공지사항",
     nav_gallery:    "갤러리",
     nav_contact:    "연락처",
-    nav_cta:        "문의하기",
+    nav_cta:        "인사하기",
 
     hero_eyebrow:   "장림동, 부산 · 대한민국",
     hero_title1:    "히다야툴라",
@@ -458,7 +458,7 @@ export const TRANSLATIONS = {
     gallery_title1:  "함께하는",
     gallery_title2:  "순간들",
 
-    contact_eyebrow: "문의하기",
+    contact_eyebrow: "연락처 및 위치",
     contact_title1:  "연락",
     contact_title2:  "하세요",
     contact_desc:    "일정, 프로그램 또는 모스크 히다야툴라 신도 가입에 관한 정보 문의.",
@@ -473,7 +473,7 @@ export const TRANSLATIONS = {
     contact_send:    "메시지 보내기",
 
     footer_tagline:  "장림동, 부산의 이슬람 예배 및 활동 중심지.",
-    footer_links:    "문의하기",
+    footer_links:    "연락처 및 위치",
     footer_program:  "모스크 프로그램",
     footer_copy:     "모스크 히다야툴라. 모든 권리 보유.",
     footer_social:   "팔로우하기",

@@ -135,7 +135,7 @@ export default function Navbar() {
         <nav className="sheet-in fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-3xl bg-kertas p-1.5 shadow-2xl ring-1 ring-zamrud/10 lg:hidden" aria-label="Menu">
           <div className="grid grid-cols-2 gap-1">{mobileItems}</div>
           <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
-             className="mt-1.5 block rounded-xl bg-emas px-4 py-2.5 text-center text-base font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
+             className="mt-1.5 block rounded-xl border border-emas/60 bg-emas/10 px-4 py-2.5 text-center text-base font-semibold text-zamrud-dark">{t(lang, "nav_cta")}</a>
         </nav>
       )}
       <div className={`pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center transition-all duration-300 lg:hidden ${shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
