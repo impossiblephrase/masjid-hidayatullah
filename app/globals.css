@@ -210,3 +210,8 @@ section[id] { scroll-margin-top: 4.5rem; }
   .program-card { padding: 1.4rem; }
   .program-icon { margin-bottom: 1rem; }
 }
+
+/* Ukuran teks di HP: setara "Zoom Text" 80% (hanya teks, jarak dan ikon tetap) */
+@media (max-width: 639px) {
+  html { -webkit-text-size-adjust: 80%; text-size-adjust: 80%; }
+}
