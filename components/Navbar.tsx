@@ -104,7 +104,7 @@ export default function Navbar() {
   ));
   const mobileItems = links.map(({ href, anchor, key }) => (
     <a key={key} href={hrefOf(href, anchor)} onClick={(e) => click(e, href, anchor)}
-       className={`block rounded-xl px-4 py-3 text-lg font-medium ${isOn(href, anchor) ? "bg-zamrud text-kertas" : "text-tinta"}`}>
+       className={`block rounded-xl px-3.5 py-2.5 text-base font-medium ${isOn(href, anchor) ? "bg-zamrud text-kertas" : "text-tinta"}`}>
       {t(lang, key)}
     </a>
   ));
@@ -130,15 +130,15 @@ export default function Navbar() {
       </header>
 
       {/* ── HP: bilah mengambang di bawah (mudah dijangkau jempol) ── */}
-      {open && <button type="button" aria-label={h(lang, "close")} className="sheet-fade fixed inset-0 z-40 bg-zamrud-deep/40 backdrop-blur-[2px] lg:hidden" onClick={() => setOpen(false)} />}
-      {open && (
-        <nav className="sheet-in fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 rounded-3xl bg-kertas p-2 shadow-2xl ring-1 ring-zamrud/10 lg:hidden" aria-label="Menu">
-          {mobileItems}
+      {open && shown && <button type="button" aria-label={h(lang, "close")} className="sheet-fade fixed inset-0 z-40 bg-zamrud-deep/40 backdrop-blur-[2px] lg:hidden" onClick={() => setOpen(false)} />}
+      {open && shown && (
+        <nav className="sheet-in fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-3xl bg-kertas p-1.5 shadow-2xl ring-1 ring-zamrud/10 lg:hidden" aria-label="Menu">
+          <div className="grid grid-cols-2 gap-1">{mobileItems}</div>
           <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
-             className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
+             className="mt-1.5 block rounded-xl bg-emas px-4 py-2.5 text-center text-base font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
         </nav>
       )}
-      <div className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center lg:hidden">
+      <div className={`pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center transition-all duration-300 lg:hidden ${shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
         <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-kertas p-1.5 shadow-[0_10px_30px_-8px_rgba(6,42,32,0.55)] ring-1 ring-zamrud/15">
           <LangSwitch lang={lang} setLang={setLang} glass={false} />
           <span className="mx-0.5 h-5 w-px bg-zamrud/15" aria-hidden />
