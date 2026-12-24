@@ -120,7 +120,7 @@ export default function Navbar() {
         className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shown ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-2.5 lg:px-6">
           <a href="/" onClick={(e) => click(e, "/")} className={`pointer-events-auto flex items-center gap-2 rounded-full p-1.5 transition-colors sm:py-1 sm:pl-1.5 sm:pr-4 duration-300 ${solid}`}>
-            <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-8 w-8 object-contain" />
+            <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-10 w-10 object-contain sm:h-8 sm:w-8" />
             <span className={`hidden font-display text-base font-semibold leading-tight transition-colors sm:block ${glass ? "text-kertas" : "text-zamrud-dark"}`}>Masjid Hidayatullah</span>
           </a>
           <nav className={`pointer-events-auto ml-auto hidden items-center gap-0.5 rounded-full p-1 transition-colors duration-300 lg:flex ${solid}`} aria-label="Menu">{items}{contact}</nav>
