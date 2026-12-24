@@ -76,6 +76,7 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
           <img src="/mosque_logo.png" alt="Logo Masjid Hidayatullah" className="h-12 w-12 object-contain" />
           <span className="leading-tight">
             <span className="block font-display text-xl text-kertas">{mosque.name}</span>
+            <span className="block text-[0.7rem] tracking-[0.2em] text-emas-light/80">JANGNIM · BUSAN</span>
           </span>
         </a>
         {hijri && (
@@ -98,8 +99,10 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
             <span className="block text-kertas">{bt("heroJudul1", "hero_title1")}</span>
             <span className="emas-teks inline-block pb-2 pr-3 italic">{bt("heroJudul2", "hero_title2")}</span>
           </h1>
-          <p className="font-arab mt-1 text-[clamp(1.7rem,4vw,2.6rem)] leading-[1.6] text-emas-light opacity-0 animate-fade-up" lang="ar"
-             style={{ animationDelay: "0.35s", animationFillMode: "forwards" }}>مَسْجِدُ هِدَايَةِ ٱللَّٰهِ</p>
+          <div className="mt-2 flex items-center gap-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.35s", animationFillMode: "forwards" }}>
+            <span className="h-px w-10 bg-emas/70" aria-hidden />
+            <p className="font-arab text-[clamp(1.35rem,3vw,1.9rem)] leading-[1.6] text-emas-light" lang="ar">مَسْجِدُ هِدَايَةِ ٱللَّٰهِ</p>
+          </div>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-kertas/80 opacity-0 animate-fade-up md:text-xl"
              style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>{bt("heroDeskripsi", "hero_desc")}</p>
           <div className="mt-9 flex flex-wrap items-center gap-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.55s", animationFillMode: "forwards" }}>
