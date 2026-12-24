@@ -37,6 +37,7 @@ const S = {
   countdown:   { id: "menuju adzan", en: "until adhan", ko: "아단까지" },
   now:         { id: "Sekarang", en: "Now", ko: "현재" },
   next:        { id: "Berikutnya", en: "Next", ko: "다음" },
+  verseLabelRamadan: { id: "Ayat & Hadits Ramadan", en: "Ramadan Verse & Hadith", ko: "라마단의 구절과 하디스" },
   verseLabel:  { id: "Ayat & Hadits Hari Ini", en: "Verse & Hadith of the Day", ko: "오늘의 구절과 하디스" },
   seeAll:      { id: "Lihat semua", en: "See all", ko: "모두 보기" },
   givingEyebrow: { id: "Infaq & Sedekah", en: "Giving", ko: "기부" },

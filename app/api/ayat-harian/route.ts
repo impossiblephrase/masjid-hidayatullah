@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { L, scalar, txt } from "../../../lib/cmsUtils";
 import KUTIPAN from "../../../data/ayat-harian.json";
+import RAMADHAN from "../../../data/ayat-ramadhan.json";
 
 const SPACE = process.env.CONTENTFUL_SPACE_ID ?? "";
 const TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN ?? "";
@@ -22,8 +23,11 @@ async function extras(): Promise<Kutipan[]> {
   } catch { return []; }
 }
 
-/** GET /api/ayat-harian?d=<nomor hari dalam setahun> — satu kutipan untuk hari itu. */
+/** GET /api/ayat-harian?d=<nomor hari dalam setahun>[&r=<hari ke- Ramadan>] — satu kutipan untuk hari itu. */
 export async function GET(req: Request) {
+  const r = Math.floor(Number(new URL(req.url).searchParams.get("r")) || 0);
+  // r = hari ke-berapa bulan Ramadan (1–30): kutipan edisi Ramadan
+  if (r >= 1) return NextResponse.json((RAMADHAN as Kutipan[])[(r - 1) % RAMADHAN.length]);
   const d = Math.max(0, Math.floor(Number(new URL(req.url).searchParams.get("d")) || 0));
   const semua: Kutipan[] = [...(KUTIPAN as Kutipan[]), ...(await extras())];
   return NextResponse.json(semua[d % semua.length]);
