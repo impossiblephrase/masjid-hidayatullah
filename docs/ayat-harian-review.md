@@ -4,8 +4,8 @@ Urutan = urutan tampil (hari ke-1 sampai ke-365 dalam setahun; setelah 365 kemba
 
 **Sumber & tingkat pemeriksaan**
 
-- **Ayat Al-Qur'an (254 entri):** teks Arab dari Mushaf Utsmani Hafs (Kompleks Percetakan Raja Fahd); terjemah Indonesia dari Kementerian Agama RI; Inggris dari Saheeh International; Korea dari Hamid Choi. Semuanya diambil dari dataset, bukan ditulis ulang.
-- **Hadits (111 entri):** teks Arab dan nomor hadits diambil dan dicocokkan dengan dataset Bukhari, Muslim, Tirmidzi, Abu Dawud, Ibnu Majah, dan Arba'in Nawawi. **Terjemahan Indonesia, Inggris, dan Korea ditulis oleh Claude**, bukan dari terjemahan resmi, sehingga **perlu diperiksa pengurus/ustadz**.
+- **Ayat Al-Qur'an (255 entri):** teks Arab dari Mushaf Utsmani Hafs (Kompleks Percetakan Raja Fahd); terjemah Indonesia dari Kementerian Agama RI; Inggris dari Saheeh International; Korea dari Hamid Choi. Semuanya diambil dari dataset, bukan ditulis ulang.
+- **Hadits (110 entri):** teks Arab dan nomor hadits diambil dan dicocokkan dengan dataset Bukhari, Muslim, Tirmidzi, Abu Dawud, Ibnu Majah, dan Arba'in Nawawi. **Terjemahan Indonesia, Inggris, dan Korea ditulis oleh Claude**, bukan dari terjemahan resmi, sehingga **perlu diperiksa pengurus/ustadz**.
 - Derajat hadits tidak dicantumkan di situs. Mayoritas dari Bukhari dan Muslim; beberapa dari Tirmidzi, Abu Dawud, dan Ibnu Majah (umumnya shahih atau hasan).
 
 | No | Jenis | Sumber | Arab | Indonesia | English | 한국어 |
