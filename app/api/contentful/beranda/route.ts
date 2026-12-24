@@ -23,7 +23,7 @@ export async function GET() {
       out[k] = { id: txt(v.id), en: txt(v.en), ko: txt(v.ko) };
     }
     const { entries } = buildMaps(data);
-    const DEFAULT = { 1: "#jadwal", 2: "#contact" } as const;
+    const DEFAULT = { 1: "#jadwal", 2: "#about" } as const;
     for (const n of [1, 2] as const) {
       const pid = scalar(f[`tombol${n}Halaman`])?.sys?.id;
       const slug = pid ? scalar(entries.get(pid)?.fields?.slug) : null;

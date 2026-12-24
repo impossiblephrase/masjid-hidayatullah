@@ -21,7 +21,7 @@ export const TRANSLATIONS = {
     hero_title2:    "Hidayatullah",
     hero_desc:      "Pusat ibadah, pendidikan, dan kegiatan sosial masyarakat yang memberdayakan umat menuju kehidupan yang lebih baik.",
     hero_cta1:      "Jadwal Sholat",
-    hero_cta2:      "Hubungi Kami",
+    hero_cta2:      "Kenali Kami",
 
     // Stats
     stat_jamaah:    "Jamaah Aktif",
@@ -210,7 +210,7 @@ export const TRANSLATIONS = {
     hero_title2:    "Hidayatullah",
     hero_desc:      "A center of worship, education, and social activities empowering the community toward a better life.",
     hero_cta1:      "Prayer Schedule",
-    hero_cta2:      "Contact Us",
+    hero_cta2:      "Get to Know Us",
 
     stat_jamaah:    "Active Congregants",
     stat_program:   "Regular Programs",
@@ -389,7 +389,7 @@ export const TRANSLATIONS = {
     hero_title2:    "이슬람센터",
     hero_desc:      "더 나은 삶을 향해 공동체를 힘있게 하는 예배, 교육, 사회 활동의 중심지입니다.",
     hero_cta1:      "예배 일정",
-    hero_cta2:      "문의하기",
+    hero_cta2:      "알아보기",
 
     pengumuman_eyebrow:    "공지사항",
     pengumuman_title1:     "소식 &",

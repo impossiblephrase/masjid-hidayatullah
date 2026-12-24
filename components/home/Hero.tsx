@@ -112,7 +112,7 @@ export default function Hero({ beranda, mosque, pinned, prayer }: Props) {
                 {bt("tombol1", "hero_cta1")} <ArrowRight className="h-4 w-4" /></a>
             )}
             {(beranda?.tombol2Tampil ?? true) && (
-              <a href={beranda?.tombol2Href || "#contact"} className="btn-outline px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base"
+              <a href={beranda?.tombol2Href || "#about"} className="btn-outline px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base"
                  {...(/^https?:/.test(beranda?.tombol2Href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {bt("tombol2", "hero_cta2")}</a>
             )}
