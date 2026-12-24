@@ -20,7 +20,7 @@ function Copyable({ text }: { text: string }) {
 }
 
 /** Ajakan berbagi. Kartu rekening tampil jika ada di Contentful; jika tidak, hanya pita ajakan. */
-export default function Giving({ rekening }: { rekening: Rekening[] }) {
+export default function Giving({ rekening, ajakan }: { rekening: Rekening[]; ajakan?: { id?: string; en?: string; ko?: string } }) {
   const { lang } = useLang();
   const l = lang as "id" | "en" | "ko";
   const has = rekening.length > 0;
@@ -39,7 +39,7 @@ export default function Giving({ rekening }: { rekening: Rekening[] }) {
                 <Pembatas className="mx-auto my-6 max-w-[14rem]" />
                 <p className="font-display text-base italic leading-relaxed text-tinta md:text-lg">“{h(lang, "makmurAyat")}”</p>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-emas">{h(lang, "makmurSumber")}</p>
-                <p className="mx-auto mt-8 max-w-md text-base leading-relaxed text-tinta-soft">{h(lang, "makmurAjak")}</p>
+                <p className="mx-auto mt-8 max-w-md text-base leading-relaxed text-tinta-soft">{ajakan?.[l] || ajakan?.en || h(lang, "makmurAjak")}</p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <a href="#jadwal" className="btn-primary px-7 py-3 text-[0.95rem] md:px-8 md:py-4 md:text-base">{h(lang, "makmurBtn2")} <ArrowRight className="h-4 w-4" /></a>
                   <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-full border border-zamrud/30 px-7 py-3 text-[0.95rem] font-semibold text-zamrud-dark transition hover:border-zamrud hover:bg-zamrud hover:text-kertas md:px-8 md:py-4 md:text-base">{t(lang, "cta_btn1")}</a>

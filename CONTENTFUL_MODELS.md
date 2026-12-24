@@ -127,6 +127,7 @@ Semua entry yang dirujuk (bagian, kartu, halaman) harus berstatus **Published** 
 ## Beranda baru (desain "Zamrud & Emas")
 Dibuat oleh `scripts/create-beranda-cms.mjs`:
 - `berandaTeks` (1 entry): teks hero (eyebrow, judul 1 & 2, deskripsi, 2 tombol) + versi Korea (`...Korea`).
+- `berandaTeks.ajakanMakmur` (+ `ajakanMakmurKorea`): kalimat ajakan di bawah ayat At-Taubah (kartu mihrab dekat bagian bawah beranda). Ditambahkan oleh `scripts/add-ajakan-field.mjs`. Kosong = teks bawaan.
 - `ayatPilihan` (banyak, OPSIONAL): `arab`, `terjemah`, `sumber`, `aktif`, `urutan`. Situs sudah membawa 365 ayat & hadits bawaan (`data/ayat-harian.json`, daftar pemeriksaan di `docs/ayat-harian-review.md`). Entri di Contentful hanya ditambahkan setelah 365 itu. Satu tampil per hari, berganti otomatis.
 - `rekeningDonasi` (banyak, TANPA data contoh): `bank`, `nomorRekening`, `atasNama`, `catatan`, `qris` (gambar), `aktif`, `urutan`.
   Jika ada entry aktif, bagian Infaq menampilkan kartu rekening + tombol salin; jika kosong, tampil ajakan biasa.

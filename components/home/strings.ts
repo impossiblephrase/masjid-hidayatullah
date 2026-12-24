@@ -40,7 +40,7 @@ const S = {
   makmurEyebrow: { id: "Memakmurkan Masjid", en: "Sustaining the Mosque", ko: "모스크를 가꾸는 일" },
   makmurAyat:  { id: "Sesungguhnya yang memakmurkan masjid Allah hanyalah orang-orang yang beriman kepada Allah dan hari kemudian, serta (tetap) melaksanakan salat, menunaikan zakat dan tidak takut (kepada apa pun) kecuali kepada Allah. Maka mudah-mudahan mereka termasuk orang-orang yang mendapat petunjuk", en: "The mosques of Allah are only to be maintained by those who believe in Allah and the Last Day and establish prayer and give zakah and do not fear except Allah, for it is expected that those will be of the [rightly] guided", ko: "실로 하나님의 사원을 방문하는 자와 관리하는 자는 하나님과 내세를 믿고 예배를 드리며 이슬람세를 바치며 하나님 외에는 두려워하지 않는 신앙인들이거늘 그들은 인도받는 자 가운데 있게 되리라" },
   makmurSumber:{ id: "QS. At-Taubah: 18", en: "Qur'an 9:18 (At-Taubah)", ko: "꾸란 9장 18절" },
-  makmurAjak:  { id: "Pintu masjid terbuka untuk kita semua. Datang, duduk bersama, dan ikut memakmurkannya.", en: "The doors of the mosque are open to all of us. Come, sit together, and help it flourish.", ko: "모스크의 문은 우리 모두에게 열려 있습니다. 오셔서 함께 앉고, 함께 가꾸어 가요." },
+  makmurAjak:  { id: "Mari ramaikan masjid ini dengan sholat berjamaah, kajian, dan kebersamaan. Siapa pun boleh datang.", en: "Let us fill this mosque with congregational prayer, study circles, and togetherness. Everyone is welcome.", ko: "함께 예배하고 배우고 나누며 이 모스크를 가득 채워 가요. 누구나 오실 수 있습니다." },
   makmurBtn2:  { id: "Lihat Jadwal Sholat", en: "View Prayer Times", ko: "예배 시간 보기" },
   ctTitle1:    { id: "Mari", en: "Let's Stay", ko: "함께" },
   ctTitle2:    { id: "Bersilaturahmi", en: "Connected", ko: "만나요" },

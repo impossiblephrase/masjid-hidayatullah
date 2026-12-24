@@ -31,7 +31,7 @@ export default function Home() {
       <Prayer prayer={prayer} jumat={data.jumat} />
       <Koperasi kartu={data.kartuList} info={data.kopInfo} benefitsFallback={data.benefitsFallback as any} />
       <Gallery items={data.gallery} />
-      <Giving rekening={data.rekening} />
+      <Giving rekening={data.rekening} ajakan={data.beranda?.ajakanMakmur} />
       <Contact mosque={mosque} />
     </>
   );
