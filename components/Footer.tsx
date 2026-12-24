@@ -30,7 +30,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={`relative overflow-hidden bg-zamrud-deep text-kertas/70`}>
+    <footer className={`relative overflow-hidden bg-zamrud-deep pb-20 text-kertas/70 lg:pb-0`}>
       <div className="pola-emas absolute inset-0 opacity-70" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-10 lg:px-12">
         <div className="mb-9 md:mb-14 flex items-center gap-4 text-emas" aria-hidden>

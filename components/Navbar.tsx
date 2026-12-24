@@ -116,6 +116,7 @@ export default function Navbar() {
     : "bg-kertas shadow-[0_8px_28px_-12px_rgba(6,42,32,0.45)] ring-1 ring-zamrud/10";
   {
     return (
+      <>
       <header style={{ viewTransitionName: "site-header" }}
         className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shown ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0 [&_*]:!pointer-events-none"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-2.5 lg:px-6">
@@ -124,22 +125,31 @@ export default function Navbar() {
             <span className={`hidden font-display text-base font-semibold leading-tight transition-colors sm:block ${glass ? "text-kertas" : "text-zamrud-dark"}`}>Masjid Hidayatullah</span>
           </a>
           <nav className={`pointer-events-auto ml-auto hidden items-center gap-0.5 rounded-full p-1 transition-colors duration-300 lg:flex ${solid}`} aria-label="Menu">{items}{contact}</nav>
-          <div className="pointer-events-auto flex items-center gap-2">
-            <div className={`rounded-full transition-colors duration-300 ${solid}`}><LangSwitch lang={lang} setLang={setLang} glass={glass} /></div>
-            <button className={`rounded-full p-2 transition-colors lg:hidden ${glass ? "text-kertas" : "text-zamrud-dark"} ${solid}`} onClick={() => setOpen((o) => !o)}
-              aria-label={open ? h(lang, "close") : h(lang, "menu")} aria-expanded={open}>
-              {open ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
+          <div className={`pointer-events-auto hidden rounded-full transition-colors duration-300 lg:block ${solid}`}><LangSwitch lang={lang} setLang={setLang} glass={glass} /></div>
         </div>
-        {open && shown && (
-          <nav className={`pointer-events-auto mx-4 mt-2 rounded-3xl bg-kertas p-2 shadow-xl ring-1 ring-zamrud/10 lg:hidden`} aria-label="Menu">
-            {mobileItems}
-            <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
-               className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
-          </nav>
-        )}
       </header>
+
+      {/* ── HP: bilah mengambang di bawah (mudah dijangkau jempol) ── */}
+      {open && <button type="button" aria-label={h(lang, "close")} className="sheet-fade fixed inset-0 z-40 bg-zamrud-deep/40 backdrop-blur-[2px] lg:hidden" onClick={() => setOpen(false)} />}
+      {open && (
+        <nav className="sheet-in fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 rounded-3xl bg-kertas p-2 shadow-2xl ring-1 ring-zamrud/10 lg:hidden" aria-label="Menu">
+          {mobileItems}
+          <a href="/#contact" onClick={(e) => click(e, "/", "contact")}
+             className="mt-1 block rounded-xl bg-emas px-4 py-3 text-center text-lg font-semibold text-zamrud-deep">{t(lang, "nav_cta")}</a>
+        </nav>
+      )}
+      <div className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center lg:hidden">
+        <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-kertas p-1.5 shadow-[0_10px_30px_-8px_rgba(6,42,32,0.55)] ring-1 ring-zamrud/15">
+          <LangSwitch lang={lang} setLang={setLang} glass={false} />
+          <span className="mx-0.5 h-5 w-px bg-zamrud/15" aria-hidden />
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+            className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.95rem] font-semibold text-zamrud-dark transition-colors active:bg-zamrud-soft">
+            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? h(lang, "close") : h(lang, "menu")}
+          </button>
+        </div>
+      </div>
+    </>
     );
   }
 }
