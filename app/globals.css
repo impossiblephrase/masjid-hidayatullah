@@ -215,3 +215,27 @@ section[id] { scroll-margin-top: 4.5rem; }
 @media (max-width: 639px) {
   html { font-size: 80%; }
 }
+
+/* Logo bulat di HP: lebih besar, tampak timbul (3D) */
+@media (max-width: 639px) {
+  .logo-3d {
+    position: relative;
+    background: radial-gradient(circle at 32% 22%, #ffffff 0%, #fbf6e6 38%, #ecdcae 100%) !important;
+    box-shadow:
+      0 0 0 2px rgba(200, 162, 74, 0.95),
+      0 0 0 4px rgba(255, 255, 255, 0.55),
+      inset 0 2px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -4px 7px rgba(160, 120, 30, 0.28),
+      0 12px 22px -6px rgba(6, 42, 32, 0.6),
+      0 4px 8px rgba(6, 42, 32, 0.3) !important;
+  }
+  .logo-3d::after {
+    content: "";
+    position: absolute;
+    left: 18%; top: 7%; width: 64%; height: 34%;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+  .logo-3d-img { filter: drop-shadow(0 2px 2px rgba(6, 42, 32, 0.4)); position: relative; z-index: 1; }
+}
