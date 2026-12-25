@@ -18,7 +18,7 @@ const TEKS = { id: "Mari ramaikan masjid ini dengan sholat berjamaah, kajian, da
 const ct = await call("GET", "/content_types/berandaTeks");
 const have = new Set(ct.fields.map((f) => f.id));
 const fresh = [];
-if (!have.has("ajakanMakmur")) fresh.push({ id: "ajakanMakmur", name: "Kalimat ajakan di bawah ayat At-Taubah (Indonesia / English)", type: "Text", localized: true, required: false });
+if (!have.has("ajakanMakmur")) fresh.push({ id: "ajakanMakmur", name: "Ajakan di bawah ayat At-Taubah (ID / EN)", type: "Text", localized: true, required: false });
 if (!have.has("ajakanMakmurKorea")) fresh.push({ id: "ajakanMakmurKorea", name: "Kalimat ajakan (Korea / 한국어)", type: "Text", localized: false, required: false });
 if (fresh.length) {
   const upd = await call("PUT", "/content_types/berandaTeks",
